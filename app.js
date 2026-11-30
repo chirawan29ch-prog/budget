@@ -58,7 +58,7 @@ var DEF = {
   f_activity: 'โครงการและประเภทเงิน', f_actno: 'กิจกรรมตามแผนปฏิบัติการ', f_form: 'แบบบันทึกข้อความ', f_form01: 'งป. 01 จัดซื้อ/จัดจ้าง', f_form02: 'งป. 02 ค่าอาหาร อาหารว่าง ค่าใช้จ่ายอื่น', f_insp: 'กรรมการตรวจรับ', f_insp_rule: 'น้อยกว่า 5,000 บาท ใช้ผู้ตรวจรับ 1 คน ตั้งแต่ 5,000 บาทขึ้นไป ใช้ผู้ตรวจรับ 3 คน ให้ผู้ที่เกี่ยวข้องกับการดำเนินงานเป็นผู้ตรวจรับ', f_insp_n: 'คนที่ {n}', e_insp: 'กรุณาเลือกกรรมการตรวจรับให้ครบ {n} คน และไม่ซ้ำกัน', f_title: 'เรื่องที่ขออนุมัติ', f_items: 'รายการพัสดุที่จะจัดซื้อ/จัดจ้าง',
   c_item: 'รายการ', c_qty: 'จำนวน', c_unit: 'หน่วย', c_price: 'ราคาต่อหน่วย', c_sum: 'รวม', btn_add_item: 'เพิ่มรายการ', btn_del: 'ลบ',
   f_track: 'วิธีการเบิกจ่าย', f_track_bill: 'ผู้ขายวางบิลได้', f_track_loan: 'วางบิลไม่ได้ ขอยืมเงิน',
-  no_loan: 'เลขที่สัญญายืมเงิน', no_vch: 'เลขที่ใบสำคัญจ่าย', btn_claim_no: 'กดรับเลขที่', no_got: 'ได้เลขแล้ว', no_next: 'เลขถัดไป {no}', no_hint: 'ระบบรันเลขต่อเนื่องตามปีงบประมาณ ใครกดรับเลขก่อนได้ก่อน คนถัดไปได้เลขถัดไปทันที เลขที่ได้แล้วจะใส่ในเอกสารให้เอง ถ้าไม่ได้กด ระบบจะออกเลขให้ตอนกดส่งขั้นนี้', t_no_claimed: 'ได้เลขที่ {no} แล้ว', hm_pg_flow: 'ขั้นตอนการทำงาน', t_text_deleted: 'ลบข้อความแล้ว ถ้าอยากได้คืน เข้าโหมดแก้ไขแล้วกดที่ข้อความ (ลบแล้ว)', btn_sup_add: 'เพิ่มชื่อนี้ในรายการ', sup_added_lbl: 'ชื่อที่เพิ่มไว้:', t_sup_added: 'เพิ่มชื่อในรายการแล้ว', e_sup_empty: 'พิมพ์ชื่อเจ้าหน้าที่พัสดุก่อน', menu_loans: 'สรุปยืมเงิน', ln_note: 'ทะเบียนคุมสัญญายืมเงิน ดูว่าเลขที่สัญญาแต่ละฉบับเป็นเรื่องอะไร ใครยืม ยืมมากี่วัน ครบกำหนดวันไหน คืนหรือยัง กดแถวเพื่อเปิดคำขอ สัญญาที่ทำก่อนใช้ระบบเพิ่มได้ที่ช่องด้านล่าง', ln_k_open: 'สัญญาที่ยังไม่ปิด', ln_k_sum: 'ยอดเงินยืมค้าง (บาท)', ln_k_near: 'ครบกำหนดใน 5 วัน', ln_k_over: 'เกินกำหนด', ln_k_wait: 'รอการเงินจ่ายเงิน', ln_f_all: 'ทั้งหมด', ln_f_open: 'ยังไม่ปิด', ln_f_over: 'เกินกำหนด', ln_f_done: 'ปิดแล้ว', ln_c_no: 'เลขที่สัญญา', ln_c_title: 'เรื่อง', ln_c_who: 'ผู้ยืม', ln_c_fund: 'ประเภทเงิน', ln_c_at: 'วันที่ยืม', ln_c_due: 'ครบกำหนด', ln_c_days: 'ยืมมาแล้ว', ln_c_paid: 'เงินยืม', ln_c_used: 'ใช้จริง', ln_c_back: 'ต้องคืนเงินสด', ln_c_st: 'สถานะ', ln_s_pay: 'รอการเงินจ่ายเงิน', ln_s_work: 'ครูกำลังใช้เงิน', ln_s_ret: 'รอครูส่งใช้เงินยืม', ln_s_close: 'รอการเงินปิดสัญญา', ln_s_done: 'ปิดสัญญาแล้ว', ln_left: 'เหลือ {n} วัน', ln_days: '{n} วัน', ln_over: 'เกินกำหนด', ln_nonum: 'รอรับเลข', ln_ask: 'ขอ', ln_none: 'ไม่มีรายการ', ln_total: 'รวมเงินยืมค้าง {n} สัญญา', menu_tax: 'เล่มคุมภาษี', tax_note: 'ทะเบียนคุมเงินนอกงบประมาณ ประเภทภาษีหัก ณ ที่จ่าย 1% ใบรับเงินเขียนหักเองตอนคู่ค้ามารับเช็ค แล้วมาบันทึกที่นี่ ระบบรันเลข ภษ. (รับ) และ บจ. (นำส่ง) ต่อเนื่องทั้งปีงบประมาณและคำนวณคงเหลือให้', tax_k_bal: 'ภาษีรอนำส่ง (บาท)', tax_k_in: 'รับรวมปีงบประมาณนี้', tax_k_out: 'นำส่งแล้วรวม', tax_title: 'ทะเบียนคุมเงินนอกงบประมาณ', tax_type: 'ประเภทเงิน ภาษีหัก ณ ที่จ่าย', tax_year: 'พ.ศ.', tax_fy: 'ปีงบประมาณ {fy}', tax_c_m: 'เดือน', tax_c_d: 'วันที่', tax_c_no: 'ที่เอกสาร', tax_c_item: 'รายการ', tax_c_in: 'รับ', tax_c_out: 'จ่าย', tax_c_bal: 'คงเหลือ', tax_open_row: 'ยอดยกมา', tax_in_row: 'รับเงินภาษีหัก ณ ที่จ่าย', tax_out_row: 'นำส่งเงินภาษีหัก ณ ที่จ่าย', tax_sum: 'รวมรายการ', tax_f_date: 'วันที่', tax_f_type: 'ประเภทรายการ', tax_o_in: 'รับภาษีหัก ณ ที่จ่าย (ภษ.)', tax_o_out: 'นำส่งภาษี (บจ.)', tax_f_who: 'ร้านค้า / ผู้รับ', tax_f_who_ph: 'ชื่อร้านค้า (ถ้ามี)', tax_f_amt: 'จำนวนเงิน', tax_add: 'เพิ่มรายการ', tax_open_lbl: 'ยอดยกมาต้นปีงบประมาณ', tax_sg1: 'ผู้ลงบัญชี', tax_sg2: 'ผู้ตรวจสอบบัญชี', tax_sg3: 'หัวหน้าสถานศึกษา', tax_del_sure: 'ยืนยันลบ', t_tax_added: 'เพิ่มรายการแล้ว', t_tax_deleted: 'ลบรายการแล้ว', e_tax_date: 'เลือกวันที่ก่อน', e_tax_fy: 'วันที่ต้องอยู่ในปีงบประมาณนี้ (1 ต.ค. – 30 ก.ย.)', e_tax_amt: 'กรอกจำนวนเงินมากกว่า 0', e_tax_over: 'ยอดนำส่งมากกว่ายอดภาษีที่รอนำส่ง', lane_lbl: 'ลู่การใช้เงิน', lane_ok: 'ตรงตามแผน', lane_no: 'ไม่ตรงตามแผน', f_loan_note: 'ระบบจะจัดทำสัญญายืมเงินให้พิมพ์แนบ เมื่อผู้อำนวยการอนุมัติแล้ว งานการเงินจะจ่ายเงินยืม และต้องส่งใช้ภายใน 30 วันนับจากวันที่ได้รับเงิน',
+  no_loan: 'เลขที่สัญญายืมเงิน', no_vch: 'เลขที่ใบสำคัญจ่าย', btn_claim_no: 'กดรับเลขที่', no_got: 'ได้เลขแล้ว', no_next: 'เลขถัดไป {no}', no_hint: 'ระบบรันเลขต่อเนื่องตามปีงบประมาณ ใครกดรับเลขก่อนได้ก่อน คนถัดไปได้เลขถัดไปทันที เลขที่ได้แล้วจะใส่ในเอกสารให้เอง ถ้าไม่ได้กด ระบบจะออกเลขให้ตอนกดส่งขั้นนี้', t_no_claimed: 'ได้เลขที่ {no} แล้ว', hm_pg_flow: 'ขั้นตอนการทำงาน', t_text_deleted: 'ลบข้อความแล้ว ถ้าอยากได้คืน เข้าโหมดแก้ไขแล้วกดที่ข้อความ (ลบแล้ว)', btn_sup_add: 'เพิ่มชื่อนี้ในรายการ', sup_added_lbl: 'ชื่อที่เพิ่มไว้:', t_sup_added: 'เพิ่มชื่อในรายการแล้ว', e_sup_empty: 'พิมพ์ชื่อเจ้าหน้าที่พัสดุก่อน', menu_loans: 'สรุปยืมเงิน', ln_note: 'ทะเบียนคุมสัญญายืมเงิน ดูว่าเลขที่สัญญาแต่ละฉบับเป็นเรื่องอะไร ใครยืม ยืมมากี่วัน ครบกำหนดวันไหน คืนหรือยัง กดแถวเพื่อเปิดคำขอ สัญญาที่ทำก่อนใช้ระบบเพิ่มได้ที่ช่องด้านล่าง', ln_k_open: 'สัญญาที่ยังไม่ปิด', ln_k_sum: 'ยอดเงินยืมค้าง (บาท)', ln_k_near: 'ครบกำหนดใน 5 วัน', ln_k_over: 'เกินกำหนด', ln_k_wait: 'รอการเงินจ่ายเงิน', ln_f_all: 'ทั้งหมด', ln_f_open: 'ยังไม่ปิด', ln_f_over: 'เกินกำหนด', ln_f_done: 'ปิดแล้ว', ln_c_no: 'เลขที่สัญญา', ln_c_title: 'เรื่อง', ln_c_who: 'ผู้ยืม', ln_c_fund: 'ประเภทเงิน', ln_c_at: 'วันที่ยืม', ln_c_due: 'ครบกำหนด', ln_c_days: 'ยืมมาแล้ว', ln_c_paid: 'เงินยืม', ln_c_used: 'ใช้จริง', ln_c_back: 'ต้องคืนเงินสด', ln_c_st: 'สถานะ', ln_s_pay: 'รอการเงินจ่ายเงิน', ln_s_work: 'ครูกำลังใช้เงิน', ln_s_ret: 'รอครูส่งใช้เงินยืม', ln_s_close: 'รอการเงินปิดสัญญา', ln_s_done: 'ปิดสัญญาแล้ว', ln_left: 'เหลือ {n} วัน', ln_days: '{n} วัน', ln_over: 'เกินกำหนด', ln_nonum: 'รอรับเลข', ln_ask: 'ขอ', ln_none: 'ไม่มีรายการ', ln_total: 'รวมเงินยืมค้าง {n} สัญญา', menu_tax: 'เล่มคุมภาษี', tax_note: 'ทะเบียนคุมเงินนอกงบประมาณ ประเภทภาษีหัก ณ ที่จ่าย 1% ใบรับเงินเขียนหักเองตอนคู่ค้ามารับเช็ค แล้วมาบันทึกที่นี่ ระบบรันเลข ภษ. (รับ) และ บจ. (นำส่ง) ต่อเนื่องทั้งปีงบประมาณและคำนวณคงเหลือให้', tax_k_bal: 'ภาษีรอนำส่ง (บาท)', tax_k_in: 'รับรวมปีงบประมาณนี้', tax_k_out: 'นำส่งแล้วรวม', tax_title: 'ทะเบียนคุมเงินนอกงบประมาณ', tax_type: 'ประเภทเงิน ภาษีหัก ณ ที่จ่าย', tax_year: 'พ.ศ.', tax_fy: 'ปีงบประมาณ {fy}', tax_c_m: 'เดือน', tax_c_d: 'วันที่', tax_c_no: 'ที่เอกสาร', tax_c_item: 'รายการ', tax_c_in: 'รับ', tax_c_out: 'จ่าย', tax_c_bal: 'คงเหลือ', tax_open_row: 'ยอดยกมา', tax_in_row: 'รับเงินภาษีหัก ณ ที่จ่าย', tax_out_row: 'นำส่งเงินภาษีหัก ณ ที่จ่าย', tax_sum: 'รวมรายการ', tax_f_date: 'วันที่', tax_f_type: 'ประเภทรายการ', tax_o_in: 'รับภาษีหัก ณ ที่จ่าย (ภษ.)', tax_o_out: 'นำส่งภาษี (บจ.)', tax_f_who: 'ร้านค้า / ผู้รับ', tax_f_who_ph: 'ชื่อร้านค้า (ถ้ามี)', tax_f_amt: 'จำนวนเงิน', tax_add: 'เพิ่มรายการ', tax_open_lbl: 'ยอดยกมาต้นปีงบประมาณ', tax_sg1: 'ผู้ลงบัญชี', tax_sg2: 'ผู้ตรวจสอบบัญชี', tax_sg3: 'หัวหน้าสถานศึกษา', tax_del_sure: 'ยืนยันลบ', t_tax_added: 'เพิ่มรายการแล้ว', t_tax_deleted: 'ลบรายการแล้ว', e_tax_date: 'เลือกวันที่ก่อน', e_tax_fy: 'วันที่ต้องอยู่ในปีงบประมาณนี้ (1 ต.ค. – 30 ก.ย.)', e_tax_amt: 'กรอกจำนวนเงินมากกว่า 0', e_tax_over: 'ยอดนำส่งมากกว่ายอดภาษีที่รอนำส่ง', lane_lbl: 'การใช้เงินเทียบกับแผนปฏิบัติการ', lane_ok: 'ตรงตามแผน', lane_no: 'ไม่ตรงตามแผน', f_loan_note: 'ระบบจะจัดทำสัญญายืมเงินให้พิมพ์แนบ เมื่อผู้อำนวยการอนุมัติแล้ว งานการเงินจะจ่ายเงินยืม และต้องส่งใช้ภายใน 30 วันนับจากวันที่ได้รับเงิน',
   f_use_date: 'วันที่ต้องใช้เงิน', f_vendor: 'ผู้ขาย/ผู้รับจ้าง (ถ้าทราบ)', f_reason: 'เหตุผลและความจำเป็น', btn_submit: 'บันทึกและจัดทำบันทึกขออนุมัติ',
   act_info: '{fund} · งบประมาณ {budget} · ตัดยอดแล้ว {cut} · อยู่ระหว่างดำเนินการ {hold}', act_left: 'คงเหลือ {left} บาท', link_project: 'ดูหน้าโครงการ',
   e_activity: 'กรุณาเลือกกิจกรรมตามแผนปฏิบัติการ', e_title: 'กรุณาระบุเรื่องที่ขออนุมัติ', e_items: 'กรุณาระบุรายการพร้อมจำนวนและราคาต่อหน่วยให้ครบ',
@@ -118,10 +118,10 @@ var DEF = {
   col_sent: 'ส่งเมื่อ', col_from: 'ผู้ส่ง', col_to: 'ส่งถึง', col_recv: 'ผู้รับ', col_method: 'วิธียืนยัน', col_note: 'หมายเหตุ', reg_empty: 'ไม่มีรายการ',
   qr_strip: 'สแกนเพื่อยืนยันรับเอกสาร',
   f_rtype: 'ประเภทคำขอ', rt_use: 'ขอใช้งบประมาณ', rt_change: 'ขอเปลี่ยนแปลงงบประมาณ', rt_carry: 'ขอกันเงินเหลื่อมปี',
-  chip_change: 'เปลี่ยนแปลงงบ', chip_carry: 'กันเหลื่อมปี', chip_transfer: 'ใช้งบกิจกรรมอื่น',
-  f_tr_title: 'ขอใช้งบจากกิจกรรมอื่น', f_tr_need: 'งบกิจกรรมนี้ไม่พอ ขาดอีก {short} บาท ขอใช้งบจากกิจกรรมอื่นได้ 1 กิจกรรมหรือมากกว่า',
-  f_tr_rule: 'แสดงเฉพาะกิจกรรมที่ใช้แหล่งเงินเดียวกัน ({fund}) หากเป็นกิจกรรมของผู้อื่น เจ้าของกิจกรรมต้องกดยินยอมในระบบก่อน',
-  f_tr_src: 'กิจกรรมต้นทาง', f_tr_amt: 'จำนวนเงิน', btn_add_tr: 'เพิ่มกิจกรรมต้นทาง', f_tr_sum: 'งบกิจกรรมนี้ {own} + ขอใช้จากกิจกรรมอื่น {tr} = {total} บาท', f_tr_sum2: 'รวมขอปรับเพิ่ม {tr} บาท',
+  chip_change: 'เปลี่ยนแปลงงบ', chip_carry: 'กันเหลื่อมปี', chip_transfer: 'ใช้งบโครงการอื่น',
+  f_tr_title: 'ขอใช้งบจากโครงการอื่น', f_tr_need: 'งบไม่พอ ขาดอีก {short} บาท ขอใช้งบจากโครงการอื่นได้ 1 โครงการหรือมากกว่า',
+  f_tr_rule: 'เลือกได้ทุกโครงการทุกแหล่งเงิน (โครงการนี้ใช้{fund}) เลือกตามลำดับ: โครงการ → แหล่งเงิน → กิจกรรม ผู้ขอพิจารณาเองว่าใช้ได้ตามระเบียบ (ปรึกษางานแผนก่อน) หากเป็นโครงการของผู้อื่น เจ้าของโครงการต้องกดยินยอมในระบบก่อน',
+  f_tr_src: 'โครงการ › แหล่งเงิน › กิจกรรม ต้นทาง', f_tr_amt: 'จำนวนเงิน', btn_add_tr: 'เพิ่มโครงการต้นทาง', f_tr_sum: 'งบโครงการนี้ {own} + ขอใช้จากโครงการอื่น {tr} = {total} บาท', f_tr_sum2: 'รวมขอปรับเพิ่ม {tr} บาท',
   f_dest: 'กิจกรรมที่ต้องการเพิ่มงบ', f_change_note: 'ใช้เมื่อต้องการย้ายงบระหว่างกิจกรรม โดยยังไม่จัดซื้อในตอนนี้',
   f_carry_act: 'กิจกรรมที่ต้องการกันเงิน', f_carry_amt: 'จำนวนเงินที่ขอกัน (บาท)', btn_back_s: 'กลับ', ds_from_all: 'จากงบทั้งหมด', ds_left_s: 'คงเหลือ', ds_baht_pct: '{p}% ของงบ', ds_less: 'หัก', bd_list_h: 'รายการคำขอทั้งหมดของโรงเรียน', bd_list_s: 'รวมคำขอของตัวเอง และของครูท่านอื่นทุกคน', f_commit: 'การก่อหนี้ผูกพัน', f_commit_yes: 'ก่อหนี้ผูกพันแล้ว', f_commit_yes_s: 'ลงนามในสัญญา หรือออกใบสั่งซื้อ/ใบสั่งจ้างแล้ว', f_commit_no: 'ยังไม่ก่อหนี้ผูกพัน', f_commit_no_s: 'ยังไม่ได้ลงนามในสัญญา หรือออกใบสั่งซื้อ/ใบสั่งจ้าง',
   f_use_by: 'คาดว่าจะเบิกจ่ายภายในวันที่', f_carry_note: 'เปิดรับคำขอกันเงินเหลื่อมปีช่วงปลายปีงบประมาณ ตามวันที่งานแผนงานกำหนด ยอดที่กันไว้จะไม่นำไปใช้ในปีงบประมาณปัจจุบัน',
@@ -133,10 +133,10 @@ var DEF = {
   s_dir1_carry: 'เสนอผู้อำนวยการ', d_dir1_carry: 'งานแผนงานรับเอกสาร และเสนอผู้อำนวยการลงนามอนุมัติการกันเงินไว้เบิกเหลื่อมปี',
   s_carry_rec: 'บันทึกกันเงิน', d_carry_rec: 'งานการเงินบันทึกการกันเงินไว้เบิกเหลื่อมปี ยอดนี้จะไม่นำไปใช้ในปีงบประมาณปัจจุบัน',
   role_source: 'เจ้าของงบต้นทาง', todo_consent: 'พิจารณายินยอมให้ใช้งบกิจกรรมของท่าน', todo_apply: 'ปรับงบในระบบตามที่อนุมัติ', todo_carry_rec: 'บันทึกกันเงินเหลื่อมปี',
-  a_consent_text: '{name} ขอใช้งบจาก{act}ของท่าน จำนวน {amount} บาท สำหรับเรื่อง "{title}"', btn_consent_ok: 'ยินยอม', btn_consent_no: 'ไม่ยินยอม', f_consent_note: 'กรณีไม่ยินยอม ระบุเหตุผล',
+  a_consent_text: '{name} ขอใช้งบจากโครงการ {act} ของท่าน จำนวน {amount} บาท สำหรับเรื่อง "{title}"', btn_consent_ok: 'ยินยอม', btn_consent_no: 'ไม่ยินยอม', f_consent_note: 'กรณีไม่ยินยอม ระบุเหตุผล',
   a_dir1_text_x: 'ได้รับเอกสารที่ลงนามแล้ว เสนอผู้อำนวยการ เมื่อผู้อำนวยการลงนามแล้วกดบันทึก',
   a_apply_text: 'ผู้อำนวยการอนุมัติแล้ว ปรับงบประมาณตามรายการนี้', btn_apply: 'ปรับงบแล้ว ปิดเรื่อง',
-  a_carry_text: 'ผู้อำนวยการอนุมัติแล้ว บันทึกกันเงิน {amount} บาท จาก{fund} กิจกรรม{act}', btn_carry_rec: 'บันทึกกันเงินแล้ว ปิดเรื่อง',
+  a_carry_text: 'ผู้อำนวยการอนุมัติแล้ว บันทึกกันเงิน {amount} บาท จาก{fund} โครงการ {act}', btn_carry_rec: 'บันทึกกันเงินแล้ว ปิดเรื่อง',
   lg_consent: '{name} ยินยอมให้ใช้งบ {amount} บาท', lg_consent_no: '{name} ไม่ยินยอมให้ใช้งบ: {note}', lg_adj: 'ปรับงบตามที่อนุมัติแล้ว {amount} บาท',
   t_consented: 'บันทึกการยินยอมแล้ว', t_consent_no: 'แจ้งผู้ขอแล้วว่าไม่ยินยอม', wait_consent: 'รอ {names} กดยินยอม',
   st_closed_change: 'ปรับงบเรียบร้อย ปิดเรื่อง', st_closed_carry: 'กันเงินเหลื่อมปีเรียบร้อย ปิดเรื่อง', e_consent_note: 'กรุณาระบุเหตุผล',
@@ -226,6 +226,9 @@ function act(id) { return ACTS.find(function (a) { return a.id === id; }); }
 function proj(id) { return PROJECTS.find(function (p) { return p.id === id; }); }
 function req(id) { return REQS.find(function (r) { return r.id === id; }); }
 function srcOwner(tr) { return proj(act(tr.from).project).owner; }
+/* NOBUD */function srcAct(x) { var a2 = x && act(x.from); if (!a2) return null; var p2 = proj(a2.project); return (p2.acts || []).filter(function (y) { return y.no === (+x.no || 0); })[0] || null; }
+function srcLabel(x, full) { var a2 = act(x.from); if (!a2) return ''; var p2 = proj(a2.project), s = srcAct(x); return pjCode(p2) + ' ' + p2.name + (s ? ' กิจกรรมที่ ' + s.no + ' ' + s.name : '') + (full ? ' (' + a2.fund + ')' : ''); }
+function offUse(d) { return d.type === 'use' && !!d.offPlan; }
 function trSum(r) { return (r.transfers || []).reduce(function (x, tr) { return x + tr.amount; }, 0); }
 function needsConsent(r) { return (r.transfers || []).some(function (tr) { return srcOwner(tr) !== r.owner; }); }
 function buildConsents(r) { var c = {}; (r.transfers || []).forEach(function (tr) { var o = srcOwner(tr); if (o !== r.owner) c[o] = null; }); return c; }
@@ -257,6 +260,7 @@ function trackChip(r) {
   return (r.paper ? '<span class="chip c-wait">' + T('chip_paper') + '</span> ' : '') + (r.track === 'loan' ? '<span class="chip c-info">' + T('track_loan') + '</span>' : '<span class="chip c-mute">' + T('track_bill') + '</span>') + (trSum(r) ? ' <span class="chip c-wait">' + T('chip_transfer') + '</span>' : '') + (r.itemOver ? ' <span class="chip c-wait">เกินงบรายการ</span>' : '');
 }
 function reqNo(r) { return r.id + '/2570'; }
+function holderView(r) { var c = r.status === 'active' && !pending(r) ? cur(r) : null; return c && c.online && c.role !== 'teacher' ? c.role : holderRole(r); }
 function holderRole(r) { if (r.status === 'done') return null; var last = r.custody[r.custody.length - 1]; return last ? last.to : 'teacher'; }
 function logText(l) { return l.k ? T(l.k, l.v) : ''; }
 
@@ -296,6 +300,8 @@ function restricted(r, u) {
   if (r.consents && Object.prototype.hasOwnProperty.call(r.consents, u.id)) return false;
   return true;
 }
+/* เจ้าของงบต้นทางที่ถูกขอใช้ (ไม่ใช่เจ้าของเรื่อง/ผู้ร่วมดำเนินการ) เห็นกล่องยินยอมได้ แต่ไม่เห็นเอกสาร */
+function lenderOnly(r, u) { return !!r && !!u && u.role === 'teacher' && !!r.consents && Object.prototype.hasOwnProperty.call(r.consents, u.id) && r.owner !== u.id && !isHelper(r, u) && !(r.enteredBy && r.enteredBy === u.id); }
 function isTeam(r, u) { return r.owner === u.id || isHelper(r, u); }
 /* helpers may do the legwork steps, never the ones that change the request, need the owner's own signature, or touch loan money */
 function helperMay(r) { var k = cur(r).k; return ['print', 'buy', 'inspect_sign'].indexOf(k) >= 0 && !(k === 'buy' && r.track === 'loan'); }
@@ -765,7 +771,7 @@ function bars3d(items, opt) {
 function fyStart() { var d = new Date(NOW); return new Date(d.getMonth() >= 9 ? d.getFullYear() : d.getFullYear() - 1, 9, 1).getTime(); }
 function monthIdx(ts) { var a = new Date(fyStart()), b = new Date(ts); return (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth(); }
 function statusGroups() {
-  var g = [0, 0, 0, 0, 0, 0], map = { submit: 1, consent: 1, plan_check: 1, print: 2, dir1: 2, loan_pay: 2, buy: 3, inspect_doc: 3, inspect_sign: 3, dir2: 3, cut: 4, pay: 4, apply: 4, carry_rec: 4 };
+  var g = [0, 0, 0, 0, 0, 0], map = { submit: 1, consent: 1, plan_check: 1, print: 2, dir1: 2, loan_pay: 2, buy: 3, inspect_doc: 3, inspect_sign: 3, dir2: 3, cut: 4, pay: 4, apply: 4, carry_rec: 4, evid: 3, loan_ret: 4, rpay: 4 };
   REQS.forEach(function (r) { if (r.status === 'rejected') return; if (r.status === 'done') g[5]++; else if (r.status === 'returned') g[0]++; else g[map[cur(r).k] || 1]++; });
   return g;
 }
@@ -1128,7 +1134,7 @@ function render() {
     var b = (k === 'queue' || k === 'board') && mine ? '<span class="badge">' + mine + '</span>' : '';
     return '<button type="button" data-tab="' + k + '" class="' + (S.tab === k && !S.open && !S.doc ? 'on' : '') + '">' + T(TABKEY[k]) + b + '</button>';
   }).join('') + '</span>';
-  if (S.doc && S.doc.type !== 'project' && S.u && restricted(req(S.doc.id), S.u)) { S.open = S.doc.id; S.doc = null; }
+  if (S.doc && S.doc.type !== 'project' && S.u && (restricted(req(S.doc.id), S.u) || lenderOnly(req(S.doc.id), S.u))) { S.open = S.doc.id; S.doc = null; }
   if (S.doc) vDoc(); else if (S.open) vDetail(req(S.open)); else ({ mine: vMine, budget: vBudget, new: vNew, queue: vQueue, all: vAll, overview: vOverview, loans: vLoans, tax: vTax, carryin: function () { return window.vCarryin && window.vCarryin(); }, register: vRegister, paper: vPaper, recur: vRecur, site: vSite, board: vBoard, dash: vDash, users: vUsers })[S.tab]();
   $('chgCount').textContent = Object.keys(DEF).filter(function (k) { return L[k] !== DEF[k]; }).length;
 }
@@ -1211,7 +1217,7 @@ function reqItem(r, showOwner) {
   var a = act(r.act), tk = todoKey(r, S.u);
   return '<button type="button" class="item' + (tk ? ' act' : '') + '" data-open="' + r.id + '"><div class="row between" style="align-items:flex-start"><div style="min-width:0;flex:1">' +
     '<div><b>' + esc(r.title) + '</b> ' + trackChip(r) + (S.u.role === 'teacher' && r.owner === S.u.id && showOwner ? ' <span class="chip c-info">' + T('chip_mine') + '</span>' : '') + (isHelper(r, S.u) ? ' <span class="chip c-ok">' + T('chip_help') + '</span>' : '') + '</div>' +
-    '<div class="muted small">' + T('no_label') + ' ' + reqNo(r) + (showOwner ? ' · ' + esc(USERS[r.owner].name) : '') + ' · ' + esc(a.name) + '</div>' +
+    '<div class="muted small">' + T('no_label') + ' ' + reqNo(r) + (showOwner ? ' · ' + esc(USERS[r.owner].name) : '') + ' · ' + esc(pjCode(proj(a.project)) + ' · ' + a.name) + '</div>' +
     '<div style="margin-top:4px">' + statusLine(r) + '</div>' + miniHtml(r) +
     (tk ? '<div class="small" style="margin-top:6px;color:var(--wait);font-weight:600">' + T('todo_prefix') + ' ' + T(tk) + '</div>' : '') +
     '</div><div style="text-align:right">' + (restricted(r, S.u) ? '' : '<b class="num">' + baht(r.actual || r.amount) + '</b><div class="muted small">' + T('baht') + '</div>') + '<div style="margin-top:4px">' + ageChip(r) + '</div></div></div></button>';
@@ -1315,7 +1321,7 @@ function itemUseMap(except) {
   return m;
 }
 function planOn(d) {
-  if (d.type !== 'use' || !d.act || !act(d.act)) return false;
+  if (d.type !== 'use' || !d.act || !act(d.act) || d.offPlan) return false;
   if (d.editId) { var er = req(d.editId); if (er && !er.itemSel) return false; }
   return planOfAct(d.act).length > 0;
 }
@@ -1467,7 +1473,7 @@ function legApply(r, d, now) {
   }
   try { if (window.legDone) window.legDone(r); } catch (e) {}
 }
-function newDraft(actId, type) { return { type: type || 'use', kind: 'proc', svcKind: SVC_KINDS[0], act: actId || '', actNo: 1, form: '01', insp: [], lines: [{ name: '', amt: '' }], buyHire: 'จัดซื้อ', actDate: '', place: '', memoNo: '', quote: null, quoteName: '',  items: [{ name: '', qty: 1, unit: '', price: '' }], track: 'bill', vendor: '', reason: '', useDate: '', title: '', transfers: [], amount: '', commit: 'no', useBy: '', sel: {}, xl: [], overReason: '', legacy: false, legStep: '', legDb: '', legDate: '', legLoanNo: '', legLoanDate: '', legDue: '', legPaid: '', legActual: '', legCut: '' }; }
+function newDraft(actId, type) { return { type: type || 'use', kind: 'proc', svcKind: SVC_KINDS[0], act: actId || '', actNo: 1, form: '01', insp: [], lines: [{ name: '', amt: '' }], buyHire: 'จัดซื้อ', actDate: '', place: '', memoNo: '', quote: null, quoteName: '',  items: [{ name: '', qty: 1, unit: '', price: '' }], track: 'bill', vendor: '', reason: '', useDate: '', title: '', transfers: [], amount: '', commit: 'no', useBy: '', sel: {}, xl: [], overReason: '', offPlan: false, offAct: '', legacy: false, legStep: '', legDb: '', legDate: '', legLoanNo: '', legLoanDate: '', legDue: '', legPaid: '', legActual: '', legCut: '' }; }
 function itemsTotal(d) { if (d.type !== 'use') return 0; if (planOn(d)) return planTotal(d); return d.form === '02' ? (d.lines || []).reduce(function (s, l) { return s + (Number(l.amt) || 0); }, 0) : Number(d.amount) || 0; }
 function trTotal(d) { return d.transfers.reduce(function (s, x) { return s + (Number(x.amount) || 0); }, 0); }
 /* what this request itself holds on an activity, so editing it doesn't count its own money twice */
@@ -1479,7 +1485,7 @@ function ownHoldOn(r, actId) {
 }
 function leftFor(d, actId) { return stats(act(actId)).left + ownHoldOn(d.editId ? req(d.editId) : null, actId); }
 var TITLE_PH = { use: 'จัดซื้อวัสดุสำหรับการทดลองเรื่องแรงและการเคลื่อนที่', change: 'ปรับงบจากกิจกรรม... ไปกิจกรรม...', carry: 'กันเงินกิจกรรม... ไว้ใช้ปีงบประมาณถัดไป' };
-function trSumHtml(d) { var own = d.act ? Math.max(0, leftFor(d, d.act)) : 0; return d.type === 'use' ? T('f_tr_sum', { own: baht(own), tr: baht(trTotal(d)), total: baht(own + trTotal(d)) }) : T('f_tr_sum2', { tr: baht(trTotal(d)) }); }
+function trSumHtml(d) { var own = d.act && !offUse(d) ? Math.max(0, leftFor(d, d.act)) : 0; return d.type === 'use' ? T('f_tr_sum', { own: baht(own), tr: baht(trTotal(d)), total: baht(own + trTotal(d)) }) : T('f_tr_sum2', { tr: baht(trTotal(d)) }); }
 function vPaper() {
   if (S.draft && S.draft.forUser) return vNew();
   var ts = Object.keys(USERS).filter(function (k) { return !USERS[k].disabled && USERS[k].role !== 'director' && myActs(k).length; }).sort(function (a, b) { return USERS[a].name.localeCompare(USERS[b].name, 'th'); });
@@ -1513,17 +1519,22 @@ function vNew() {
 }
 function vNew0() {
   var d = S.draft || (S.draft = newDraft(myActs()[0] && myActs()[0].id)), a = d.act ? act(d.act) : null, st = a ? stats(a) : null, owner = d.forUser || S.u.id;
-  var own = a ? leftFor(d, a.id) : 0, tot = d.type === 'use' ? itemsTotal(d) : 0, short = d.type === 'use' ? tot - own : 0;
-  var showTr = !!a && (d.type === 'change' || (d.type === 'use' && (short > 0 || d.transfers.length)));
+  var own = a && !offUse(d) ? leftFor(d, a.id) : 0, tot = d.type === 'use' ? itemsTotal(d) : 0, short = d.type === 'use' ? tot - own : 0, noBud = !!a && d.type === 'use' && (offUse(d) || own <= 0);
+  var showTr = !!a && (d.type === 'change' || (d.type === 'use' && (short > 0 || noBud || d.transfers.length)));
   if (showTr && !d.transfers.length) d.transfers.push({ from: '', amount: d.type === 'use' && short > 0 ? short : '' });
-  var srcs = a ? ACTS.filter(function (x) { return x.id !== a.id && x.fund === a.fund; }) : [];
+  /* TRFIX */var srcProjs = function () { return PROJECTS.filter(function (pp) { return srcs.some(function (y) { return y.project === pp.id; }); }); };
+  var srcs = a ? ACTS.filter(function (x) { return x.id !== a.id; }).sort(function (x, y) { return (x.fund === a.fund ? 0 : 1) - (y.fund === a.fund ? 0 : 1); }) : [];
   var trBlock = !showTr ? '' : '<div class="card" id="trBox" style="margin-top:14px;background:var(--surface2)"><h3>' + T('f_tr_title') + '</h3>' +
     (d.type === 'use' && short > 0 ? '<div class="small" style="color:var(--wait);margin-top:4px">' + T('f_tr_need', { short: baht(short) }) + '</div>' : '') +
     '<div class="small muted" style="margin-top:4px">' + T('f_tr_rule', { fund: a.fund }) + '</div>' +
     '<div class="table" style="margin-top:8px"><table><thead><tr><th>' + T('f_tr_src') + '</th><th class="n">' + T('f_tr_amt') + '</th><th></th></tr></thead><tbody>' +
     d.transfers.map(function (x, i) {
-      return '<tr><td style="min-width:150px"><select id="tr' + i + 'f" data-tr="' + i + '" data-f="from" aria-label="' + esc(t('f_tr_src')) + '"><option value="">—</option>' + srcs.map(function (y) {
-        var p2 = proj(y.project); return '<option value="' + y.id + '"' + (x.from === y.id ? ' selected' : '') + '>' + esc(p2.code + ' ' + p2.name + ' · ' + USERS[p2.owner].name) + ' (' + esc(t('act_left', { left: baht(leftFor(d, y.id)) })) + ')</option>'; }).join('') + '</select></td>' +
+      var pid = x.proj || (x.from && act(x.from) ? act(x.from).project : ''), lines = pid ? srcs.filter(function (y) { return y.project === pid; }) : [], p2 = pid ? proj(pid) : null;
+      if (lines.length === 1 && x.from !== lines[0].id) { x.from = lines[0].id; x.no = ''; }
+      var pOpts = srcProjs().map(function (pp) { var left = srcs.filter(function (y) { return y.project === pp.id; }).reduce(function (s, y) { return s + Math.max(0, leftFor(d, y.id)); }, 0); return '<option value="' + pp.id + '"' + (pp.id === pid ? ' selected' : '') + '>' + esc(pjCode(pp) + ' ' + pp.name + ' · ' + USERS[pp.owner].name) + ' (' + esc(left > 0 ? t('act_left', { left: baht(left) }) : 'ไม่มีงบคงเหลือ') + ')</option>'; }).join('');
+      var fSel = lines.length > 1 ? '<select id="tr' + i + 'f" data-trf="' + i + '" aria-label="แหล่งเงินต้นทาง" style="margin-top:6px"><option value="">— เลือกแหล่งเงิน —</option>' + lines.map(function (y) { return '<option value="' + y.id + '"' + (x.from === y.id ? ' selected' : '') + '>' + esc(y.fund) + ' (' + esc(t('act_left', { left: baht(leftFor(d, y.id)) })) + ')</option>'; }).join('') + '</select>' : (lines.length === 1 ? '<div class="small muted" style="margin-top:4px">แหล่งเงิน: ' + esc(lines[0].fund) + ' · ' + esc(t('act_left', { left: baht(leftFor(d, lines[0].id)) })) + '</div>' : '');
+      var aSel = p2 && x.from && (p2.acts || []).length ? '<select id="tr' + i + 'n" data-trn="' + i + '" aria-label="กิจกรรมต้นทาง" style="margin-top:6px"><option value="">— เลือกกิจกรรม —</option>' + p2.acts.map(function (y) { return '<option value="' + y.no + '"' + (+x.no === y.no ? ' selected' : '') + '>' + esc('กิจกรรมที่ ' + y.no + ' ' + y.name) + '</option>'; }).join('') + '</select>' : '';
+      return '<tr><td style="min-width:150px"><select id="tr' + i + 'p" data-trp="' + i + '" aria-label="โครงการต้นทาง"><option value="">— เลือกโครงการ —</option>' + pOpts + '</select>' + fSel + aSel + '</td>' +
         '<td class="n"><input id="tr' + i + 'a" type="number" min="1" step="0.01" style="width:110px" data-tr="' + i + '" data-f="amount" value="' + esc(x.amount) + '" aria-label="' + esc(t('f_tr_amt')) + '"></td>' +
         '<td>' + (d.transfers.length > 1 ? '<button type="button" class="sm danger" data-deltr="' + i + '">' + T('btn_del') + '</button>' : '') + '</td></tr>';
     }).join('') + '<tr><td colspan="3"><button type="button" class="sm" id="addTr">' + T('btn_add_tr') + '</button></td></tr></tbody></table></div>' +
@@ -1547,8 +1558,11 @@ function vNew0() {
     { k: 'carry', t: 'rt_carry', s: 'rt_carry_s', ic: HI.chart, dis: d.editId && d.type !== 'carry' }]) +
     (d.type === 'change' ? '<div class="small muted" style="margin-top:6px">' + T('f_change_note') + '</div>' : d.type === 'carry' ? '<div class="note" style="margin-top:8px">' + T('f_carry_note') + '</div>' : '');
   var actSel = '<label for="nAct">' + T(d.type === 'change' ? 'f_dest' : d.type === 'carry' ? 'f_carry_act' : 'f_activity') + '</label><select id="nAct"><option value="">—</option>' + myActs(owner).map(function (x) { var p2 = proj(x.project); return '<option value="' + x.id + '"' + (x.id === d.act ? ' selected' : '') + '>' + esc(p2.code + ' ' + p2.name + ' › ' + x.name) + ' (' + esc(t('act_left', { left: baht(leftFor(d, x.id)) })) + ')</option>'; }).join('') + '</select>' +
-    (a && d.type !== 'change' ? '<label for="nActNo">' + T('f_actno') + '</label><select id="nActNo">' + proj(a.project).acts.map(function (x) { var pn = planFor(d.act, x.no).length; return '<option value="' + x.no + '"' + (+d.actNo === x.no ? ' selected' : '') + '>' + esc('กิจกรรมที่ ' + x.no + ' ' + x.name) + (planOfAct(d.act).length ? ' (' + pn + ' รายการตามแผน)' : '') + '</option>'; }).join('') + '</select>' : '') +
+    (a && d.type !== 'change' && !offUse(d) ? '<label for="nActNo">' + T('f_actno') + '</label><select id="nActNo">' + proj(a.project).acts.map(function (x) { var pn = planFor(d.act, x.no).length; return '<option value="' + x.no + '"' + (+d.actNo === x.no ? ' selected' : '') + '>' + esc('กิจกรรมที่ ' + x.no + ' ' + x.name) + (planOfAct(d.act).length ? ' (' + pn + ' รายการตามแผน)' : '') + '</option>'; }).join('') + '</select>' : '') +
+    (a && d.type === 'use' ? '<label style="font-weight:400;display:flex;gap:8px;align-items:flex-start;margin:10px 0 0"><input type="checkbox" id="nOff" style="width:auto;flex:none;margin-top:4px"' + (d.offPlan ? ' checked' : '') + '><span style="flex:1 1 auto;min-width:0">กิจกรรมที่จะทำไม่มีในโครงการ แต่จำเป็นต้องดำเนินการ (ขอใช้งบจากโครงการอื่น)</span></label>' +
+      (d.offPlan ? '<label for="nOffAct">ชื่อกิจกรรมที่จะดำเนินการ</label><input id="nOffAct" value="' + esc(d.offAct || '') + '" placeholder="เช่น จัดกิจกรรมวันวิทยาศาสตร์แห่งชาติ">' : '') : '') +
     (a ? '<div class="small muted" style="margin-top:6px">' + T('act_info', { fund: a.fund, budget: baht(st.budget), cut: baht(st.cut), hold: baht(st.hold) }) + ' · <b style="color:var(--ok)">' + T('act_left', { left: baht(own) }) + '</b> · <button type="button" class="link" data-doc="project" data-id="' + a.project + '">' + T('link_project') + '</button></div>' : '');
+  if (noBud) actSel += '<div class="note" id="noBud" style="margin-top:10px;border-color:var(--wait);background:#FFF6E5"><b style="color:var(--wait)">' + (offUse(d) ? 'กิจกรรมนี้ไม่มีในโครงการ จึงไม่มีงบประมาณของตนเอง' : 'โครงการนี้ไม่มีงบประมาณคงเหลือ (' + esc(a.fund) + ')') + '</b><div class="small" style="margin-top:4px">ขอใช้งบจากโครงการอื่นได้ที่กล่อง "ขอใช้งบจากโครงการอื่น" ด้านล่าง: เลือกโครงการ → แหล่งเงิน → กิจกรรม แล้วกรอกจำนวนเงิน · ควรปรึกษางานแผนก่อนยื่นเรื่อง</div></div>';
   var fcode = d.type === 'carry' ? '03' : d.form === '02' ? '02' : '01', yr = new Date().getFullYear() + 543;
   var noBox = d.type === 'change' ? '' : '<label for="nNo">' + T('f_memo_no') + '</label><div class="pfx"><span>งป. ' + fcode + '-</span><input id="nNo" inputmode="numeric" value="' + esc(d.memoNo) + '" placeholder="' + esc(t('f_memo_no_ph')) + '" aria-label="' + esc(t('f_memo_no')) + '"><span>/' + yr + '</span></div><div class="small muted" style="margin-top:4px">' + T('f_memo_no_hint') + '</div>';
   var purpose = '<label for="nTitle">' + T(d.type === 'use' ? 'f_purpose' : 'f_title') + '</label>' + (d.type === 'use' ? '<input id="nTitle" value="' + esc(d.title) + '" placeholder="' + esc(t(d.kind === 'svc' ? 'f_purpose_ph_svc' : 'f_purpose_ph')) + '"><div class="small muted" style="margin-top:4px">' + T('f_purpose_hint') + '</div>' : '<input id="nTitle" value="' + esc(d.title) + '" placeholder="' + esc(TITLE_PH[d.type]) + '">');
@@ -1619,26 +1633,32 @@ function bindNew() {
   if ($('nQuoteDel')) $('nQuoteDel').onclick = function () { keep(); d.quote = null; d.quoteName = ''; vNew(); };
   if ($('nActNo')) $('nActNo').onchange = function () { d.actNo = +this.value; if (planOn(d)) { d.sel = {}; d.xl = []; d.transfers = []; keep(); vNew(); } };
   q('[data-ins]', function (x) { x.onchange = function () { d.insp[+x.dataset.ins] = x.value; $('nErr').textContent = ''; }; });
+  if ($('nOff')) $('nOff').onchange = function () { keep(); d.offPlan = this.checked; d.sel = {}; d.xl = []; if (d.offPlan) d.actNo = 1; vNew(); };
+  q('[data-trp]', function (s) { s.onchange = function () { keep(); var x = d.transfers[+s.dataset.trp]; x.proj = s.value; x.from = ''; x.no = ''; vNew(); }; });
+  q('[data-trf]', function (s) { s.onchange = function () { keep(); var x = d.transfers[+s.dataset.trf]; x.from = s.value; x.no = ''; vNew(); }; });
+  q('[data-trn]', function (s) { s.onchange = function () { d.transfers[+s.dataset.trn].no = s.value; $('nErr').textContent = ''; }; });
   q('[data-tr]', function (i) { var h = function () { d.transfers[+i.dataset.tr][i.dataset.f] = i.value; $('nErr').textContent = ''; $('trSum').innerHTML = trSumHtml(d); }; i.oninput = h; i.onchange = h; });
   $('nf').onsubmit = function (e) {
     e.preventDefault(); keep();
-    var ek = '', ev = {}, tot = 0, trs = [], own = d.act ? leftFor(d, d.act) : 0;
+    var ek = '', ev = {}, tot = 0, trs = [], own = d.act && !offUse(d) ? leftFor(d, d.act) : 0;
     var lines = d.lines.filter(function (l) { return String(l.name).trim() || l.amt; });
     var checkTr = function (need) {
-      var list = d.transfers.filter(function (x) { return x.from || x.amount; });
+      var list = d.transfers.filter(function (x) { return x.from || x.amount || x.proj; });
       if (!list.length) return 'e_tr_none';
       for (var i = 0; i < list.length; i++) {
         var x = list[i]; if (!x.from || !(Number(x.amount) > 0)) return 'e_tr_src';
+        var p3 = proj(act(x.from).project); if ((p3.acts || []).length && !(+x.no > 0)) return '!กรุณาเลือกกิจกรรมของโครงการต้นทาง (' + p3.name + ')';
         if (list.filter(function (y) { return y.from === x.from; }).length > 1) return 'e_tr_dup';
         if (Number(x.amount) > leftFor(d, x.from)) { ev = { act: proj(act(x.from).project).name, left: baht(leftFor(d, x.from)) }; return 'e_tr_over'; }
       }
       var sum = list.reduce(function (s2, x) { return s2 + Number(x.amount); }, 0);
       if (need > 0 && sum < need) { ev = { short: baht(need - sum) }; return 'e_tr_short'; }
-      trs = list.map(function (x) { return { from: x.from, amount: Number(x.amount) }; });
+      trs = list.map(function (x) { return { from: x.from, no: +x.no || 0, amount: Number(x.amount) }; });
       return '';
     };
     if (!d.act) ek = 'e_activity';
     else if (!d.title.trim()) ek = d.type === 'use' ? 'e_purpose' : 'e_title';
+    else if (offUse(d) && !String(d.offAct || '').trim()) ek = '!กรุณาระบุชื่อกิจกรรมที่จะดำเนินการ (กิจกรรมที่ไม่มีในโครงการ)';
     else if (d.type === 'use') {
       tot = itemsTotal(d);
       if (d.form === '02' && !planOn(d) && (!lines.length || lines.some(function (l) { return !String(l.name).trim() || !(Number(l.amt) > 0); }))) ek = 'e_lines';
@@ -1657,7 +1677,7 @@ function bindNew() {
     var items = d.type !== 'use' ? [] : planOn(d) ? planItemsOut(d) : d.form === '02' ? lines.map(function (l) { return { name: String(l.name).trim(), qty: 1, unit: '', price: Number(l.amt) }; }) : [{ name: d.title.trim(), qty: 1, unit: '', price: tot }];
     var now = Date.now(), fields = { type: d.type, act: d.act, actNo: +d.actNo || 1, form: d.type === 'use' ? d.form : '', insp: d.type === 'use' && d.form === '01' ? d.insp.slice(0, tot >= 5000 ? 3 : 1) : [],
       title: d.title.trim(), reason: d.reason, transfers: trs, amount: tot, items: items, docNo: String(d.memoNo || '').trim(), buyHire: d.buyHire, actDate: d.actDate, place: d.place,
-      quote: d.quote || null, quoteName: d.quoteName || '', vat: d.type === 'use' && d.kind !== 'svc' && d.form === '01' && !!d.vat, track: d.type === 'use' ? d.track : 'bill', vendor: '', useDate: d.type === 'use' ? d.useDate : '', commit: d.commit, useBy: d.type === 'carry' ? d.useBy : '' };
+      quote: d.quote || null, quoteName: d.quoteName || '', vat: d.type === 'use' && d.kind !== 'svc' && d.form === '01' && !!d.vat, track: d.type === 'use' ? d.track : 'bill', vendor: '', useDate: d.type === 'use' ? d.useDate : '', commit: d.commit, useBy: d.type === 'carry' ? d.useBy : '', offPlan: offUse(d), offAct: offUse(d) ? String(d.offAct || '').trim() : '' };
     if (d.type === 'use' && planOn(d)) { var po = planOver(d); fields.itemSel = planSelOut(d); fields.itemOver = po.total > 0 ? { total: po.total, list: po.list, reason: String(d.overReason || '').trim() } : null; }
     if (d.editId) {
       var er = req(d.editId); Object.assign(er, fields); er.consents = buildConsents(er); if (er.paper && d.scan) { er.paperScan = d.scan; er.paperScanName = d.scanName; }
@@ -1675,14 +1695,14 @@ function keep() {
   var d = S.draft; if (!d || !$('nTitle')) return;
   var v = function (id, k) { if ($(id)) d[k] = $(id).value; };
   if ($('nActNo')) d.actNo = +$('nActNo').value;
-  if ($('nVat')) d.vat = $('nVat').checked; v('nTitle', 'title'); v('nRea', 'reason'); v('nOver', 'overReason'); v('nUse', 'useDate'); v('nAmt', 'amount'); v('nUseBy', 'useBy'); v('nNo', 'memoNo'); v('nDate', 'actDate'); v('nPlace', 'place'); v('lgDate', 'legDate'); v('lgDb', 'legDb'); v('lgLoanNo', 'legLoanNo'); v('lgPaid', 'legPaid'); v('lgLoanDate', 'legLoanDate'); v('lgDue', 'legDue'); v('lgAct', 'legActual'); v('lgCut', 'legCut');
+  if ($('nVat')) d.vat = $('nVat').checked; v('nTitle', 'title'); v('nRea', 'reason'); v('nOver', 'overReason'); v('nOffAct', 'offAct'); v('nUse', 'useDate'); v('nAmt', 'amount'); v('nUseBy', 'useBy'); v('nNo', 'memoNo'); v('nDate', 'actDate'); v('nPlace', 'place'); v('lgDate', 'legDate'); v('lgDb', 'legDb'); v('lgLoanNo', 'legLoanNo'); v('lgPaid', 'legPaid'); v('lgLoanDate', 'legLoanDate'); v('lgDue', 'legDue'); v('lgAct', 'legActual'); v('lgCut', 'legCut');
   [].forEach.call(document.querySelectorAll('[data-ln]'), function (i) { d.lines[+i.dataset.ln][i.dataset.f] = i.value; });
 }
 
 function vQueue() {
   var u = S.u;
   var conf = REQS.filter(function (r) { return canConfirm(r, u); }), doit = REQS.filter(function (r) { return canAct(r, u); });
-  var held = REQS.filter(function (r) { return r.status === 'active' && !pending(r) && holderRole(r) === u.role && !canAct(r, u); });
+  var held = REQS.filter(function (r) { return r.status === 'active' && !pending(r) && holderView(r) === u.role && !canAct(r, u); });
   var sec = function (tk, sk, list, ek) { return '<h3 style="margin:20px 0 4px">' + T(tk) + ' <span class="muted small num">' + list.length + '</span></h3>' + (sk ? '<div class="muted small" style="margin-bottom:8px">' + T(sk) + '</div>' : '') +
     (list.length ? '<div class="list">' + list.sort(function (a, b) { return lastMove(a) - lastMove(b); }).map(function (r) { return reqItem(r, true); }).join('') + '</div>' : '<div class="card empty">' + T(ek) + '</div>'); };
   $('view').innerHTML = '<h2>' + T('menu_queue') + ' · ' + roleT(u.role) + '</h2>' +
@@ -1703,7 +1723,7 @@ function vAll() {
     '<div class="seg" style="margin:12px 0">' + [['active', 'fl_active'], ['lost', 'fl_lost'], ['returned', 'fl_returned'], ['done', 'fl_done'], ['all', 'fl_all']].map(function (x) { return '<button type="button" data-filter="' + x[0] + '" class="' + (f === x[0] ? 'on' : '') + '">' + T(x[1]) + (x[0] === 'lost' ? ' (' + nPend + ')' : '') + '</button>'; }).join('') + '</div>' +
     (list.length ? '<div class="table"><table><thead><tr><th>' + T('no_label') + '</th><th>' + T('col_title') + '</th><th>' + T('role_teacher') + '</th><th class="n">' + T('col_amount') + '</th><th>' + T('col_step') + '</th><th>' + T('col_holder') + '</th><th>' + T('col_wait') + '</th></tr></thead><tbody>' +
       list.map(function (r) {
-        var p = pending(r), h = holderRole(r);
+        var p = pending(r), h = holderView(r);
         return '<tr class="click" data-open="' + r.id + '"><td class="num">' + reqNo(r) + '</td><td>' + esc(r.title) + '<div>' + trackChip(r) + '</div></td><td class="small">' + esc(USERS[r.owner].name) + '</td><td class="n">' + baht(r.actual || r.amount) + '</td>' +
           '<td class="small" style="min-width:250px">' + (r.status === 'active' ? T('s_' + cur(r).s) : statusLine(r)) + miniHtml(r) + '</td>' +
           '<td class="small">' + (r.status === 'done' ? '<span class="muted">' + T('holder_closed') + '</span>' : p ? '<span style="color:var(--wait)">' + T('holder_moving', { to: t('role_' + p.to) }) + '</span>' : (h === 'teacher' ? esc(USERS[r.owner].name) : roleT(h))) + '</td><td>' + ageChip(r) + '</td></tr>';
@@ -1957,7 +1977,7 @@ function vOverview() {
   var all = sumStats(ACTS), funds = {};
   ACTS.forEach(function (a) { (funds[a.fund] = funds[a.fund] || []).push(a); });
   var where = { plan: 0, supply: 0, finance: 0, teacher: 0, moving: 0 };
-  REQS.forEach(function (r) { if (r.status === 'done' || r.status === 'rejected') return; if (pending(r)) where.moving++; else where[holderRole(r)]++; });
+  REQS.forEach(function (r) { if (r.status === 'done' || r.status === 'rejected') return; /* STAFFFIX */if (pending(r)) where.moving++; else { var hv = holderView(r); where[hv === 'source' || !(hv in where) ? 'teacher' : hv]++; } });
   var loans = REQS.filter(function (r) { return r.loan && r.status !== 'done'; });
   var heads = moneyHeads(), carries = REQS.filter(function (r) { return r.type === 'carry' && r.status !== 'rejected'; });
   var h = '<h2>' + T('menu_overview') + '</h2><div class="stats" style="margin:14px 0 8px"><div><small>' + T('m_budget') + '</small><b class="num">' + baht(all.budget) + '</b></div><div><small>' + T('m_cut') + '</small><b class="num">' + baht(all.cut) + '</b></div><div><small>' + T('m_hold') + '</small><b class="num" style="color:var(--wait)">' + baht(all.hold) + '</b></div><div><small>' + T('m_carry') + '</small><b class="num" style="color:var(--bar-carry)">' + baht(all.carry) + '</b></div><div><small>' + T('m_left') + '</small><b class="num" style="color:var(--ok)">' + baht(all.left) + '</b></div></div>' + legend() +
@@ -2023,7 +2043,7 @@ function placeBub() {
 }
 function vDetail(r) {
   var a = act(r.act), p = proj(a.project), st = stats(a), u = S.u;
-  var hr = holderRole(r), pd = pending(r), lastC = r.custody.filter(function (c) { return c.by; }).pop();
+  var hr = holderView(r), pd = pending(r), lastC = r.custody.filter(function (c) { return c.by; }).pop();
   var helpers = r.helpers || [], own = r.owner === u.id;
   var cand = Object.keys(USERS).filter(function (k) { return (USERS[k].roles || [USERS[k].role]).indexOf('teacher') >= 0 && !USERS[k].disabled && k !== r.owner && helpers.indexOf(k) < 0; });
   var team = '<section class="card"><h3>' + T('hp_title') + '</h3><div class="stack" style="gap:6px;margin-top:8px">' +
@@ -2040,8 +2060,8 @@ function vDetail(r) {
   var locked = !canPrint(r) && r.owner === u.id, RS = restricted(r, u);
   var docs = docsCard(r, u, p, own);
   var trList = (r.transfers || []).length ? '<dt>' + T(r.type === 'change' ? 'f_tr_src' : 'i_transfers') + '</dt><dd>' + r.transfers.map(function (x) { var o = srcOwner(x), ok = o === r.owner ? 'tr_self' : (r.consents && r.consents[o]) || r.adjApplied ? 'tr_ok' : 'tr_wait';
-      return '<div style="margin-bottom:4px">' + esc(act(x.from).name) + ' · <span class="num">' + baht(x.amount) + '</span> ' + T('baht') + '<div class="small" style="color:' + (ok === 'tr_wait' ? 'var(--wait)' : 'var(--ok)') + '">' + T(ok) + (ok === 'tr_self' ? '' : ' · ' + esc(USERS[o].name)) + '</div></div>'; }).join('') + '</dd>' : '';
-  var info = '<section class="card"><dl class="kv"><dt>' + T('i_type') + '</dt><dd>' + (r.recur ? T('rt_recur') : T('rt_' + r.type) + (r.kind === 'svc' ? ' · ' + esc(r.svcKind) : '')) + '</dd><dt>' + T('i_channel') + '</dt><dd>' + (r.paper ? T('ch_paper', { name: USERS[r.enteredBy].name }) + (r.paperScan ? ' · <button type="button" class="link" id="ppView">' + T('pp_view_scan') + '</button>' : '') : T('ch_online')) + '</dd><dt>' + T('no_label') + '</dt><dd class="num">' + reqNo(r) + '</dd><dt>' + T('role_teacher') + '</dt><dd>' + esc(USERS[r.owner].name) + '</dd><dt>' + T('i_project') + '</dt><dd>' + esc(p.code + ' ' + p.name) + '</dd>' + (r.type !== 'change' ? '<dt>' + T('f_actno') + '</dt><dd>' + esc('กิจกรรมที่ ' + actOf(r).no + ' ' + actOf(r).name) + '</dd>' : '') + '<dt>' + T('col_fund') + '</dt><dd>' + esc(a.fund) + '</dd>' + (r.docNo ? '<dt>' + T('f_memo_no') + '</dt><dd>' + esc(docNoOf(r, r.type === 'carry' ? '03' : r.form === '02' ? '02' : '01')) + '</dd>' : '') + (r.quote ? '<dt>' + T('f_quote') + '</dt><dd><button type="button" class="link" id="qView">' + esc(r.quoteName || 'ใบเสนอราคา') + '</button></dd>' : '') +
+      return '<div style="margin-bottom:4px">' + esc(srcLabel(x, 1)) + ' · <span class="num">' + baht(x.amount) + '</span> ' + T('baht') + '<div class="small" style="color:' + (ok === 'tr_wait' ? 'var(--wait)' : 'var(--ok)') + '">' + T(ok) + (ok === 'tr_self' ? '' : ' · ' + esc(USERS[o].name)) + '</div></div>'; }).join('') + '</dd>' : '';
+  var info = '<section class="card"><dl class="kv"><dt>' + T('i_type') + '</dt><dd>' + (r.recur ? T('rt_recur') : T('rt_' + r.type) + (r.kind === 'svc' ? ' · ' + esc(r.svcKind) : '')) + '</dd><dt>' + T('i_channel') + '</dt><dd>' + (r.paper ? T('ch_paper', { name: USERS[r.enteredBy].name }) + (r.paperScan ? ' · <button type="button" class="link" id="ppView">' + T('pp_view_scan') + '</button>' : '') : T('ch_online')) + '</dd><dt>' + T('no_label') + '</dt><dd class="num">' + reqNo(r) + '</dd><dt>' + T('role_teacher') + '</dt><dd>' + esc(USERS[r.owner].name) + '</dd><dt>' + T('i_project') + '</dt><dd>' + esc(p.code + ' ' + p.name) + '</dd>' + (r.type !== 'change' ? '<dt>' + T('f_actno') + '</dt><dd>' + esc(r.offPlan ? 'กิจกรรมนอกโครงการ: ' + r.offAct : 'กิจกรรมที่ ' + actOf(r).no + ' ' + actOf(r).name) + '</dd>' : '') + '<dt>' + T('col_fund') + '</dt><dd>' + esc(a.fund) + '</dd>' + (r.docNo ? '<dt>' + T('f_memo_no') + '</dt><dd>' + esc(docNoOf(r, r.type === 'carry' ? '03' : r.form === '02' ? '02' : '01')) + '</dd>' : '') + (r.quote ? '<dt>' + T('f_quote') + '</dt><dd><button type="button" class="link" id="qView">' + esc(r.quoteName || 'ใบเสนอราคา') + '</button></dd>' : '') +
     '<dt>' + T('i_amount') + '</dt><dd class="num">' + baht(r.amount) + ' ' + T('baht') + '</dd>' + trList +
     (r.type === 'carry' ? '<dt>' + T('i_commit') + '</dt><dd>' + T(r.commit === 'yes' ? 'f_commit_yes' : 'f_commit_no') + '</dd><dt>' + T('i_use_by') + '</dt><dd>' + (r.useBy ? d8(new Date(r.useBy + 'T00:00:00').getTime()) : '-') + '</dd>' : '') + (r.actual ? '<dt>' + T('i_actual') + '</dt><dd class="num">' + baht(r.actual) + ' ' + T('baht') + '</dd>' : '') +
     (r.loan ? '<dt>' + T('i_loan') + '</dt><dd class="num">' + baht(r.loan.paid) + ' ' + T('baht') + ' · ' + T('i_loan_due', { date: d8(r.loan.due) }) + '</dd>' : '') +
@@ -2091,10 +2111,10 @@ function actionPanel0(r, u) {
   if (cur(r).role === 'teacher' && r.owner !== u.id && !r.paper) { var box0 = box; box = function (tk, body, tv) { return box0(tk, '<div class="note" style="margin:6px 0 10px">' + T('hp_acting', { owner: USERS[r.owner].name }) + '</div>' + body, tv); }; }
   var sw = '<div class="small muted">' + T('track_switch_lbl') + '</div><div class="seg" style="margin:4px 0"><button type="button" data-a="track-bill" class="' + (r.track === 'bill' ? 'on' : '') + '">' + T('f_track_bill') + '</button><button type="button" data-a="track-loan" class="' + (r.track === 'loan' ? 'on' : '') + '">' + T('f_track_loan') + '</button></div><div class="small muted" style="margin-bottom:12px">' + T('track_switch_hint') + '</div>';
   if (r.type !== 'use') sw = '';
-  if (k === 'consent') return box(title, r.transfers.filter(function (x) { return srcOwner(x) === u.id; }).map(function (x) { return txt('a_consent_text', { name: USERS[r.owner].name, act: act(x.from).name, amount: baht(x.amount), title: r.title }); }).join('') +
+  if (k === 'consent') return box(title, r.transfers.filter(function (x) { return srcOwner(x) === u.id; }).map(function (x) { return txt('a_consent_text', { name: USERS[r.owner].name, act: srcLabel(x, 1), amount: baht(x.amount), title: r.title }); }).join('') +
     btn('primary', 'consent-ok', 'btn_consent_ok') + '<label for="aNote">' + T('f_consent_note') + '</label><textarea id="aNote" rows="2"></textarea><div style="margin-top:8px">' + btn('danger', 'consent-no', 'btn_consent_no') + '</div>');
-  if (k === 'apply') return box(title, txt('a_apply_text') + '<div class="table" style="margin:4px 0 12px"><table><tbody>' + r.transfers.map(function (x) { return '<tr><td>' + esc(act(x.from).name) + ' → ' + esc(a.name) + '</td><td class="n">' + baht(x.amount) + '</td></tr>'; }).join('') + '</tbody></table></div>' + btn('primary', 'ok', 'btn_apply'));
-  if (k === 'carry_rec') return box(title, txt('a_carry_text', { amount: baht(r.amount), fund: a.fund, act: a.name }) + btn('primary', 'ok', 'btn_carry_rec'));
+  if (k === 'apply') return box(title, txt('a_apply_text') + '<div class="table" style="margin:4px 0 12px"><table><tbody>' + r.transfers.map(function (x) { return '<tr><td>' + esc(srcLabel(x, 1)) + ' → ' + esc(pjCode(proj(a.project)) + ' ' + proj(a.project).name + (r.offPlan ? ' (' + r.offAct + ')' : ' (' + a.fund + ')')) + '</td><td class="n">' + baht(x.amount) + '</td></tr>'; }).join('') + '</tbody></table></div>' + btn('primary', 'ok', 'btn_apply'));
+  if (k === 'carry_rec') return box(title, txt('a_carry_text', { amount: baht(r.amount), fund: a.fund, act: pjCode(proj(a.project)) + ' ' + proj(a.project).name }) + btn('primary', 'ok', 'btn_carry_rec'));
   if (k === 'plan_check') return box(title, sw + txt('a_plan_check_text') + (r.type === 'use' ? '<label for="aSup">เจ้าหน้าที่พัสดุกลุ่มบริหาร (ลงนามใน ผง. 01)</label><select id="aSup" style="max-width:100%;width:320px;margin-bottom:10px"><option value="">เว้นว่างไว้ลงนามเอง</option>' + SUPPLY_LIST.map(function (nm) { return '<option value="' + esc(nm) + '"' + (pgSup(r) === nm ? ' selected' : '') + '>' + esc(supLabel(nm)) + '</option>'; }).join('') + '</select><label for="aSupTxt" style="font-weight:400">หรือพิมพ์ชื่อเจ้าหน้าที่พัสดุเอง (ถ้าไม่มีในรายการ)</label><input id="aSupTxt" value="' + esc(SUPPLY_LIST.indexOf(pgSup(r)) >= 0 ? '' : pgSup(r)) + '" placeholder="เช่น นางสาว… " style="max-width:100%;width:320px;margin-bottom:6px"><div style="margin-bottom:10px"><button type="button" class="sm" data-a="sup-add">' + T('btn_sup_add') + '</button></div>' + (SUPPLY_X.length ? '<div class="small muted" style="margin:0 0 10px">' + T('sup_added_lbl') + ' ' + SUPPLY_X.map(function (nm, i) { return '<span class="chip c-mute" style="margin:2px 4px 2px 0">' + esc(nm) + ' <button type="button" class="link" data-a="sup-del" data-n="' + i + '" aria-label="ลบ">×</button></span>'; }).join('') + '</div>' : '') : '') + (r.type === 'use' ? '<label for="aPgNo">เลขที่ ผง. 01 <span class="muted small" style="font-weight:400">· ใช้เลขเดียวกับบันทึกข้อความ แก้ไขได้</span></label><input id="aPgNo" value="' + esc(pgNo(r)) + '" style="max-width:100%;width:200px;margin-bottom:10px" inputmode="numeric">' : '') + (r.type === 'use' ? '<label for="aLane">' + T('lane_lbl') + '</label><select id="aLane" style="max-width:100%;width:320px;margin-bottom:10px"><option value="ok"' + (r.lane !== 'no' ? ' selected' : '') + '>' + t('lane_ok') + '</option><option value="no"' + (r.lane === 'no' ? ' selected' : '') + '>' + t('lane_no') + '</option></select>' : '') + (r.type === 'use' && r.kind !== 'svc' ? '<label style="font-weight:400;display:flex;gap:8px;align-items:flex-start;margin:0 0 10px"><input type="checkbox" id="aVat" style="width:auto;flex:none;margin-top:4px"' + (r.vat ? ' checked' : '') + '><span style="flex:1 1 auto;min-width:0">ร้านค้าคิดภาษีมูลค่าเพิ่ม 7% (แยกยอดก่อนภาษีและภาษีในรายละเอียดแนบท้าย)</span></label>' : '') + btn('primary', 'ok', 'btn_plan_ok') + '<label for="aNote">' + T('f_return_note') + '</label><textarea id="aNote" rows="2"></textarea><div style="margin-top:8px">' + btn('danger', 'back', 'btn_return') + '</div>');
   if (k === 'print') return box(title, txt('a_print_text') + '<div class="small" style="font-weight:600">' + T('a_print_list') + '</div><div class="stack small" style="gap:4px;margin:4px 0 12px">' +
     '<span><button type="button" class="link" data-doc="memo" data-id="' + r.id + '">' + T('dset_memo') + '</button>' + docIcons('memo', r.id) + '</span><span><button type="button" class="link" data-doc="project" data-id="' + bookId(a.project, a.id) + '">' + T('dset_project') + '</button>' + docIcons('project', bookId(a.project, a.id)) + '</span>' +
@@ -2115,7 +2135,7 @@ function actionPanel0(r, u) {
   if (k === 'inspect_sign') return box(title, txt('a_sign_text') + btn('primary', 'ok', 'btn_sign_done'));
   if (k === 'dir2') return box(title, txt('a_dir2_text') + btn('primary', 'ok', 'btn_dir2_ok'));
   if (k === 'cut') return box(title, '<label for="aAmt">' + T('f_cut_amount') + '</label><input id="aAmt" type="number" min="1" step="0.01" value="' + (r.actual || r.amount) + '" style="max-width:200px">' +
-    '<div class="small" style="margin:6px 0 10px">' + esc(a.name) + ' · ' + esc(a.fund) + '<br>' + T('a_cut_text', { budget: baht(st.budget), cut: baht(st.cut) }) + ' <b class="num" id="aAfter">' + baht(st.left) + '</b> ' + T('baht') + '</div>' + btn('primary', 'ok', 'btn_cut_done'));
+    '<div class="small" style="margin:6px 0 10px">' + esc(pjCode(proj(a.project)) + ' ' + proj(a.project).name + (r.offPlan ? ' (กิจกรรมนอกโครงการ: ' + r.offAct + ')' : '')) + ' · ' + esc(a.fund) + '<br>' + T('a_cut_text', { budget: baht(st.budget), cut: baht(st.cut) }) + ' <b class="num" id="aAfter">' + baht(st.left) + '</b> ' + T('baht') + '</div>' + btn('primary', 'ok', 'btn_cut_done'));
   if (k === 'pay') { var diff = r.loan ? r.loan.paid - r.cutAmount : 0;
     return box(title, '<div class="small" style="margin:6px 0 10px">' + (r.loan ? T('a_pay_loan', { paid: baht(r.loan.paid), used: baht(r.cutAmount) }) + (diff > 0 ? ' · <b>' + T('a_pay_refund', { diff: baht(diff) }) + '</b>' : '') : T('a_pay_bill', { vendor: r.vendor || '-', amount: baht(r.cutAmount) })) + '</div>' + btn('primary', 'ok', r.loan ? 'btn_loan_clear_done' : 'btn_pay_done')); }
   return '';
@@ -2151,7 +2171,7 @@ function bindActions(r) {
           if (!miss.length) return err('e_missing');
           confirmSet(r, u.id, now, 'manual', miss); return after('t_recv_missing');
         case 'resubmit': S.draft = Object.assign(newDraft(r.act, r.type), r.paper ? { forUser: r.owner, scan: r.paperScan, scanName: r.paperScanName } : {}, { editId: r.id, actNo: r.actNo || 1, form: r.form || '01', insp: (r.insp || []).slice(), track: r.track, reason: r.reason, useDate: r.useDate, title: r.title,
-          transfers: (r.transfers || []).map(function (x) { return { from: x.from, amount: x.amount }; }), amount: r.type === 'change' ? '' : (r.form === '02' ? '' : r.amount), lines: r.form === '02' && r.items.length ? r.items.map(function (i) { return { name: i.name, amt: i.qty * i.price }; }) : [{ name: '', amt: '' }],
+          transfers: (r.transfers || []).map(function (x) { return { from: x.from, no: x.no || '', amount: x.amount }; }), offPlan: !!r.offPlan, offAct: r.offAct || '', amount: r.type === 'change' ? '' : (r.form === '02' ? '' : r.amount), lines: r.form === '02' && r.items.length ? r.items.map(function (i) { return { name: i.name, amt: i.qty * i.price }; }) : [{ name: '', amt: '' }],
           buyHire: r.buyHire || 'จัดซื้อ', actDate: r.actDate || '', place: r.place || '', memoNo: r.docNo || '', quote: r.quote || null, quoteName: r.quoteName || '', vat: !!r.vat, commit: r.commit || 'no', useBy: r.useBy || '', sel: selOf(r), xl: xlOf(r), overReason: (r.itemOver && r.itemOver.reason) || '' }); S.open = null; S.tab = 'new'; render(); window.scrollTo(0, 0); return;
         case 'track-bill': case 'track-loan':
           var nt = b.dataset.a.slice(6); if (nt === r.track) return;
@@ -2260,9 +2280,10 @@ function NP(x, o) { return Object.assign({ k: 'np', runs: typeof x === 'string' 
 function ofUse(r) {
   var a = act(r.act), pj = proj(a.project), o = USERS[r.owner], f = r.form === '02' ? '02' : '01', ac = actOf(r), b = statsBeforeDoc(a, r);
   var when = r.actDate ? dlong(new Date(r.actDate + 'T00:00:00').getTime()) : '';
-  var tr = trSum(r) ? ' เนื่องจากงบไม่พอใช้ จึงขอใช้งบประเภทเดียวกันจาก ' + r.transfers.map(function (x) { var p2 = proj(act(x.from).project); return pjCode(p2) + ' ' + p2.name + ' จำนวน ' + bahtD(x.amount) + ' บาท (ผู้รับผิดชอบ ' + USERS[p2.owner].name + (r.consents && r.consents[p2.owner] ? ' ยินยอมแล้ว' : '') + ')'; }).join(' และ ') : '';
-  var lead = 'ข้าพเจ้า' + o.name + ' ได้เสนอโครงการ ' + pjCode(pj) + ' ' + pj.name + ' กิจกรรมที่ ' + ac.no + ' ' + ac.name + ' ได้รับอนุมัติดำเนินการตามแผนปฏิบัติการ ประจำปีงบประมาณ พ.ศ. 2570' + tr + ' มีความประสงค์ขออนุมัติใช้งบประมาณทั้งสิ้น จำนวนเงิน ' + bahtD(r.amount) + ' บาท (' + bahtText(r.amount) + ') ประเภทงบ ' + fundShort(a);
-  var p1 = nTop('งป. ' + f, docNoOf(r, f), dlong(r.created), 'ขออนุมัติใช้งบดำเนินการตาม โครงการ' + pj.name + (r.kind === 'svc' ? ' (' + r.svcKind + ')' : ' (ขอให้' + (r.buyHire || 'จัดซื้อ/จัดจ้าง') + ')'));
+  var trl = (r.transfers || []).map(function (x) { var a2 = act(x.from), p2 = proj(a2.project); return srcLabel(x) + (a2.fund === a.fund && !r.offPlan ? '' : ' ประเภทงบ ' + fundShort(a2)) + ' จำนวน ' + bahtD(x.amount) + ' บาท (ผู้รับผิดชอบโครงการ ' + USERS[p2.owner].name + (r.consents && r.consents[p2.owner] ? ' ได้ให้ความยินยอมแล้ว' : '') + ')'; }).join(' และ ');
+  var tr = trSum(r) ? (b.left <= 0 ? ' แต่เนื่องจากโครงการนี้ไม่มีงบประมาณคงเหลือ' : ' แต่เนื่องจากงบประมาณของกิจกรรมนี้ไม่เพียงพอ') + ' จึงขอใช้งบประมาณจากโครงการ ' + trl : '';
+  var lead = r.offPlan ? 'ข้าพเจ้า' + o.name + ' ผู้รับผิดชอบโครงการ ' + pjCode(pj) + ' ' + pj.name + ' มีความจำเป็นต้องดำเนินกิจกรรม' + r.offAct + ' ซึ่งไม่ได้กำหนดไว้ในโครงการตามแผนปฏิบัติการ ประจำปีงบประมาณ พ.ศ. 2570 และไม่มีงบประมาณสำหรับกิจกรรมนี้ จึงขอใช้งบประมาณจากโครงการ ' + trl + ' และมีความประสงค์ขออนุมัติใช้งบประมาณทั้งสิ้น จำนวนเงิน ' + bahtD(r.amount) + ' บาท (' + bahtText(r.amount) + ')' : 'ข้าพเจ้า' + o.name + ' ได้เสนอโครงการ ' + pjCode(pj) + ' ' + pj.name + ' กิจกรรมที่ ' + ac.no + ' ' + ac.name + ' ได้รับอนุมัติดำเนินการตามแผนปฏิบัติการ ประจำปีงบประมาณ พ.ศ. 2570' + tr + (tr ? ' และ' : ' ') + 'มีความประสงค์ขออนุมัติใช้งบประมาณทั้งสิ้น จำนวนเงิน ' + bahtD(r.amount) + ' บาท (' + bahtText(r.amount) + ') ประเภทงบ ' + fundShort(a);
+  var p1 = nTop('งป. ' + f, docNoOf(r, f), dlong(r.created), (r.offPlan ? 'ขออนุมัติใช้งบประมาณดำเนินกิจกรรม' + r.offAct : 'ขออนุมัติใช้งบดำเนินการตาม โครงการ' + pj.name) + (r.kind === 'svc' ? ' (' + r.svcKind + ')' : ' (ขอให้' + (r.buyHire || 'จัดซื้อ/จัดจ้าง') + ')'));
   if (f === '02') {
     p1.push(NP(lead, { ind: 36, j: 1 }));
     itemsOf(r).forEach(function (it, i) { p1.push(NP((i ? '' : 'เพื่อใช้ใน ') + (i + 1) + '. ' + it.name + ' = ' + baht(it.qty * it.price) + ' บาท', i ? { left: 75.4 } : { ind: 36 })); });
@@ -2271,8 +2292,9 @@ function ofUse(r) {
     p1.push(NP(lead + ' เพื่อใช้' + r.title + (when ? ' โดยมีกำหนดดำเนินกิจกรรม ในวันที่ ' + when : '') + (r.kind === 'svc' ? ' ดังรายละเอียดแนบท้าย' : ' ดังรายละเอียดแนบท้าย และขอเสนอชื่อกรรมการตรวจรับ คือ'), { ind: 36, j: 1 }));
     if (r.kind !== 'svc') p1.push(nInsp([0, 1, 2].map(function (i) { var k = (r.insp || [])[i]; return k ? USERS[k].name : ''; })));
   }
-  p1.push(nMoney(true, [['งบประมาณที่ได้รับจัดสรรทั้งหมด', bahtD(b.budget)], ['เบิกจ่ายแล้ว', bahtD(b.cut)], ['ประมาณการงบคงเหลือ', bahtD(b.left)], ['ประมาณการงบคงเหลือหลังขอใช้', bahtD(b.left - r.amount)]],
-    [['ประเภทงบประมาณ  ' + fundShort(a)], ['ขออนุมัติใช้ไว้ยังไม่เบิกจ่าย', bahtD(b.hold)], ['ขออนุมัติใช้ครั้งนี้', bahtD(r.amount)]]));
+  var m1 = r.offPlan && (r.transfers || []).length === 1, mA = m1 ? act(r.transfers[0].from) : a, mB = m1 ? statsBefore(mA, r) : b, mUse = m1 ? r.transfers[0].amount : Math.max(0, r.amount - trSum(r));
+  p1.push(nMoney(!r.offPlan, [[m1 ? 'งบโครงการต้นทางที่ได้รับจัดสรร' : 'งบประมาณที่ได้รับจัดสรรทั้งหมด', bahtD(mB.budget)], ['เบิกจ่ายแล้ว', bahtD(mB.cut)], ['ประมาณการงบคงเหลือ', bahtD(mB.left)], ['ประมาณการงบคงเหลือหลังขอใช้', bahtD(mB.left - mUse)]],
+    [['ประเภทงบประมาณ  ' + fundShort(mA)], ['ขออนุมัติใช้ไว้ยังไม่เบิกจ่าย', bahtD(mB.hold)], ['ขออนุมัติใช้ครั้งนี้', bahtD(r.amount)]].concat(trSum(r) && !m1 ? [['ใช้งบจากโครงการอื่น', bahtD(trSum(r))]] : [])));
   p1.push(NP('จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ', { ind: 23, sp: 5.6 }), nSign(o.name), { k: 'cmt', sp: 3.1, rows: nCmt3() });
   return { name: 'งป.' + f + '_' + r.id + '_' + r.title, st: 'ngp', pages: [p1] };
 }
@@ -2300,8 +2322,8 @@ function ofCarry(r) {
 function ofChange(r) {
   var a = act(r.act), pj = proj(a.project), o = USERS[r.owner], st = stats(a);
   var p1 = nTop('ปรับงบ', '................/' + beYear(r.created), dlong(r.created), 'ขออนุมัติเปลี่ยนแปลงงบประมาณ ' + r.title);
-  p1.push(NP('ด้วยข้าพเจ้า' + o.name + ' ผู้รับผิดชอบโครงการ ' + pjCode(pj) + ' ' + pj.name + ' มีความประสงค์ขออนุมัติเปลี่ยนแปลงงบประมาณ' + fundShort(a) + ' โดยโอนงบประมาณประเภทเดียวกันจากโครงการต่อไปนี้ เนื่องจาก' + r.reason, { ind: 36, j: 1 }),
-    { k: 'tbl', w: [1, 9.25, 3.2, 3.04], al: ['c', 'l', 'l', 'r'], head: ['ที่', 'โครงการต้นทาง', 'ผู้รับผิดชอบ', 'จำนวนเงิน'], rows: r.transfers.map(function (x, i) { var p2 = proj(act(x.from).project); return [String(i + 1), pjCode(p2) + ' ' + p2.name, USERS[p2.owner].name, bahtD(x.amount)]; }) },
+  p1.push(NP('ด้วยข้าพเจ้า' + o.name + ' ผู้รับผิดชอบโครงการ ' + pjCode(pj) + ' ' + pj.name + ' มีความประสงค์ขออนุมัติเปลี่ยนแปลงงบประมาณ' + fundShort(a) + ' โดยขอใช้งบประมาณจากโครงการต่อไปนี้ เนื่องจาก' + r.reason, { ind: 36, j: 1 }),
+    { k: 'tbl', w: [1, 9.25, 3.2, 3.04], al: ['c', 'l', 'l', 'r'], head: ['ที่', 'โครงการต้นทาง', 'ผู้รับผิดชอบ', 'จำนวนเงิน'], rows: r.transfers.map(function (x, i) { var p2 = proj(act(x.from).project); return [String(i + 1), srcLabel(x), USERS[p2.owner].name, bahtD(x.amount)]; }) },
     NP('งบประมาณ' + fundShort(a) + ' ของโครงการเดิม ' + bahtD(st.budget - (r.adjApplied ? trSum(r) : 0)) + ' บาท ขอปรับเพิ่ม ' + bahtD(trSum(r)) + ' บาท รวมหลังปรับ ' + bahtD(st.budget + (r.adjApplied ? 0 : trSum(r))) + ' บาท', { ind: 36, sp: 4 }),
     NP('จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ', { ind: 23, sp: 5.6 }), nSign(o.name), { k: 'cmt', sp: 3.1, rows: nCmt3() });
   return { name: 'ขอปรับงบ_' + r.id + '_' + r.title, st: 'ngp', pages: [p1] };
@@ -2346,14 +2368,14 @@ var NGPH = {
     return '<div class="ntt"><img alt="" src="' + KRUT + '">บันทึกข้อความ</div>' +
       '<div class="nl"><b>ส่วนราชการ</b>  ' + (b.org ? esc(b.org) : school()) + '</div>' +
       '<div class="nl"><b>ที่</b>  ' + escI(b.no) + '<span class="ndt" style="left:' + b.dx + 'pt"><b>วันที่</b>  ' + escI(b.date) + '</span></div>' +
-      '<div class="nl nsub"><b>เรื่อง</b>   ' + esc(b.subj) + '</div><div class="nhr"></div>';
+      '<div class="nl nsub"><b>เรื่อง</b><span>' + esc(b.subj) + '</span></div><div class="nhr"><i></i></div>';
   },
   /* finance memo header, as the finance office's own file: no rule under the header, title 35 pt, labels 20 pt, date at 7.75 cm */
   fmh: function (b) {
     return '<div class="ftt"><img alt="" src="' + KRUT + '">บันทึกข้อความ</div>' +
       '<div class="fl"><b>ส่วนราชการ</b> ' + school() + '</div>' +
       '<div class="fl"><b>ที่</b>  ' + esc(b.no) + '<span class="fdt"><b>วันที่</b>    ' + esc(b.date) + '</span></div>' +
-      '<div class="fl fsub"><b>เรื่อง</b> ' + esc(b.subj) + '</div><div class="fto">เรียน ผู้อำนวยการ' + school() + '</div>';
+      '<div class="fl fsub"><b>เรื่อง</b><span>' + esc(b.subj) + '</span></div><div class="fto">เรียน ผู้อำนวยการ' + school() + '</div>';
   },
   fsign: function (b) { return '<div class="fsg"><div class="fsn">( ' + esc(b.name) + ' )</div><div class="fsp">' + esc(b.pos) + '</div></div>'; },
   nto: function () { return '<div class="nl nto"><b>เรียน</b><span>ผู้อำนวยการ' + school() + '</span></div>'; },
@@ -3209,6 +3231,7 @@ function docEntries(r, u, p) {
 }
 function docName(e, r, p) { return e.type === 'memo' ? T_('doc_memo') : e.type === 'project' ? T_('btn_project_page') + ' (' + esc(p.code) + ')' : e.type === 'loan' ? T_('doc_loan') : e.type === 'contract' ? T_('doc_contract') : e.type === 'loanret' ? T_('doc_loanret') : esc(sdName(e.type, r)); }
 function docsCard(r, u, p, own) {
+  if (lenderOnly(r, u)) return '';
   var mine = OFF_ROLE[u.role] || '', staff = u.role !== 'teacher', E = docEntries(r, u, p);
   if (!staff) E = E.filter(function (e) { return docOffice(e.type) === 'ครู' && (e.type !== 'loanret' || own); });
   var out = '', gl = null, n = 0, live = 0;
@@ -3757,6 +3780,11 @@ function paginate(root) {
     if (pg.classList.contains('ngp')) {
       (pg.classList.contains('sup') ? ['18pt', '17.5pt', '17pt'] : ['20pt', '19.5pt', '19pt']).forEach(function (v) { if (pg.scrollHeight > lim + 1 && pg.scrollHeight < lim * (pg.classList.contains('sup') ? 1.14 : 1.1)) pg.style.setProperty('--ln', v); });
       if (pg.scrollHeight > lim + 1) pg.style.removeProperty('--ln');
+      if (pg.scrollHeight > lim + 1 && pg.querySelector('.nhr')) {
+        var sp0 = pg.classList.contains('sup') ? 0.88 : 1;
+        [[0.97, 19], [0.94, 18.5], [0.91, 18], [0.88, 17.5], [0.85, 17], [0.82, 16.5], [0.78, 16]].some(function (s) { pg.style.setProperty('--fs', s[0]); pg.style.setProperty('--ln', (s[1] * sp0) + 'pt'); return pg.scrollHeight <= lim + 1; });
+        if (pg.scrollHeight > lim + 1) { pg.style.removeProperty('--fs'); pg.style.removeProperty('--ln'); }
+      }
     } else
     [1.2, 1.15].forEach(function (lh) { if (pg.scrollHeight > lim + 1 && pg.scrollHeight < lim * 1.08) { pg.style.lineHeight = lh; [].forEach.call(pg.querySelectorAll('table'), function (tb) { tb.style.lineHeight = lh; }); } });
     if (pg.scrollHeight > lim + 1 && !pg.classList.contains('ngp')) { pg.style.lineHeight = ''; [].forEach.call(pg.querySelectorAll('table'), function (tb) { tb.style.lineHeight = ''; }); }
@@ -3781,7 +3809,7 @@ function ofBlock(b) {
   var sp = b.sp ? 'margin-top:' + b.sp + 'pt;' : '';
   if (b.k === 'code') return b.plain ? '<div class="ocode ocp' + (b.red ? ' ored' : '') + '">' + esc(b.x) + '</div>' : '<div class="ocode"><b>' + esc(b.x) + '</b></div>';
   if (b.k === 'mh') return '<div class="omh"><img class="okrut" alt="" src="' + KRUT + '"><span class="ott">บันทึกข้อความ</span></div>' +
-    '<div class="ol"><b class="l20">ส่วนราชการ</b>  ' + school() + '</div><div class="ol"><span class="ohalf"><b class="l20">ที่</b>  ' + esc(b.no) + '</span><b class="l20">วันที่</b>  ' + esc(b.date) + '</div><div class="ol"><b class="l20">เรื่อง</b>  ' + esc(b.subj) + '</div>';
+    '<div class="ol"><b class="l20">ส่วนราชการ</b>  ' + school() + '</div><div class="ol"><span class="ohalf"><b class="l20">ที่</b>  ' + esc(b.no) + '</span><b class="l20">วันที่</b>  ' + esc(b.date) + '</div><div class="ol osb"><b class="l20">เรื่อง</b><span>' + esc(b.subj) + '</span></div>';
   if (b.k === 'grid') return gridHtml(b);
   if (b.k === 'title') return '<div class="otitle" style="' + (b.sz ? 'font-size:' + b.sz + 'pt;' : '') + '">' + esc(b.x) + '</div>';
   if (b.k === 'gap') return '<div style="height:8pt"></div>';
@@ -3901,11 +3929,12 @@ function ofDocx(m) {
     var cellParas = function (c, al) { c = typeof c === 'object' && c ? c : { x: c };
       if (c.ps) return c.ps.map(function (p) { return para([].concat.apply([], (p.runs || [{ x: p.x, b: p.b, sz: p.sz }]).map(rrb)), { alignment: AL[p.al || 'l'], spacing: Object.assign({ before: (p.sp || 0) * 20 }, lineOf(p.sz)), indent: { firstLine: p.ind ? tw(p.ind) : 0, left: p.left ? tw(p.left) : 0 } }); });
       return String(c.x).split('\n').map(function (ln) { return para(rrb({ x: ln, b: c.b, sz: c.sz }), { alignment: AL[c.al || al || 'l'] }); }); };
+    var pendRule = null;
     var conv = function (b, brk) {
       var sp = b.sp ? b.sp * 20 : 0, first = brk ? { pageBreakBefore: true } : {};
       if (m.st === 'ngp') {
         var LNN = Math.round((m.ln || (m.v === 'fin' ? 20.75 : 21)) * 20), pt = function (v) { return Math.round(v * 20); }, thin = { style: D.BorderStyle.SINGLE, size: 6, color: '000000' };
-        var rr = function (u) { return [].concat.apply([], inkSplit(u.x).map(function (sg) { return [].concat.apply([], String(sg.x).split(/([☐☑])/).filter(function (x) { return x !== ''; }).map(function (x) { if (/^[☐☑]$/.test(x)) return bxRuns(x, (u.sz || 16) * 2); var o = { text: nbWord(x), font: { ascii: F, hAnsi: F, cs: F, eastAsia: F }, size: (u.sz || 16) * 2, sizeComplexScript: (u.sz || 16) * 2 }; if (u.b) { o.bold = true; o.boldComplexScript = true; } if (u.red) o.color = 'FF0000'; if (sg.blue) o.color = '0070C0'; return [new D.TextRun(o)]; })); })); };
+        var rr = function (u) { return [].concat.apply([], inkSplit(u.x).map(function (sg) { return [].concat.apply([], String(sg.x).split(/([☐☑])/).filter(function (x) { return x !== ''; }).map(function (x) { if (/^[☐☑]$/.test(x)) return bxRuns(x, Math.round((u.sz || 16 * (m.fs || 1)) * 2)); var o = { text: nbWord(x), font: { ascii: F, hAnsi: F, cs: F, eastAsia: F }, size: Math.round((u.sz || 16 * (m.fs || 1)) * 2), sizeComplexScript: Math.round((u.sz || 16 * (m.fs || 1)) * 2) }; if (u.b) { o.bold = true; o.boldComplexScript = true; } if (u.red) o.color = 'FF0000'; if (sg.blue) o.color = '0070C0'; return [new D.TextRun(o)]; })); })); };
         var rx = function (us) { return [].concat.apply([], nbRuns(us).map(rr)); };
         var np = function (us, o) { return new D.Paragraph(Object.assign({ children: rx(us), spacing: { before: 0, after: 0, line: LNN, lineRule: EX } }, o || {})); };
         var fixed = function (us, o) { return new D.Paragraph(Object.assign({ children: rx(us), spacing: { before: 0, after: 0, line: 420, lineRule: EX } }, o || {})); };
@@ -3928,22 +3957,22 @@ function ofDocx(m) {
         }
         if (b.k === 'nmh') {
           var LINE = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNgAAAAAgABSK+kcQAAAABJRU5ErkJggg==';
-          var ln1 = Uint8Array.from(atob(LINE), function (ch) { return ch.charCodeAt(0); });
+          pendRule = Uint8Array.from(atob(LINE), function (ch) { return ch.charCodeAt(0); });
           return [new D.Paragraph(Object.assign({ alignment: AL.c, spacing: { before: 0, after: 356, line: 560, lineRule: EX }, children: [new D.ImageRun({ data: krut, transformation: { width: 51.4, height: 56.67 }, floating: { horizontalPosition: { relative: D.HorizontalPositionRelativeFrom.MARGIN, offset: 37467 }, verticalPosition: { relative: D.VerticalPositionRelativeFrom.PARAGRAPH, offset: 46813 }, wrap: { type: D.TextWrappingType.NONE } } }), run({ x: 'บันทึกข้อความ', b: 1, sz: 25 })] }, first)),
             fixed([{ x: 'ส่วนราชการ', b: 1 }, { x: '  ' + (b.org || t('school_name')) }]),
             new D.Paragraph({ tabStops: [{ type: D.TabStopType.LEFT, position: pt(b.dx) }], spacing: { before: 0, after: 0, line: 420, lineRule: EX }, children: rx([{ x: 'ที่', b: 1 }, { x: '  ' + b.no }]).concat([new D.TextRun({ children: [new D.Tab()] })]).concat(rx([{ x: 'วันที่', b: 1 }, { x: '  ' + b.date }])) }),
-            new D.Paragraph({ spacing: { before: 0, after: 238, line: 420, lineRule: EX }, children: [new D.ImageRun({ data: ln1, transformation: { width: 608.9, height: 1.67 }, floating: { horizontalPosition: { relative: D.HorizontalPositionRelativeFrom.MARGIN, offset: 17465 }, verticalPosition: { relative: D.VerticalPositionRelativeFrom.PARAGRAPH, offset: 347663 }, wrap: { type: D.TextWrappingType.NONE } } })].concat(rx([{ x: 'เรื่อง', b: 1 }, { x: '   ' + b.subj }])) })];
+            new D.Paragraph({ spacing: { before: 0, after: 238, line: 420, lineRule: EX }, indent: { left: 600, hanging: 600 }, tabStops: [{ type: D.TabStopType.LEFT, position: 600 }], children: rx([{ x: 'เรื่อง', b: 1 }]).concat([new D.TextRun({ children: [new D.Tab()] })]).concat(rx([{ x: b.subj }])) })];
         }
         if (b.k === 'fmh') {
           var tabs2 = [{ type: D.TabStopType.LEFT, position: 3686 }, { type: D.TabStopType.LEFT, position: 4395 }], ex = function (v) { return { before: 0, after: 0, line: pt(v), lineRule: EX }; };
           return [new D.Paragraph(Object.assign({ alignment: AL.c, spacing: ex(45.4), children: [new D.ImageRun({ data: krut, transformation: { width: 55.5, height: 60.5 }, floating: { horizontalPosition: { relative: D.HorizontalPositionRelativeFrom.COLUMN, offset: -3810 }, verticalPosition: { relative: D.VerticalPositionRelativeFrom.PARAGRAPH, offset: -104140 }, behindDocument: true, wrap: { type: D.TextWrappingType.NONE } } }), run({ x: 'บันทึกข้อความ', b: 1, sz: 35 })] }, first)),
             new D.Paragraph({ spacing: ex(25.9), children: rx([{ x: 'ส่วนราชการ', b: 1, sz: 20 }, { x: ' ' + t('school_name') }]) }),
             new D.Paragraph({ tabStops: tabs2, spacing: ex(25.9), children: rx([{ x: 'ที่', b: 1, sz: 20 }, { x: '  ' + b.no }]).concat([new D.TextRun({ children: [new D.Tab(), new D.Tab()] })]).concat(rx([{ x: 'วันที่', b: 1, sz: 20 }, { x: '    ' + b.date }])) }),
-            new D.Paragraph({ spacing: ex(25.9), children: rx([{ x: 'เรื่อง', b: 1, sz: 20 }, { x: ' ' + b.subj }]) }),
+            new D.Paragraph({ spacing: ex(25.9), indent: { left: 560, hanging: 560 }, tabStops: [{ type: D.TabStopType.LEFT, position: 560 }], children: rx([{ x: 'เรื่อง', b: 1, sz: 20 }]).concat([new D.TextRun({ children: [new D.Tab()] })]).concat(rx([{ x: b.subj }])) }),
             new D.Paragraph({ spacing: { before: pt(8.5), after: 0, line: LNN, lineRule: EX }, children: rx([{ x: 'เรียน ผู้อำนวยการ' + t('school_name') }]) })];
         }
         if (b.k === 'fsign') return [np([{ x: '( ' + b.name + ' )' }], { alignment: AL.c, spacing: { before: pt(41.5), after: 0, line: LNN, lineRule: EX } }), np([{ x: b.pos }], { alignment: AL.c })];
-        if (b.k === 'nto') return [new D.Paragraph({ tabStops: [{ type: D.TabStopType.LEFT, position: 720 }], spacing: { before: 0, after: 0, line: 420, lineRule: EX }, children: rx([{ x: 'เรียน', b: 1 }]).concat([new D.TextRun({ children: [new D.Tab()] })]).concat(rx([{ x: 'ผู้อำนวยการ' + t('school_name') }])) })];
+        if (b.k === 'nto') return [new D.Paragraph({ tabStops: [{ type: D.TabStopType.LEFT, position: 720 }], spacing: { before: 0, after: 0, line: 420, lineRule: EX }, children: (function (rl) { return rl ? [new D.ImageRun({ data: rl, transformation: { width: 608.9, height: 1.67 }, floating: { horizontalPosition: { relative: D.HorizontalPositionRelativeFrom.MARGIN, offset: 17465 }, verticalPosition: { relative: D.VerticalPositionRelativeFrom.PARAGRAPH, offset: -70167 }, wrap: { type: D.TextWrappingType.NONE } } })] : []; })((function () { var r0 = pendRule; pendRule = null; return r0; })()).concat(rx([{ x: 'เรียน', b: 1 }])).concat([new D.TextRun({ children: [new D.Tab()] })]).concat(rx([{ x: 'ผู้อำนวยการ' + t('school_name') }])) })];
         if (b.k === 'np') return [np(b.runs, Object.assign({ alignment: b.al ? AL[b.al] : D.AlignmentType.THAI_DISTRIBUTE, indent: { firstLine: pt(b.ind || 0), left: pt(b.left || 0) }, spacing: { before: Math.max(0, pt(b.sp || 0)), after: 0, line: b.lh ? pt(b.lh) : LNN, lineRule: EX } }, first))];
         if (b.k === 'insp') {
           var nt = ['1. น้อยกว่า 5,000 บาท ใช้ผู้ตรวจรับ 1 คน', '2. ตั้งแต่ 5,000 บาท ขึ้นไป ใช้ผู้ตรวจรับ 3 คน', '3. ให้ผู้ที่เกี่ยวข้องกับการดำเนินงานเป็นผู้ตรวจรับ'];
@@ -3976,7 +4005,7 @@ function ofDocx(m) {
         return [para([new D.ImageRun({ data: krut, transformation: { width: 51, height: 57 }, floating: { horizontalPosition: { relative: D.HorizontalPositionRelativeFrom.MARGIN, offset: 0 }, verticalPosition: { relative: D.VerticalPositionRelativeFrom.PARAGRAPH, offset: 0 }, wrap: { type: D.TextWrappingType.NONE } } }), run({ x: 'บันทึกข้อความ', b: 1, sz: m.st === 'loan' ? 28 : 29 })], Object.assign({ alignment: AL.c, spacing: { before: 60, line: 760, lineRule: EX } }, first)),
           para([run({ x: 'ส่วนราชการ', b: 1, sz: 20 }), run({ x: '  ' + t('school_name') })], { spacing: { line: 470, lineRule: EX } }),
           para([run({ x: 'ที่', b: 1, sz: 20 }), run({ x: '  ' + b.no }), new D.TextRun({ children: [new D.Tab()] }), run({ x: 'วันที่', b: 1, sz: 20 }), run({ x: '  ' + b.date })], { tabStops: tab, spacing: { line: 470, lineRule: EX } }),
-          para([run({ x: 'เรื่อง', b: 1, sz: 20 })].concat(rrb({ x: '  ' + b.subj })), { spacing: { line: 470, lineRule: EX } })];
+          para([run({ x: 'เรื่อง', b: 1, sz: 20 }), new D.TextRun({ children: [new D.Tab()] })].concat(rrb({ x: b.subj })), { spacing: { line: 470, lineRule: EX }, indent: { left: 630, hanging: 630 }, tabStops: [{ type: D.TabStopType.LEFT, position: 630 }] })];
       }
       if (b.k === 'title') return [para([run({ x: b.x, b: 1, sz: b.sz || 20 })], Object.assign({ alignment: AL.c, spacing: { after: 80, line: 500, lineRule: EX } }, first))];
       if (b.k === 'gap') return [para([run({ x: '' })], first)];
@@ -4025,7 +4054,7 @@ function ofDocx(m) {
 function measureLh(m) {
   var host = document.createElement('div'); host.className = 'ofhost'; host.innerHTML = ofHtml(m); document.body.appendChild(host);
   var oldZ = document.body.style.zoom; document.body.style.zoom = '1'; paginate(host);
-  var lh = 0; [].forEach.call(host.querySelectorAll('.a4'), function (p) { var v = parseFloat(m.st === 'ngp' ? p.style.getPropertyValue('--ln') : p.style.lineHeight); if (v && (!lh || v < lh)) lh = v; });
+  var lh = 0, fs0 = 0; [].forEach.call(host.querySelectorAll('.a4'), function (p) { var v = parseFloat(m.st === 'ngp' ? p.style.getPropertyValue('--ln') : p.style.lineHeight); if (v && (!lh || v < lh)) lh = v; var f0 = parseFloat(p.style.getPropertyValue('--fs')); if (f0 && (!fs0 || f0 < fs0)) fs0 = f0; }); m.fs = fs0 || 0;
   document.body.style.zoom = oldZ; host.remove(); return lh || 0;
 }
 function ofSave(kind, type, id) {

@@ -708,7 +708,7 @@ body{zoom:var(--z)}
 .a4 .oform td{padding:2pt 8pt 4pt;vertical-align:top}
 .a4 .oform td.ops{line-height:1.25}
 .a4 .osigs{display:grid;grid-template-columns:8cm 8cm;row-gap:4pt;text-align:center}
-.a4.ngp{padding:56.4pt 46pt 21pt 81pt;line-height:var(--ln,21pt);font-size:16pt}
+.a4.ngp{padding:56.4pt 46pt 21pt 81pt;line-height:var(--ln,21pt);font-size:calc(16pt*var(--fs,1))}
 .a4.ngp.cont{padding-top:56.4pt}
 .a4.ngp.sup{line-height:var(--ln,18.5pt)}
 .a4.ngp.sup .otbl th,.a4.ngp.sup .otbl td{padding:2.5pt 4pt 1.5pt}.a4.ngp.sup .onb td{padding:0 4pt}
@@ -738,12 +738,21 @@ body{zoom:var(--z)}
 .a4 .nl{position:relative;height:21pt;line-height:21pt;white-space:nowrap}
 .a4 .nl b{font-weight:700}
 .a4 .ndt{position:absolute;top:0}
-.a4 .nsub{white-space:normal;height:auto}
-.a4 .nhr{position:absolute;left:83pt;top:171.4pt;width:456pt;height:1.25pt;background:#000000}
+/* SUBHANG */.a4 .nsub{white-space:normal;height:auto;display:flex}
+.a4 .nsub b{flex:none;width:30pt}
+.a4 .nsub span{flex:1;min-width:0}
+.a4.fin .fsub{display:flex;white-space:normal}
+.a4.fin .fsub b{flex:none;width:28pt}
+.a4.fin .fsub span{flex:1;min-width:0;white-space:pre-wrap}
+.a4 .osb{display:flex}
+.a4 .osb b{flex:none;width:31.5pt}
+.a4 .osb span{flex:1;min-width:0}
+/* MEMOFIT */.a4 .nhr{position:relative;height:0}
+.a4 .nhr i{position:absolute;left:2pt;top:6.2pt;width:456pt;height:1.25pt;background:#000000}
 .a4 .nto{margin-top:11.9pt}
 .a4 .nto b{display:inline-block;width:36pt}
 .a4 p.np{margin:0}
-.a4 .ntb{width:467.5pt;border-collapse:collapse;table-layout:fixed;margin:0;line-height:var(--ln,21pt);font-size:16pt}
+.a4 .ntb{width:467.5pt;border-collapse:collapse;table-layout:fixed;margin:0;line-height:var(--ln,21pt);font-size:calc(16pt*var(--fs,1))}
 .a4 .ntb th,.a4 .ntb td{border:1px solid #000000;padding:0 5.4pt;vertical-align:top;font-weight:400}
 .a4 .ntb th{font-weight:700;text-align:center}
 .a4 .ntb .nnote{font-size:13pt;line-height:17pt}
@@ -974,6 +983,32 @@ body.editing .ftitem>.fdet{display:block!important}
 
 /* ตารางที่ต่อกันตรง ๆ (ตารางกรรมการตรวจรับ + ตารางงบประมาณ) ใช้เส้นร่วมกัน ไม่ให้เส้นซ้อนเป็นสองชั้น */
 .a4 .ntb + .ntb tr:first-child>th,.a4 .ntb + .ntb tr:first-child>td{border-top:0}
+
+/* หน้าล็อกอิน: ข้อความรายการด้านซ้าย ไม่ให้เหลือคำสั้นๆ (เช่น "ไว้") ตกบรรทัดเดียวโดดๆ */
+.lgfeat li>span:not(.ic),.lgmain p{text-wrap:balance}
+/* IPADLOGIN: iPad widths — keep login texts on one line */
+@media (min-width:641px) and (max-width:1366px){
+  .lgbrand .bn,.lgbrand .bs,.lgyear,.lgfoot,.lgmain h2,.lgfeat li>span:not(.ic){white-space:nowrap;text-wrap:nowrap}
+  .lgmain p{text-wrap:balance;white-space:normal}
+}
+@media (min-width:901px) and (max-width:1366px){
+  .lgpage{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+  .lghero{padding:40px clamp(20px,3vw,48px)}
+  .lgbrand{gap:16px}
+  .lgbrand .logo{width:clamp(76px,8vw,110px);height:clamp(76px,8vw,110px)}
+  .lgbrand .bn{font-size:clamp(22px,2.9vw,32px)}
+  .lgbrand .bs{font-size:clamp(13px,1.45vw,17px)}
+  .lgmain h2{font-size:clamp(30px,3.4vw,44px)}
+  .lgmain p{font-size:clamp(14px,1.5vw,16.5px);max-width:none}
+  .lgfeat{max-width:none}
+  .lgfeat li{font-size:clamp(13.5px,1.4vw,15.5px)}
+  .lgfoot{font-size:clamp(11.5px,1.1vw,13px)}
+}
+@media (min-width:641px) and (max-width:900px){
+  .lgbrand .bn{font-size:clamp(24px,4vw,32px)}
+  .lgbrand .bs{font-size:clamp(13px,2.1vw,17px)}
+  .lgmain h2{font-size:clamp(26px,4.2vw,36px)}
+}
 
 
 /* รูปที่แนบ: ปุ่มลบ */
