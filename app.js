@@ -27,7 +27,7 @@ var DEF = {
   f_buyhire: 'ขอให้', f_buy: 'จัดซื้อ', f_hire: 'จัดจ้าง', f_purpose: 'เพื่อใช้', f_purpose_pfx: 'เพื่อใช้', f_purpose_ph: 'จัดซื้อน้ำมันรถตู้โรงเรียน ทะเบียน ฮธ3202 และ อร68 ประจำเดือนตุลาคม', f_purpose_hint: 'ข้อความนี้จะต่อท้ายคำว่า "ประเภทงบ … เพื่อใช้" ในบันทึกข้อความ',
   f_amount: 'จำนวนเงินที่ขออนุมัติ (บาท)', f_quote: 'แนบใบเสนอราคา (ถ้ามี)', f_quote_hint: 'ไฟล์ภาพหรือ PDF ไม่เกิน 3 MB ใบเสนอราคาคือรายละเอียดแนบท้ายของบันทึกข้อความ',
   f_lines: 'เพื่อใช้ใน (รายการค่าใช้จ่ายที่จะพิมพ์ในบันทึก)', f_lines_hint: 'เช่น ค่าอาหาร จำนวน 20 คน ๆ ละ 50 บาท (1,000 x 2 มื้อ)', f_line_ph: 'รายการค่าใช้จ่าย', f_line_add: 'เพิ่มรายการ', f_total: 'รวม',
-  f_act_date: 'กำหนดดำเนินกิจกรรม วันที่ (ถ้ามี)', f_place: 'สถานที่', f_reason_carry: 'เหตุผลที่ขอกันเงิน (ใช้ภายในระบบ)', e_purpose: 'กรุณากรอกว่าขอใช้งบเพื่อใช้ทำอะไร', e_amount: 'กรุณากรอกจำนวนเงินที่ขออนุมัติ', e_lines: 'กรุณากรอกรายการค่าใช้จ่ายและจำนวนเงินให้ครบทุกรายการ', menu_paper: 'เพิ่มคำขอจากใบกระดาษ', pp_title: 'เพิ่มคำขอจากใบกระดาษ', recv_method_paper: 'ครูเซ็นในสมุดรับ-ส่ง · บันทึกโดย {name}', chip_paper: 'นอกระบบ', btn_pp_recv: 'บันทึกว่าได้รับเอกสารจากครูแล้ว', pp_step_note: 'คำขอนี้ทำนอกระบบ — {name} เซ็นส่ง-รับเอกสารในสมุดเหมือนเดิม เมื่อครูนำเอกสารมาส่งที่ห้องนี้ ให้กดบันทึกด้านล่าง ระบบจะเดินเรื่องต่อเอง', pp_photo: 'ถ่ายรูปหรือแนบรูปใบคำขอที่ครูเขียนและเซ็นแล้ว', pp_photo_hint: 'ระบบอ่านข้อมูลจากรูปแล้วกรอกฟอร์มให้ ตรวจเทียบกับใบจริงก่อนกดบันทึก', pp_reading: 'กำลังอ่านข้อมูลจากรูป…', pp_manual: 'หรือเลือกครูแล้วกรอกเอง', pp_ai_note: 'ระบบอ่านข้อมูลจากรูปและกรอกให้แล้ว', pp_ai_note2: 'ช่องสีเหลืองคือช่องที่ระบบอ่าน ตรวจเทียบกับใบจริง แก้ให้ถูกแล้วจึงกดส่ง', pp_ai_note3: 'ตัวอย่างระบบนี้ใช้ข้อมูลจำลอง ระบบจริงบน Google จะอ่านจากรูปด้วย Gemini', pp_sub: 'สำหรับครูที่ไม่ได้ใช้ระบบ ครูนำใบคำขอที่เขียนและเซ็นแล้วมาส่ง งานแผนถ่ายรูปเพิ่มเรื่องเข้าระบบ แล้วเรื่องจะเดินต่อเหมือนคำขอออนไลน์', pp_pick: 'ครูเจ้าของคำขอ', pp_pick_ph: '— เลือกครู —', pp_for: 'กำลังบันทึกแทน {name}', pp_change: 'เปลี่ยนครู', pp_scan: 'รูปถ่ายหรือสแกนใบที่ครูเขียนและเซ็นแล้ว', pp_scan_hint: 'ไฟล์ภาพหรือ PDF ไม่เกิน 3 MB', pp_scan_ok: 'แนบแล้ว: {name}', pp_noacts: 'ครูคนนี้ยังไม่มีงบโครงการในระบบ', e_scan: 'กรุณาแนบรูปถ่ายหรือสแกนใบคำขอที่ครูเซ็นแล้ว', lg_paper: 'รับใบคำขอกระดาษ บันทึกเข้าระบบโดย {name}', lg_legacy: 'ดำเนินการแล้วก่อนใช้ระบบ · ลงข้อมูลเดิมโดย {name}', i_channel: 'ช่องทาง', ch_paper: 'ใบกระดาษ (บันทึกโดย {name})', ch_online: 'ออนไลน์', pp_view_scan: 'ดูใบที่สแกน', pp_note_steps: 'ครูเซ็นส่ง-รับเอกสารในสมุดเหมือนเดิม ระบบบันทึกเฉพาะฝั่งเจ้าหน้าที่: ห้องที่ยื่นเอกสารให้ครูหรือรับเอกสารจากครู เป็นคนกดบันทึก เช่น ครูนำชุดจัดซื้อมาส่ง งานพัสดุกด ครูส่งใช้เงินยืม งานการเงินกด', menu_queue: 'ทะเบียนคำขอทั้งหมด', menu_all: 'ทะเบียนคำขอทั้งหมด', menu_overview: 'สรุปภาพรวมงบประมาณ',
+  f_act_date: 'กำหนดดำเนินกิจกรรม วันที่ (ถ้ามี)', f_place: 'สถานที่', f_reason_carry: 'เหตุผลที่ขอกันเงิน (ใช้ภายในระบบ)', e_purpose: 'กรุณากรอกว่าขอใช้งบเพื่อใช้ทำอะไร', e_amount: 'กรุณากรอกจำนวนเงินที่ขออนุมัติ', e_lines: 'กรุณากรอกรายการค่าใช้จ่ายและจำนวนเงินให้ครบทุกรายการ', menu_paper: 'เพิ่มคำขอจากใบกระดาษ', pp_title: 'เพิ่มคำขอจากใบกระดาษ', recv_method_paper: 'ครูเซ็นในสมุดรับ-ส่ง · บันทึกโดย {name}', chip_paper: 'นอกระบบ', btn_pp_recv: 'บันทึกว่าได้รับเอกสารจากครูแล้ว', pp_step_note: 'คำขอนี้ทำนอกระบบ — {name} เซ็นส่ง-รับเอกสารในสมุดเหมือนเดิม เมื่อครูนำเอกสารมาส่งที่ห้องนี้ ให้กดบันทึกด้านล่าง ระบบจะเดินเรื่องต่อเอง', pp_photo: 'ถ่ายรูปหรือแนบรูปใบคำขอที่ครูเขียนและเซ็นแล้ว', pp_photo_hint: 'ระบบอ่านข้อมูลจากรูปแล้วกรอกฟอร์มให้ ตรวจเทียบกับใบจริงก่อนกดบันทึก', pp_reading: 'กำลังอ่านข้อมูลจากรูป…', pp_manual: 'หรือเลือกครูแล้วกรอกเอง', pp_ai_note: 'ระบบอ่านข้อมูลจากรูปและกรอกให้แล้ว', pp_ai_note2: 'ช่องสีเหลืองคือช่องที่ระบบอ่าน ตรวจเทียบกับใบจริง แก้ให้ถูกแล้วจึงกดส่ง', pp_ai_note3: 'ตัวอย่างระบบนี้ใช้ข้อมูลจำลอง ระบบจริงบน Google จะอ่านจากรูปด้วย Gemini', pp_sub: 'สำหรับครูที่ไม่ได้ใช้ระบบ ครูนำใบคำขอที่เขียนและเซ็นแล้วมาส่ง งานแผนถ่ายรูปเพิ่มเรื่องเข้าระบบ แล้วเรื่องจะเดินต่อเหมือนคำขอออนไลน์', pp_pick: 'ครูเจ้าของคำขอ', pp_pick_ph: '— เลือกครู —', pp_for: 'กำลังบันทึกแทน {name}', pp_change: 'เปลี่ยนครู', pp_scan: 'รูปถ่ายหรือสแกนใบที่ครูเขียนและเซ็นแล้ว', pp_scan_hint: 'ไฟล์ภาพหรือ PDF ไม่เกิน 3 MB', pp_scan_ok: 'แนบแล้ว: {name}', pp_noacts: 'ครูคนนี้ยังไม่มีงบโครงการในระบบ', e_scan: 'กรุณาแนบรูปถ่ายหรือสแกนใบคำขอที่ครูเซ็นแล้ว', lg_paper: 'รับใบคำขอกระดาษ บันทึกเข้าระบบโดย {name}', lg_legacy: 'ดำเนินการแล้วก่อนใช้ระบบ · ลงข้อมูลเดิมโดย {name}', i_channel: 'ช่องทาง', ch_paper: 'ใบกระดาษ (บันทึกโดย {name})', ch_online: 'ออนไลน์', pp_view_scan: 'ดูใบที่สแกน', pp_note_steps: 'ครูเซ็นส่ง-รับเอกสารในสมุดเหมือนเดิม ระบบบันทึกเฉพาะฝั่งเจ้าหน้าที่: ห้องที่ยื่นเอกสารให้ครูหรือรับเอกสารจากครู เป็นคนกดบันทึก เช่น ครูนำชุดจัดซื้อมาส่ง งานพัสดุกด ครูส่งใช้เงินยืม งานการเงินกด', menu_queue: 'งานของฉัน', menu_all: 'ทะเบียนคำขอทั้งหมด', menu_overview: 'สรุปภาพรวมงบประมาณ',
   role_teacher: 'ผู้รับผิดชอบโครงการ', role_plan: 'งานแผนงาน', role_supply: 'งานพัสดุ', role_finance: 'งานการเงิน', role_director: 'ผู้อำนวยการ',
   track_bill: 'วางบิล', track_loan: 'ยืมเงิน',
   s_submit: 'ขออนุมัติใช้งบ', s_plan_check: 'งานแผนตรวจสอบ', s_dir1: 'เสนอผู้อำนวยการ', s_dir1_loan: 'เสนอผู้อำนวยการ', s_loan_pay: 'จ่ายเงินยืม', s_buy: 'จัดซื้อและรับพัสดุ', s_inspect_doc: 'พัสดุจัดทำเอกสาร', s_inspect_sign: 'กรรมการตรวจรับ', s_dir2: 'อนุมัติผลตรวจรับ', s_cut: 'ตัดยอดงบประมาณ', s_pay: 'เบิกจ่าย', s_loan_clear: 'ตัดจ่ายเงินยืม', s_loan_ret: 'ส่งใช้เงินยืม', d_loan_ret: 'ผู้ยืมทำบันทึกข้อความส่งใช้เงินยืม พร้อมเงินสดเหลือจ่าย (ถ้ามี) แล้วนำส่งงานการเงิน', todo_loan_ret: 'ทำบันทึกส่งใช้เงินยืม แล้วนำส่งงานการเงิน', dset_loanret: 'บันทึกส่งใช้เงินยืม', doc_loanret: 'บันทึกส่งใช้เงินยืม', a_loanret_text: 'ระบบเติมบันทึกส่งใช้เงินยืมจากข้อมูลในระบบให้แล้ว พิมพ์ ลงนาม แล้วนำส่งงานการเงิน พร้อมเงินสดเหลือจ่าย (ถ้ามี)', f_rcpt_n: 'จำนวนใบสำคัญ/ใบเสร็จรับเงิน (ฉบับ)', btn_loanret_sent: 'ส่งบันทึกและเอกสารถึงงานการเงินแล้ว', lg_loanret: 'ส่งใช้เงินยืม ใช้จริง {used} บาท คืนเงินสด {back} บาท',
@@ -113,7 +113,7 @@ var DEF = {
   recv_missing_lbl: 'เลือกเอกสารที่ยังไม่ได้รับ', btn_recv_missing_ok: 'ยืนยันรับ และแจ้งว่าเอกสารยังไม่ครบ', e_missing: 'เลือกเอกสารที่ยังไม่ได้รับอย่างน้อย 1 รายการ',
   t_recv_missing: 'บันทึกการรับแล้ว และแจ้งผู้ส่งว่าเอกสารยังไม่ครบ', btn_miss_done: 'ได้รับเอกสารครบแล้ว', t_miss_done: 'บันทึกแล้วว่าได้รับเอกสารครบ', custody_fixed: 'ได้รับครบแล้ว โดย {by} {at}', recv_method_scan: 'สแกน QR', recv_method_manual: 'ยืนยันในระบบ', custody_missing: 'เอกสารยังไม่ครบ ยังไม่ได้รับ: {items}',
   scan_note: 'ในระบบจริง ผู้รับใช้กล้องมือถือสแกน QR บนบันทึกข้อความ หน้ายืนยันรับจะเปิดขึ้นเอง ไม่ต้องค้นหาเรื่อง',
-  dset_memo: 'บันทึกข้อความขออนุมัติ', dset_project: 'หน้าโครงการจากเล่มแผน', dset_loan: 'บันทึกข้อความขออนุมัติยืมเงิน', dset_contract: 'สัญญาการยืมเงิน (แบบ 8500)', dset_receipt: 'ใบส่งของ/ใบเสร็จรับเงิน', dset_inspect: 'เอกสารตรวจรับพัสดุ',
+  dset_memo: 'บันทึกข้อความขออนุมัติ', dset_project: 'หน้าโครงการจากเล่มแผน', dset_loan: 'บันทึกข้อความขออนุมัติยืมเงิน', dset_contract: 'สัญญาการยืมเงิน (แบบ 8500)', dset_receipt: 'ใบส่งของ/ใบเสร็จรับเงิน/ใบส่งมอบงาน', dset_inspect: 'เอกสารตรวจรับพัสดุ',
   menu_register: 'ทะเบียนรับ-ส่งเอกสาร', reg_sub: 'บันทึกอัตโนมัติทุกครั้งที่เอกสารเปลี่ยนมือ ใช้แทนสมุดเซ็นรับ-ส่ง', reg_all: 'ทั้งหมด', reg_pending: 'รอรับ', reg_issue: 'เอกสารยังไม่ครบ',
   col_sent: 'ส่งเมื่อ', col_from: 'ผู้ส่ง', col_to: 'ส่งถึง', col_recv: 'ผู้รับ', col_method: 'วิธียืนยัน', col_note: 'หมายเหตุ', reg_empty: 'ไม่มีรายการ',
   qr_strip: 'สแกนเพื่อยืนยันรับเอกสาร',
@@ -253,11 +253,12 @@ function useActSel(d, owner) {
 var KEEPW = ['ผู้อำนวยการ', 'ผู้รับผิดชอบ', 'งบประมาณ', 'ตรวจรับ', 'โครงการ', 'กิจกรรม', 'พัสดุ', 'เอกสาร', 'อนุมัติ', 'ดำเนินการ', 'จัดซื้อ', 'จัดจ้าง', 'เบิกจ่าย', 'ตัดยอด', 'ยืนยัน', 'ส่งใช้', 'เงินยืม', 'การเงิน', 'แผนงาน', 'ประเภท', 'สถานศึกษา', 'อุดหนุน', 'รายหัว', 'ค่าเช่าตึก', 'ออนไลน์', 'ยานพาหนะ', 'พัฒนา', 'ผู้เรียน'];
 function thw(text) {
   text = String(text == null ? '' : text); if (!JX_SEG || !text) return esc(text);
-  var keeps = KEEPW.concat(jxKeeps()), cut = {}, ix = 0;
+  var keeps = KEEPW.concat(jxKeeps(), JX_EXTRA), cut = {}, ix = 0;
   Array.from(JX_SEG.segment(text)).forEach(function (sg) { if (sg.index > 0) cut[sg.index] = 1; });
   keeps.forEach(function (k) { if (!k) return; var p = text.indexOf(k); while (p >= 0) { for (var j = p + 1; j < p + k.length; j++) delete cut[j]; p = text.indexOf(k, p + 1); } });
+  var Q0 = jxQ(text, Object.keys(cut).map(Number)); Object.keys(cut).forEach(function (c) { if (Q0[c] >= 3) delete cut[c]; });
   var out = [], last = 0; Object.keys(cut).map(Number).sort(function (a, b) { return a - b; }).forEach(function (c) { out.push(text.slice(last, c)); last = c; }); out.push(text.slice(last));
-  return out.filter(function (x) { return x; }).map(function (x) { return /\s/.test(x) ? esc(x) : '<span class="nw">' + esc(x) + '</span>'; }).join('<wbr>');
+  return out.filter(function (x) { return x; }).map(function (x) { return /\s|[.…]{3,}/.test(x) ? esc(x) : '<span class="nw">' + esc(x) + '</span>'; }).join('<wbr>');
 }
 function thwEls(root, sel) { if (!root) return; [].forEach.call(root.querySelectorAll(sel), function (el) { if (!el.children.length && el.textContent.trim()) el.innerHTML = thw(el.textContent); }); }
 function doneAt(r) { var l = (r.log || [])[r.log.length - 1]; return l ? l.at : r.created; }
@@ -348,6 +349,57 @@ function overFromBox(d, ov) {
     (d.overFrom ? '<label for="nBox" style="margin-top:8px;color:inherit">ตัวเลขในกล่องงบประมาณของบันทึก ใช้ยอดของ</label><select id="nBox"><option value="both"' + (!d.boxMode || d.boxMode === 'both' ? ' selected' : '') + '>รวมรายการที่ขอและรายการที่ย้ายงบมา</option><option value="item"' + (d.boxMode === 'item' ? ' selected' : '') + '>เฉพาะรายการที่ขอ</option><option value="fund"' + (d.boxMode === 'fund' ? ' selected' : '') + '>ทั้งแหล่งเงินของกิจกรรม</option></select>' : '');
 }
 function dutyRemember(d, duty) { if (d.dutyKeep === false || (d.forUser && d.forUser !== S.u.id)) return; var me = USERS[S.u.id]; if (!me || (me.duty || '') === duty) return; me.duty = duty; if (S.u !== me) S.u.duty = duty; if (window.PROFILE_SAVE) window.PROFILE_SAVE({ duty: duty }); }
+/* DEC3FIX */
+var FIN_NO_TY = { paymemo: 1, loanpaymemo: 1, recurmemo: 1 };
+function docNoDef(ty, r) {
+  var u = S.u; if (!r || !u) return null;
+  var team = isTeam(r, u) || u.role === 'plan' || u.admin, fin = u.role === 'finance' || u.admin;
+  if (ty === 'memo' && team) { var f = r.type === 'carry' ? '03' : r.form === '02' ? '02' : '01'; return { lab: 'เลขที่บันทึกข้อความ', pre: r.type === 'change' ? '' : 'งป. ' + f + '-', suf: '/' + beYear(r.created), get: r.docNo || '', set: function (v) { r.docNo = v; } }; }
+  if (ty === 'loan' && team) return { lab: 'เลขที่บันทึกขออนุมัติยืมเงิน', pre: 'งป ', suf: '/' + beYear(r.created), get: r.loanMemoNo || '', set: function (v) { r.loanMemoNo = v; } };
+  if (ty === 'loanret' && team) return { lab: 'เลขที่บันทึกส่งใช้เงินยืม', pre: 'งป ', suf: '/' + beYear(NOW), get: r.retMemoNo || '', set: function (v) { r.retMemoNo = v; } };
+  if (FIN_NO_TY[ty] && fin) return { lab: 'เลขที่บันทึก งป', pre: 'งป ', suf: '/' + beYear(NOW), get: (r.finNo || {})[ty] || '', set: function (v) { (r.finNo = r.finNo || {})[ty] = v; } };
+  return null;
+}
+function docNoBar(ty) {
+  var r = req(S.doc.id), d = docNoDef(ty, r); if (!d) return '';
+  return '<div class="note row" style="gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px"><label for="docNoIn" style="margin:0">' + d.lab + ' <span class="muted" style="font-weight:400">(ไม่บังคับ)</span></label><div class="pfx" style="max-width:300px;flex:1 1 220px"><span>' + esc(d.pre) + '</span><input id="docNoIn" value="' + esc(d.get) + '" placeholder="ว่าง = เว้นให้เขียนเอง" aria-label="' + esc(d.lab) + '"><span>' + esc(d.suf) + '</span></div><span class="small muted">พิมพ์แล้วกด Enter เลขจะขึ้นในเอกสารทันที</span></div>';
+}
+function sumRowHtml() {
+  var nA = REQS.filter(function (r) { return r.status === 'active'; }).length, nD = REQS.filter(function (r) { return r.status === 'done'; }).length, nR = REQS.filter(function (r) { return r.status === 'returned' || r.status === 'rejected'; }).length;
+  return '<div class="sumrow"><div><b style="color:var(--wait)">' + nA + '</b><small>กำลังดำเนินการ</small></div><div><b style="color:var(--ok)">' + nD + '</b><small>เสร็จสิ้นแล้ว</small></div><div><b style="color:var(--bad)">' + nR + '</b><small>ส่งคืน/ไม่อนุมัติ</small></div></div>';
+}
+function endedAt(r) { return doneAt(r) || r.created; }
+function mineBody(list) {
+  var fin = function (r) { return r.status === 'done' || r.status === 'rejected'; }, mt = S.mtab === 'done' ? 'done' : 'wait';
+  var W = list.filter(function (r) { return !fin(r); }), D = list.filter(fin).sort(function (a, b) { return endedAt(b) - endedAt(a); });
+  var seg = '<div class="qseg" role="tablist">' + [['wait', 'กำลังดำเนินการ', W.length], ['done', 'เสร็จสิ้นแล้ว', D.length]].map(function (x) { return '<button type="button" role="tab" data-mtab="' + x[0] + '" class="' + (mt === x[0] ? 'on' : '') + '">' + x[1] + '<span class="n">' + x[2] + '</span></button>'; }).join('') + '</div>';
+  if (mt === 'wait') return seg + (W.length ? '<div class="list">' + W.map(function (r) { return reqItem(r, r.owner !== S.u.id); }).join('') + '</div>' : '<div class="card empty">ไม่มีเรื่องที่กำลังดำเนินการ</div>');
+  return seg + '<div class="small muted" style="margin:0 0 6px">เรียงจากเรื่องที่เสร็จล่าสุด</div>' + (D.length ? '<div class="list">' + D.map(function (r) {
+    var did = '<div class="didbox">' + (r.status === 'done' ? '<b class="nowok">✓ เสร็จสิ้นเมื่อ</b> ' : '<b style="color:var(--bad)">ไม่อนุมัติเมื่อ</b> ') + dt(endedAt(r)) + '</div>';
+    return reqItem(r, r.owner !== S.u.id).replace(/(<\/(a|div|button)>)\s*$/, did + '$1');
+  }).join('') + '</div>' : '<div class="card empty">ยังไม่มีเรื่องที่เสร็จสิ้น</div>');
+}
+/* ---- ตัดบรรทัดแบบช่างพิมพ์: จุดตัดมีลำดับ ช่องว่าง > หน้าคำเชื่อม > ขอบคำ > (เลี่ยง) คำที่มักอยู่คู่กัน/คำสั้นที่ห้อยอยู่ ---- */
+var JX_COH = new Set('บันทึก|ข้อความ,ส่วน|ราชการ,โรงเรียน|สุวรรณ,สุวรรณ|พลับพลา,พลับพลา|พิทยาคม,ขอ|อนุมัติ,อนุมัติ|เบิก,เบิก|จ่าย,ได้|สถาน,สถาน|ศึกษา,ผู้|อำนวย,กลุ่ม|บริหาร,บริหาร|งบ,งบ|ประมาณ,ครู|อัตรา,อัตรา|จ้าง,ลูกจ้าง|ชั่วคราว,ประจำ|เดือน,เดือน|เมษายน,หนึ่ง|แสน,ประกัน|สังคม,นำ|ฝาก,ฝาก|เข้า,เข้า|บัญชี,โดย|ใช้,ตาม|ข้อมูล,ข้อมูล|เลข,เพื่อ|โปรด,โปรด|พิจารณา,พิจารณา|อนุมัติ,นาย|ชาย,ชาย|ชาต,ชาต|รึ,หัวหน้า|งานการ,อุดหนุน|ทั่วไป,หนึ่ง|หมื่น,ค่าน้ำ|มัน,มัน|เชื้อ,เชื้อ|เพ,เพ|ลิง,ลิง|ฟ,ฟ|ลี,ลี|ทการ์ด,ธนาคาร|กรุง,กรุง|ไทย,ส่ง|ใบ,ใบ|แจ้ง,แจ้ง|ยอด,เชื้อ|เพลิง,เพลิง|รถ,รถ|ตู้,ตู้|โรงเรียน,เดือน|มีนาคม,ชาย|ชาตรี,ให้|แก่,อนุมัติ|เขียน,เขียน|เช็ค,สาขา|บางขุนนนท์,ใน|นาม,ชำระ|บัตร,บัตร|เติม,เติม|น้ำมัน,ดัง|กล่าว,แจ้ง|ค่า,ค่า|ใช้,ใช้|บริการ,บริการ|โทรศัพท์,หมายเลข|บริการ,ราย|ละเอียด,ละเอียด|ดังนี้,ลง|วัน,ร้อย|สามสิบ,โทรคมนาคม|แห่ง,แห่ง|ชาติ,เดือน|กุมภาพันธ์,ชำระ|ค่าน้ำ,ค่าน้ำ|ประปา,ประปา|นครหลวง,แจ้ง|ค่าน้ำ,ใช้|น้ำ,ประปา|ประจำ,สอง|หมื่น,ร้อย|ยี่สิบ,ค่า|ไฟฟ้า,ไฟฟ้า|นครหลวง,ยี่สิบ|เอ็ด,ภาษี|หัก,จัด|ซื้อ,จัด|จ้าง,กับ|คู่,คู่|ค้า,ของ|ทาง,โรงเรียน|จะ,จะ|ดำเนิน,หัก|ภาษี,นำ|ส่ง,ส่ง|กรม,กรม|สรรพากร,ใน|ทุก,ทุก|สิ้น,ใบ|แนบ,เอกสาร|ดัง,ดัง|แนบ,นางสาว|จิ,จิ|ราว,ราว|รรญ,จัน|ท,ท|จร,ผู้|ช่วย,เจ้า|หน้าที่,กับ|กรม,เรียน|ดี,มี|ความ,ความ|สุข,สมทบ|ประกัน,พระ|ราช,ราช|บัญญัติ,บัญญัติ|ประกัน,ให้|รัฐบาล,รัฐบาล|นายจ้าง,ประกัน|ตน,ตาม|มาตรา,สมทบ|เข้า,เข้า|กองทุน,จ่าย|ประโยชน์,ประโยชน์|ทดแทน,กรณี|ประสบ,ประสบ|อันตราย,หรือ|เจ็บ,เจ็บ|ป่วย,กรณี|ทุพพลภาพ,กรณี|ตาย,กรณี|คลอด,คลอด|บุตร,ฝ่าย|ละ,ละ|เท่า,เท่า|กัน,ใน|กฎ,กฎ|กระทรวง,ฝ่าย|นายจ้าง,นางสาว|ปัทมา,ปัทมา|วรรณ,วรรณ|กิ่ง,กิ่ง|แก้ว,นาง|สาว,สาว|เพ็ญ,เพ็ญ|พิชญา,นาย|ณรงค์,ณรงค์|ฤทธิ์,ฤทธิ์|จันทร์,จันทร์|คำเป็น,นาย|เฉลิม,เฉลิม|ศักดิ์,ศักดิ์|สิถิล,สิถิล|วัน,นางสาว|มัลลิกา,มัลลิกา|เหลย,เหลย|ชัย,นาย|นครินทร์,นครินทร์|สี,สี|ดา,นาย|สันติ,สันติ|โชติ,โชติ|สุมน,สุมน|นอก,ฝ่าย|ลูกจ้าง,โดย|หัก,สำนักงาน|ประกัน,จ้าง|เหมา,เหมา|บริการ,บริการ|ปรับ,ปรับ|พื้น,พื้น|ผิว,ผิว|ประตู,และ|หน้าต่าง,พร้อม|ทาสี,นาย|สิงห์,สิงห์|ทอง,แซ่|โค้ว,งาน|พัสดุ,แล้ว|นั้น,นาย|ปฐพี,ไร่|กลาง,หัวหน้า|โครงการ,โครงการ|พัฒนา,พัฒนา|งาน,งาน|อาคาร,อาคาร|สถาน,และ|สิ่ง,สิ่ง|แวดล้อม,ทำ|ชุด,ชุด|จัด,ท่อ|น้ำ,ร้าน|บาง,บาง|พรม,พรม|เคหะ,เคหะ|ภัณฑ์,ตรวจ|รับ,รับ|พัสดุ,นาย|รณ,รณ|กร,ยาน|พาหนะ,ตรวจ|สภาพ,สภาพ|รถ,พร้อม|ประกัน,ประกัน|ภัย,ภัย|ชั้น,รักษ์|ศิลป,สำรอง|จ่าย,เนื่องจาก|ไม่,ไม่|สามารถ,สามารถ|วาง,วาง|บิล,กับ|ทาง,ทาง|ร้าน,นางสาว|รัชนี,ศรี|ทับทิม,เดิน|ทาง,ร่วม|ประชุม,ประชุม|สัมมนา,ผู้รับ|ผิด,ผิด|ชอบ,ระหว่าง|วัน,ค่าที่|พัก,อาหาร|ว่าง,มื้อ|ละ,อาหาร|กลาง,ระดับ|ชั้น,ชั้น|มัธยมศึกษา,มัธยมศึกษา|ปี,เด็ก|หญิง,เด็ก|ชาย,ชาย|พิทยา,พิทยา|ดนย์,ผู้|ปกครอง,ทั้ง|สิ้น,นาย|ฐิต,ฐิต|วันต์,วนา|ศิลป์,ศิลป์|ศิริ,ศิริ|วงศ์,โครงการ|ส่ง,ส่ง|เสริม,เสริม|ทักษะ,ทักษะ|กีฬา,กีฬา|พัฒนา,สู่|ความ,หอพัก|นักกีฬา,ใน|มือ,ซื้อ|น้ำมัน,ตัด|หญ้า,ร้าน|ค้า,น้ำมัน|สำหรับ,สำหรับ|ตัด,ยู|เนี่ยน,อิน|ฟิ,ฟิ|นิ,นิ|ตี้,ซึ่ง|ชุด,ซื้อ|ดัง,กล่าว|ไม่,เพลิง|ฟรี,ฟรี|ทการ์ด,บัตร|ฟรี,ซื้อ|วัสดุ,วัสดุ|อุปกรณ์,อุปกรณ์|ต่าง,ค่า|เครื่อง,เครื่อง|แบบ,แบบ|นักเรียน,นักเรียน|ระดับ,ประจำ|ภาค,ภาค|เรียน,วัน|อาทิตย์,ไม่|เพียง,เพียง|พอ,กิจกรรม|พัฒนา,เบิก|ถอน,จัดสรร|งบ,รวม|ทั้งหมด,เดือน|พฤษภาคม,กร|วิ,วิ|มล,มล|ชวิ,ชวิ|ศกุล,ทำความ|สะอาด,อัศว|พลัส,ปรับปรุง|ซ่อมแซม,ซ่อมแซม|ระบบ,ระบบ|ไฟฟ้า,จ้าง|ซ่อม,ซ่อม|ปั๊ม,ปั๊ม|น้ำ,นาย|ชู,ชู|ศักดิ์,จ้าง|เปลี่ยน,กระดาน|ไวท์,ไวท์|บอร์ด,นาย|สุ,สุ|ชิน,พูล|แสง,จ้าง|ต่างๆ,สิบ|เอ็ด,ตาม|ระเบียบ,เก็บ|รักษา,สำนักงาน|เขต,เขต|พื้นที่,มัธยมศึกษา|กรุงเทพมหานคร,ดำเนิน|การนำ,นาย|วีร,วีร|ภัทร,รุ่งโรจน์|นภา,นภา|ดล,พื้น|ฐาน,หัวหน้า|โครง,โครง|กา,กา|รพัฒา,รพัฒา|งาน,งาน|ยาน,น้ำมัน|เครื่อง,ความ|ปลอดภัย,ไป|ร่วม,ร่วม|กิจกรรม,กิจกรรม|ต่างๆ,ของ|นักเรียน,บุคลากร|ทางการ,ทางการ|ศึกษา,นาย|นิ,นิ|รุ,รุ|ติ,รส|รื่น,นาย|อรรถ,อรรถ|พล,ออฟฟิศ|เมท,เสริม|ความ,เลิศ|ทาง,ทาง|คณิตศาสตร์,จ้าง|ซ่อมแซม,ล้าง|เครื่อง,เครื่อง|ปรับ,ปรับ|อากาศ,นาย|เก่ง,เก่ง|กล้า,เดช|พุ่ม,พุ่ม|ไสว,สำหรับ|กิจกรรม,ใบ|เสร็จ,เสร็จ|รับ,เอ็ด|สตางค์,ทำ|ไว,ไว|นิล,หอ|ประชุม,ประชุม|ราชาวดี,พริ้น|ติ้ง,ห้อง|สำนักงาน,อะค|ริ,นาย|ว,ว|ราวุ,ราวุ|ธ,พัฒนาการ|เรียน,กลุ่ม|สาระ,เรียน|รู้,ซ่อม|เครื่อง,นาย|เลิศ,เลิศ|พงศ์,ยง|กิจ,กิจ|เจริญ,เจริญ|ลาภ,ความ|สามารถ,ใช้|เทคโนโลยี,เทคโนโลยี|ทางการ,ทางการ|สื่อสาร,ร้าน|เอส,อุปกรณ์|กล่อง,กล่อง|รับ,รับ|สัญญาณ,สัญญาณ|โปร,โปร|เจ,เจ|ก,ก|เตอร์,ซื้อ|คอมพิวเตอร์,เครื่องพิมพ์|เอกสาร,นาย|สมพงศ์,ตัน|ติ,ติ|กาญ,กาญ|จนะ,เดือน|มิถุนายน,แสน|สอง,โครงการ|โสต,โสต|ทัศนศึกษา,สุวรรณ|พลับ,พลับ|พลาฯ,จ้าง|ติด,ติด|ตั้ง,ตั้ง|จอ,ซ่อมแซม|ประตู,นาย|เสฎฐ,เสฎฐ|วุฒิ,เอนก|อนันต์,ร่วม|โครงการ,โครงการ|อบรม,อบรม|พัฒนา,ช่วย|บรรจุ,บรรจุ|ใหม่,ประจำ|ปีงบประมาณ,ซ่อมแซม|ห้องน้ำ,นาย|สุร,สุร|ชร,ปกครอง|นักเรียน,นักเรียน|ชั้น,รายการ|ต่อ,สาว|ธาริ,ธาริ|นี,จิต|สำราญ,งาน|อนามัย,อนามัย|โรงเรียน,ประกัน|อุบัติเหตุ,อุบัติเหตุ|นักเรียน,เมือง|ไทย,นาย|ธรรมนูญ,สอน|สูงเนิน,ทะเบียน|วัดผล,ซื้อ|หมึก,หมึก|พิมพ์,พิมพ์|สำเนา,กระดาษ|ไข,ไข|มาสเตอร์,ห้าง|หุ้น,หุ้น|ส่วน,ซี|อี,อี|โอ,มาร์เก็ต|ติ้ง,อุปกรณ์|ต่างๆ,นายก|รก,รก|ฤต,ศรี|เรือง,รู้|ภาษา,ภาษา|ไทย,อุปกรณ์|สำหรับ,วัน|สุนทร,สุนทร|ภู่,ขจร|ศักดิ์,สุ|ธิ,ธิ|สา,อึง|ขจร,เดือน|กรกฎาคม,พิชญา|จตุ,จตุ|รัส,กิจกรรม|พัฒนาการ,อุปกรณ์|สาร,สาร|เคมี,แกมมา|โก้,องค์การ|ค้า,และ|พลศึกษา,ซื้อ|สื่อ,นาง|สา,สา|วอัณฉ,วอัณฉ|รี,ศิลา|งัด,รับ|น้อง,สา|วณิช,วณิช|า,อิน|พา,พา|นิช,เทิดทูน|สถาบัน,สถาบัน|พระ,พระ|มหา,มหา|กษัตริย์,ค่า|นิยม,ดี|งาม,ทำ|ธง,ธงชาติ|ไทย,รู้|สุขศึกษา,พัฒนา|บุคลากร,ผล|งาน,ทาง|วิชาการ,ค่า|ตอบแทน,ตอบแทน|วิทยากร,มี|คุณธรรม,สมใจ|บิ,บิ|ซก,ซก|รุ๊ป,ซ่อม|บำรุง,บำรุง|เครื่อง,เครื่อง|ตัด,สิน|ดำรงค์,ดำรงค์|อะไหล่,ตัด|ต้นไม้,ตัด|แต่ง,แต่ง|ต้นไม้,ต้นไม้|ภายใน,นาย|ก้อง,ก้อง|เกียรติ,แสง|เพิ่ม,โครงการ|สนับสนุน,ศึกษา|ขั้น,ขั้น|พื้น,ปัจจัย|พื้น,นักเรียน|ยากจน,ประกัน|สัญญา,เช่า|พื้นที่,พื้นที่|จำหน่าย,จำหน่าย|อาหาร,เมื่อ|วัน,ฝาก|สำนักงาน,เอ็น|ตัด,รู้|วิทยาศาสตร์,งาน|สัปดาห์,สัปดาห์|วิทยาศาสตร์,นางสาว|ปัทม,ปัทม|วรรณ,ศรี|วิลัย,ซื้อ|หนังสือ,เบญจ|วิโรฒ,เพิ่ม|เติม,นางสาว|กร,กร|รัตน์,สระ|ทอง,ทอง|ฮัก,พัฒนา|คุณภาพ,คุณภาพ|ผู้,กิจกรรม|ทัศนศึกษา,สวน|สนุก,สนุก|ดรีม,ดรีม|เวิลด์,สัญญา|ยืม,ซื้อ|เวชภัณฑ์,เวชภัณฑ์|ยา,วิทยากร|พิเศษ,บริหาร|วิชาการ,วิทยากร|กิจกรรม,กิจกรรม|เติม,เติม|เต็ม,เต็ม|ความ,ความ|รู้,ตาม|ศักยภาพ,ไป|เมื่อ,นา|งกุลว,งกุลว|ริ,ริ|นทร์,กิตติ|ภพ,ภพ|ว,ว|รพัฒน์,นาย|รัฐ,รัฐ|กิตติ์,ค่า|เช่า,อรช|รี,ศรี|นวม,นวม|กุล,กรอง|น้ำ,โป|รดักส์,ซื้อ|กระดาษ,ถ่าย|เอกสาร,อุปกรณ์|สนับสนุน,งาน|บุคคล,งาน|ธุรการ,แร็พ|เตอร์,เครื่อง|ถ่าย,ห้อง|สมุด,แอด|ไวซ์,ฟิ|นิท,วาง|หลัก,หลัก|ประกัน,ตาม|เงื่อนไข,เงื่อนไข|สัญญา,สัญญา|ค้ำ,ค้ำ|ประกัน,สิ้น|สุด,และ|หมด,หมด|ภาระ,ภาระ|ผูกพัน,คณะ|กร,กร|รม,รม|การฯ,ได้|ทำการ,ทำการ|ตรวจ,ตรวจ|สอบ,ถูก|ต้อง,ไอ|เดีย,ค่า|ธรรมเนียม,ธรรมเนียม|เก็บ,มูลฝอย|ประจำ,หัก|ออก,สำหรับ|ห้อง,กระดาษ|โรเนียว,งาน|โสต,โสต|ทัศนูปกรณ์,ภาษา|ต่าง,ต่าง|ประเทศ,เหมา|รถ,รถ|บัส,นาย|ธนา,ธนา|ยุทธ,แจ่ม|ศิริ,ซ่อมแซม|หอพัก,นักเรียน|เพิ่ม,เดือน|ตุลาคม,รวม|ถึง,ถึง|ภาษี,กับ|สำนักงาน,นาย|ทศพล,ปัญญา|ยิ่ง,มอบ|ทุน,ใช้|ยาน,จึง|ใคร่,ใคร่|ขอ,พื้น|สนาม,สนาม|ดิน,นาย|ขจร,ขจร|ยศ,มี|ทรัพย์,เดือน|พฤศจิกายน,นิล|ธงชาติ,นาย|ไกรศร,พล|เธียร,กิจกรรม|อบรม,อบรม|แผน,แผน|เผชิญ,เผชิญ|เหตุ,เหตุ|ภายใน,เช่า|ตึก,ซ่อม|รถ,ราย|หัว,และ|สินทรัพย์,ชัย|เด่,เด่|นพงษ์,คำร้อง|ขอ,หลัก|ฐาน,โครงการ|ดูแล,ดูแล|ความ,และ|ป้องกัน,ป้องกัน|ภัย,ป้าย|ไว,เดือน|ธันวาคม,กีฬา|สี,สาว|ชนิ,ชนิ|กานต์,บัว|ศรี,ฝึก|ซ้อม,ศิลป|หัตถกรรม,กิจกรรม|ค่าย,ค่าย|ลูก,ลูก|เสือ,เนตร|นารี,และ|ยุว,ยุว|กาชาด,สาว|ศิรั,ศิรั|ญญา,คง|โนน,โนน|กอก,แข่งขัน|ทักษะ,ทักษะ|ภายนอก,งาน|อาชีพ,วัสดุ|สำหรับ,สำหรับ|ซ่อม,ซ่อม|ท่อ,ท่อ|ประปา,อุปกรณ์|กีฬา,นางสาว|รังสิ,รังสิ|ยา,ฑีฆา|วงค์,เดือน|มกราคม,ว่าที่|ร้อย,ร้อย|ตรี,ตรี|หญิง,หญิง|พรรณ,พรรณ|ภัสสร,ภัสสร|สมัคร,ใช้|ประเภท,บริการ|ลูกจ้าง,รู้|สังคมศึกษา,และ|วัฒนธรรม,และ|คุรุ,คุรุ|ภัณฑ์,นาง|กรรณ,กรรณ|ภิรมย์,วงค์|โรจ,โรจ|นภ,นภ|รณ์,นางสาว|สายใจ,เอียด|จุ้ย,นิทรรศการ|วิชาการ,นิ|ทร,ทร|รศน์,ตรวจ|สุขภาพ,สุขภาพ|นักเรียน,แพทย์|นว,นว|มิ,มิ|นทร์,รถ|โดยสาร,โดยสาร|ไม่,จ้าง|รื้อ,รื้อ|ถอน,ภายนอก|กลุ่ม,สวน|ถาด,ถาด|แบบ,แบบ|ชื้น,แข่งขัน|ทำ,ทำ|อาหาร,อาหาร|คาว,คาว|หวาน,สุขภาพ|เชิง,เชิง|ธุรกิจ,ค่าย|คุณธรรม,ซื้อ|กระดาษA,สามสิบ|เอ็ด,จด|หน่วย,เปลี่ยน|ถ่าย,ถ่าย|น้ำมัน,ดารา|ศิลป์,ศิลป์|ซิ,ซิ|วอิ้ง,วอิ้ง|เม,เม|ชีน,ชีน|แอนด์,แอนด์|สปอร์ต,ทำ|ป้าย,รับ|สมัคร,สมัคร|นักเรียน,จ้าง|ยิง,ยิง|แอด,แอด|โฆษณา,โฆษณา|รับ,ร|ชา,ชา|นนท์,แสง|เทียน,เทียน|มงคล,เอกสาร|ออก,ออก|แนะแนว,แผ่น|พับ,ห้องน้ำ|นักเรียน,ค่าย|บูรณ,บูรณ|า,ซ่อมแซม|ปรับปรุง,ปรับปรุง|ห้องน้ำ,นักเรียน|หอพัก,ได|ชาร์จ,ตู้|ทะเบียน,อาหาร|น้ำ,น้ำ|พริก,ผัก|สด,เครื่อง|เคียง,งาน|แนะแนว,เครื่อง|เย็น,เอ็น|จิ,จิ|เนีย,เนีย|ริ่ง,พูล|สวัสดิ์,เอกสาร|หลัก,ส่ง|ผล,ปรับปรุง|บัญชี,ความ|ถูก,คืน|หนังสือ,หนังสือ|ค้ำ,อี|ดู,ดู|เคชั่น,ผู้รับ|จ้าง,สอบ|เอกสาร,ฉบับ|ดัง,เช่า|ร้าน,สั่ง|จ่าย,ตาม|วัตถุประสงค์,เพื่อ|ให้การ,คง|เหลือ,นาย|ณัฐ,ณัฐ|พงศ์,เข้า|ร่วม,สร้าง|ห้องน้ำ,นา|ริน,พุทธ|ศรี,ซื้อ|วัตถุดิบ,ปลอก|แขน,คณะ|กรรมการ,สภา|นักเรียน,นาย|สุว,สุว|รา,ซื้อ|เพา,เพา|เวอร์,เวอร์|มิ,มิ|ก,ก|เซอร์,ซ่อม|ลำโพง,ระบบ|ประปา,ละเอียด|แจ้ง,สร้าง|ผล,ซื้อ|ตัว,ตัว|แปลง,แปลง|พอร์ต,และ|แบตเตอรี่,แบตเตอรี่|กล้อง,กล้อง|ถ่าย,ถ่าย|รูป'.split(','));
+var JX_CONN = { 'ที่': 1, 'ซึ่ง': 1, 'และ': 1, 'เพื่อ': 1, 'โดย': 1, 'จาก': 1, 'ของ': 1, 'ใน': 1, 'ให้': 1, 'กับ': 1, 'ตาม': 1, 'เป็น': 1, 'จำนวน': 1, 'ณ': 1, 'หรือ': 1, 'แต่': 1, 'จึง': 1, 'ดัง': 1, 'ทั้ง': 1, 'รวม': 1, 'ลงวันที่': 1, 'เมื่อ': 1, 'แห่ง': 1, 'ครบ': 1 };
+var JX_FUNC = { 'และ': 1, 'หรือ': 1, 'ที่': 1, 'ใน': 1, 'ณ': 1, 'ให้': 1, 'แก่': 1, 'กับ': 1, 'ไป': 1, 'มา': 1, 'ได้': 1, 'ไว้': 1, 'แล้ว': 1, 'นี้': 1, 'นั้น': 1, 'จึง': 1, 'ว่า': 1, 'ซึ่ง': 1, 'คือ': 1, 'ต่อ': 1 };
+var JX_EXTRA = ['รถตู้', 'เป็นเงิน', 'จำนวนเงิน', 'รวมเป็นเงิน', 'น้ำมันเครื่อง', 'ถ่ายน้ำมัน', 'ผู้รับจ้าง', 'ผู้เสนอราคา', 'ใบส่งมอบงาน', 'ส่งมอบงาน', 'ครั้งนี้', 'ดังกล่าว', 'เรียบร้อย', 'ทะเบียน', 'จัดจ้าง', 'จัดซื้อ', 'รายงานขอจ้าง', 'รายงานขอซื้อ', 'ราคากลาง', 'วงเงิน', 'ตรวจรับ', 'กรรมการ', 'ใบเสนอราคา', 'เจ้าหน้าที่', 'งบประมาณ', 'ผู้อำนวยการ', 'สถานศึกษา', 'กลุ่มบริหาร', 'รายละเอียด', 'แนบท้าย', 'ประจำปี', 'โครงการ', 'กิจกรรม', 'อุดหนุน', 'สั่งจ้าง', 'สั่งซื้อ', 'ทั้งสิ้น', 'ต่อไป', 'แล้วนั้น', 'พิจารณา', 'อนุมัติ', 'ระเบียบ', 'กระทรวงการคลัง', 'ภาครัฐ', 'พัสดุ', 'ประกอบ', 'อาชีพ', 'ครุภัณฑ์', 'วัสดุ', 'อุปกรณ์', 'ค่าใช้จ่าย', 'ค่าอาหาร', 'อาหารว่าง', 'เครื่องดื่ม', 'นักเรียน', 'ครูผู้ควบคุม'];
+function jxGl(w) { return String(w).replace(/[ัิ-ฺ็-๎]/g, '').length; }
+function jxQ(S, starts) {
+  var b = [0], q = {};
+  starts.forEach(function (i) { if (i > 0 && i < S.length) b.push(i); }); b.push(S.length);
+  b = b.filter(function (x, i, a) { return a.indexOf(x) === i; }).sort(function (x, y) { return x - y; });
+  for (var k = 1; k < b.length - 1; k++) {
+    var i = b[k], L = S.slice(b[k - 1], i), R = S.slice(i, b[k + 1]);
+    if (/\s$/.test(L) || /^\s/.test(R)) q[i] = 0;
+    else if (!/[ก-๙]/.test(L) || !/[ก-๙]/.test(R)) q[i] = 2;
+    else if (JX_COH.has(L + '|' + R)) q[i] = 3;
+    else if (JX_CONN[R]) q[i] = 1;
+    else if ((jxGl(L) <= 2 && !JX_FUNC[L]) || (jxGl(R) <= 2 && !JX_FUNC[R])) q[i] = 3;
+    else q[i] = 2;
+  }
+  return q;
+}
 function trSum(r) { return (r.transfers || []).reduce(function (x, tr) { return x + tr.amount; }, 0); }
 function needsConsent(r) { return (r.transfers || []).some(function (tr) { return srcOwner(tr) !== r.owner; }); }
 function buildConsents(r) { var c = {}; (r.transfers || []).forEach(function (tr) { var o = srcOwner(tr); if (o !== r.owner) c[o] = null; }); return c; }
@@ -526,7 +578,7 @@ document.addEventListener('click', function (e) {
 var S = { u: null, tab: null, open: null, doc: null, filter: 'active', q: '', draft: null, sel: null, edit: false, editKey: null };
 var SVC_KINDS = ['ค่าตอบแทนวิทยากร', 'ค่าใช้จ่ายในการเดินทางไปราชการ อบรม ประชุม สัมมนา', 'ค่าลงทะเบียนอบรม', 'ค่าใช้จ่ายอื่นที่ไม่ใช่การจัดซื้อจัดจ้าง'];
 var TABS = {
-  teacher: ['board', 'dash', 'mine', 'budget', 'new'], plan: ['queue', 'paper', 'recur', 'dash', 'register', 'overview'], supply: ['queue', 'dash', 'register', 'overview'], finance: ['queue', 'recur', 'loans', 'tax', 'dash', 'register', 'overview'], director: ['dash', 'overview', 'all', 'register']
+  teacher: ['board', 'dash', 'mine', 'budget', 'new'], plan: ['queue', 'all', 'paper', 'recur', 'dash', 'register', 'overview'], supply: ['queue', 'all', 'dash', 'register', 'overview'], finance: ['queue', 'all', 'recur', 'loans', 'tax', 'dash', 'register', 'overview'], director: ['dash', 'overview', 'all', 'register']
 };
 var TABKEY = { tax: 'menu_tax', loans: 'menu_loans', recur: 'menu_recur', paper: 'menu_paper', users: 'menu_users', dash: 'menu_dash', board: 'menu_board', site: 'menu_site', mine: 'menu_mine', budget: 'menu_budget', new: 'menu_new', queue: 'menu_queue', all: 'menu_all', overview: 'menu_overview', register: 'menu_register' };
 function fillWho() { $('who').innerHTML = '<option value="">' + esc(t('who_none')) + '</option>' + Object.keys(USERS).map(function (k) { return '<option value="' + k + '">' + esc(USERS[k].short) + '</option>'; }).join(''); $('who').value = S.u ? S.u.id : ''; }
@@ -1383,7 +1435,8 @@ function vMine() {
   var s = sumStats(myActs());
   $('view').innerHTML = '<div class="row between"><h2>' + T('menu_mine') + '</h2><button class="primary" type="button" data-tab="new">' + T('menu_new') + '</button></div>' +
     '<div class="stats" style="margin:14px 0 18px"><div><small>' + T('sum_my_budget') + '</small><b class="num">' + baht(s.budget) + '</b></div><div><small>' + T('m_cut') + '</small><b class="num">' + baht(s.cut) + '</b></div><div><small>' + T('m_hold') + '</small><b class="num" style="color:var(--wait)">' + baht(s.hold) + '</b></div><div><small>' + T('m_left') + '</small><b class="num" style="color:var(--ok)">' + baht(s.left) + '</b></div></div>' +
-    (list.length ? '<div class="list">' + list.map(function (r) { return reqItem(r, r.owner !== S.u.id); }).join('') + '</div>' : '<div class="card empty">' + T('mine_empty') + '</div>');
+    (list.length ? mineBody(list) : '<div class="card empty">' + T('mine_empty') + '</div>');
+  [].forEach.call(document.querySelectorAll('[data-mtab]'), function (b) { b.onclick = function () { S.mtab = b.dataset.mtab; vMine(); }; });
 }
 function vBudget() {
   var ps = PROJECTS.filter(function (p) { return p.owner === S.u.id; });
@@ -1841,11 +1894,11 @@ function vQueue() {
   var mine = REQS.filter(function (r) { return mineL(r).length; }), lastMine = function (r) { return Math.max.apply(null, mineL(r).map(function (l) { return l.at; })); };
   var nA = REQS.filter(function (r) { return r.status === 'active'; }).length, nD = REQS.filter(function (r) { return r.status === 'done'; }).length, nR = REQS.filter(function (r) { return r.status === 'returned' || r.status === 'rejected'; }).length;
   var nWait = conf.length + doit.length;
-  var head = '<h2>' + T('menu_queue') + '</h2><div class="muted small">' + roleT(u.role) + ' · เจ้าหน้าที่ทุกงานเห็นทุกเรื่องของโรงเรียน</div>' +
-    '<div class="sumrow"><div><b style="color:var(--wait)">' + nA + '</b><small>กำลังดำเนินการ</small></div><div><b style="color:var(--ok)">' + nD + '</b><small>เสร็จสิ้นแล้ว</small></div><div><b style="color:var(--bad)">' + nR + '</b><small>ส่งคืน/ไม่อนุมัติ</small></div></div>' +
-    '<div class="qseg" role="tablist">' + [['wait', 'รอดำเนินการ', nWait], ['done', 'ดำเนินการแล้ว', mine.length], ['all', 'ทั้งหมด', REQS.length]].map(function (x) { return '<button type="button" role="tab" data-qtab="' + x[0] + '" class="' + (qt === x[0] ? 'on' : '') + '">' + x[1] + '<span class="n">' + x[2] + '</span></button>'; }).join('') + '</div>';
+  var head = '<h2>' + T('menu_queue') + '</h2><div class="muted small">' + roleT(u.role) + ' · เฉพาะงานที่ต้องทำ และที่ทำไปแล้ว</div>' +
+    
+    '<div class="qseg" role="tablist">' + [['wait', 'รอดำเนินการ', nWait], ['done', 'ดำเนินการแล้ว', mine.length]].map(function (x) { return '<button type="button" role="tab" data-qtab="' + x[0] + '" class="' + (qt === x[0] ? 'on' : '') + '">' + x[1] + '<span class="n">' + x[2] + '</span></button>'; }).join('') + '</div>';
   var bind = function () { [].forEach.call(document.querySelectorAll('[data-qtab]'), function (b) { b.onclick = function () { S.qtab = b.dataset.qtab; vQueue(); }; }); [].forEach.call(document.querySelectorAll('[data-qf]'), function (b) { b.onclick = function () { S.qf = b.dataset.qf; vQueue(); }; }); };
-  if (qt === 'all') { vAll(); var h2 = document.querySelector('#view h2'); if (h2) h2.remove(); $('view').insertAdjacentHTML('afterbegin', head); bind(); return; }
+  if (qt === 'all') qt = 'wait';
   var sec = function (tk, sk, list, ek) { return '<h3 style="margin:20px 0 4px">' + T(tk) + ' <span class="muted small num">' + list.length + '</span></h3>' + (sk ? '<div class="muted small" style="margin-bottom:8px">' + T(sk) + '</div>' : '') +
     (list.length ? '<div class="list">' + list.sort(function (a, b) { return lastMove(a) - lastMove(b); }).map(function (r) { return reqItem(r, true); }).join('') + '</div>' : '<div class="card empty">' + T(ek) + '</div>'); };
   var body;
@@ -1874,7 +1927,7 @@ function vAll() {
     return true;
   }).sort(function (a, b) { return f === 'done' ? doneAt(b) - doneAt(a) : b.created - a.created; });
   var nPend = REQS.filter(pending).length;
-  $('view').innerHTML = '<div class="row between"><h2>' + T('menu_all') + '</h2><input id="q" placeholder="ค้นหาเรื่อง ชื่อ หรือเลขที่" value="' + esc(S.q) + '" style="max-width:280px" aria-label="ค้นหา"></div>' +
+  $('view').innerHTML = '<div class="row between"><h2>' + T('menu_all') + '</h2><input id="q" placeholder="ค้นหาเรื่อง ชื่อ หรือเลขที่" value="' + esc(S.q) + '" style="max-width:280px" aria-label="ค้นหา"></div>' + '<div class="muted small">ทุกเรื่องของโรงเรียน · เจ้าหน้าที่ทุกงานและผู้บริหารเห็นทั้งหมด</div>' + sumRowHtml() +
     '<div class="seg" style="margin:12px 0">' + [['active', 'fl_active'], ['lost', 'fl_lost'], ['returned', 'fl_returned'], ['done', 'fl_done'], ['all', 'fl_all']].map(function (x) { return '<button type="button" data-filter="' + x[0] + '" class="' + (f === x[0] ? 'on' : '') + '">' + T(x[1]) + (x[0] === 'lost' ? ' (' + nPend + ')' : '') + '</button>'; }).join('') + '</div>' +
     (list.length ? '<div class="table"><table><thead><tr><th>' + T('no_label') + '</th><th>' + T('col_title') + '</th><th>' + T('role_teacher') + '</th><th class="n">' + T('col_amount') + '</th><th>' + T('col_step') + '</th><th>' + T('col_holder') + '</th><th>' + (f === 'done' ? 'เสร็จเมื่อ' : T('col_wait')) + '</th></tr></thead><tbody>' +
       list.map(function (r) {
@@ -2416,7 +2469,7 @@ function itemsTbl(r) {
 }
 function memoTop(code, r, subject) {
   return [{ k: 'code', x: code, sub: '' },
-    { k: 'mh', no: code === 'ยืมเงิน' ? 'งป / ' + beYear(r.created) : docNoOf(r, code.replace('งป. ', '')), date: r ? dlong(r.created) : '', subj: subject },
+    { k: 'mh', no: code === 'ยืมเงิน' ? (r && r.loanMemoNo ? 'งป ' + r.loanMemoNo + '/' : 'งป / ') + beYear(r.created) : docNoOf(r, code.replace('งป. ', '')), date: r ? dlong(r.created) : '', subj: subject },
     { k: 'p', runs: [{ x: 'เรียน  ผู้อำนวยการ' + t('school_name') }], sp: 3 }];
 }
 /* ===== งป. 01 / 02 / 03 laid out like the school's own Word files (margins, line pitch, tables measured from them) ===== */
@@ -2479,7 +2532,7 @@ function ofCarry(r) {
 }
 function ofChange(r) {
   var a = act(r.act), pj = proj(a.project), o = USERS[r.owner], st = stats(a);
-  var p1 = nTop('ปรับงบ', '................/' + beYear(r.created), dlong(r.created), 'ขออนุมัติเปลี่ยนแปลงงบประมาณ ' + r.title);
+  var p1 = nTop('ปรับงบ', (r.docNo || '................') + '/' + beYear(r.created), dlong(r.created), 'ขออนุมัติเปลี่ยนแปลงงบประมาณ ' + r.title);
   p1.push(NP('ด้วยข้าพเจ้า' + o.name + ' ผู้รับผิดชอบโครงการ ' + pjCode(pj) + ' ' + pj.name + ' มีความประสงค์ขออนุมัติเปลี่ยนแปลงงบประมาณ' + fundShort(a) + ' โดยขอใช้งบประมาณจากโครงการต่อไปนี้ เนื่องจาก' + r.reason, { ind: 36, j: 1 }),
     { k: 'tbl', w: [1, 9.25, 3.2, 3.04], al: ['c', 'l', 'l', 'r'], head: ['ที่', 'โครงการต้นทาง', 'ผู้รับผิดชอบ', 'จำนวนเงิน'], rows: r.transfers.map(function (x, i) { var p2 = proj(act(x.from).project); return [String(i + 1), srcLabel(x), USERS[p2.owner].name, bahtD(x.amount)]; }) },
     NP('งบประมาณ' + fundShort(a) + ' ของโครงการเดิม ' + bahtD(st.budget - (r.adjApplied ? trSum(r) : 0)) + ' บาท ขอปรับเพิ่ม ' + bahtD(trSum(r)) + ' บาท รวมหลังปรับ ' + bahtD(st.budget + (r.adjApplied ? 0 : trSum(r))) + ' บาท', { ind: 36, sp: 4 }),
@@ -2585,6 +2638,7 @@ var UNIT_HINT = [[/น้ำยา|แอลกอฮอล์|เจล|แช�
 function unitFix(raw, name) {
   var s0 = String(raw == null ? '' : raw).trim(), key = s0.toLowerCase().replace(/\./g, '').replace(/\s+/g, '');
   if (!s0) { for (var i = 0; i < UNIT_HINT.length; i++) if (UNIT_HINT[i][0].test(name || '')) return { u: UNIT_HINT[i][1], changed: false, ok: false, hint: true }; return { u: '', changed: false, ok: false }; }
+  if (s0 === 'ไม่ใส่หน่วย' || s0 === '-') return { u: 'ไม่ใส่หน่วย', changed: false, ok: true };
   if (UNIT_ALIAS.hasOwnProperty(key)) return { u: UNIT_ALIAS[key], changed: UNIT_ALIAS[key] !== s0, ok: true };
   if (UNIT_STD.indexOf(s0) >= 0) return { u: s0, changed: false, ok: true };
   return { u: s0, changed: false, ok: false };
@@ -2653,7 +2707,7 @@ function supLines(r) {
   var s = sup(r), L = s.items.map(supItemView).filter(function (x) { return String(x.name).trim() && Number(x.qty) > 0; });
   if (!L.length && r.items && r.items.length) L = itemsOf(r).map(function (it) { return { name: it.name, qty: it.qty, unit: unitFix(it.unit, it.name).u || 'รายการ', price: it.price }; });
   if (!L.length) L = [{ name: supWhat(r) || r.title, qty: 1, unit: 'รายการ', price: r.actual || r.amount }];
-  return L.map(function (x) { return { name: String(x.name).trim(), qty: Number(x.qty), unit: x.unit || '', price: Number(x.price), amt: r2(Number(x.qty) * Number(x.price)) }; });
+  return L.map(function (x) { return { name: String(x.name).trim(), qty: Number(x.qty), unit: x.unit === 'ไม่ใส่หน่วย' || x.unit === '-' ? '' : (x.unit || ''), price: Number(x.price), amt: r2(Number(x.qty) * Number(x.price)) }; });
 }
 function supTotal(r) { return r2(supLines(r).reduce(function (s, x) { return s + x.amt; }, 0)); }
 function supVat(r) { var t0 = supTotal(r); if (!r.vat) return { pre: t0, vat: 0, tot: t0 }; var pre = r2(t0 / 1.07); return { pre: pre, vat: r2(t0 - pre), tot: t0 }; }
@@ -2705,7 +2759,7 @@ function supSumHtml(r) {
     (tot > 5000 ? '<div class="small" style="margin-top:4px;color:var(--wait)">ยอดเกิน 5,000 บาท ต้องออก' + (supIsHire(r) ? 'ใบสั่งจ้าง' : 'ใบสั่งซื้อ') + ' (กรอกในช่อง “ใบสั่ง” ด้านล่าง)</div>' : '');
 }
 function supPanel(r) {
-  var s = sup(r), q = function (o, k) { return o.q && o.q[k] ? ' aifill' : ''; }, dl = '<datalist id="spUnits">' + UNIT_STD.map(function (u) { return '<option value="' + u + '">'; }).join('') + '</datalist>';
+  var s = sup(r), q = function (o, k) { return o.q && o.q[k] ? ' aifill' : ''; }, dl = '<datalist id="spUnits"><option value="ไม่ใส่หน่วย">' + UNIT_STD.map(function (u) { return '<option value="' + u + '">'; }).join('') + '</datalist>';
   s.items.forEach(normSeedItem);
   var rows = s.items.map(function (it, i) {
     return '<div class="spi"><div class="c12"><input data-sp="name" data-i="' + i + '" class="' + q(it, 'name').trim() + '" value="' + esc(it.name) + '" placeholder="ชื่อรายการ" aria-label="ชื่อรายการ ' + (i + 1) + '"></div>' +
@@ -2847,7 +2901,7 @@ function ofBuyRpt(r) {
       NP('งานจัดซื้อพัสดุ จำนวน ' + BL(String(L.length)) + ' รายการ ' + BL(supGrp(r).replace('กลุ่มบริหาร', 'กลุ่ม/งาน ')), { al: 'c' }), NP(t('school_name'), { al: 'c' })];
   var hd = [[hC('ลำดับที่', { rs: 2 }), hC('รายละเอียดของพัสดุที่จะขอ' + A, { rs: 2 }), hC('จำนวน/หน่วย', { rs: 2 }), hC('☐ ราคามาตรฐาน\n☑ ราคาที่ได้มาจาก\nการสืบจากท้องตลาด', { rs: 2, cs: 2, al: 'l', b: 0 }), hC('จำนวนและวงเงินที่ขอ' + A + 'ครั้งนี้', { cs: 4 })],
     [hC('หน่วยละ', { cs: 2 }), hC('จำนวนเงิน', { cs: 2 })]];
-  var dr = L.map(function (x, i) { return [{ x: String(i + 1), al: 'c' }, { x: BL(x.name), al: 'l' }, { x: BL(x.qty + ' ' + x.unit), al: 'c' }].concat(moneyB(x.price), moneyB(x.price), moneyB(x.amt)); });
+  var dr = L.map(function (x, i) { return [{ x: String(i + 1), al: 'c' }, { x: BL(x.name), al: 'l' }, { x: BL(String(x.qty + ' ' + x.unit).trim()), al: 'c' }].concat(moneyB(x.price), moneyB(x.price), moneyB(x.amt)); });
   padRows(dr, PADN.detail - (r.vat ? 2 : 0), 9);
   if (r.vat) dr.push([{ x: 'มูลค่าสินค้า', cs: 7, al: 'r' }].concat(moneyB(V.pre)), [{ x: 'ภาษีมูลค่าเพิ่ม', cs: 7, al: 'r' }].concat(moneyB(V.vat)));
   dr.push([{ x: 'รวมเป็นเงินทั้งสิ้น    ( ' + BL(bahtText(tot)) + ' )', cs: 7, al: 'l', b: 1 }].concat(moneyB(tot).map(function (c) { return Object.assign({ b: 1 }, c); })));
@@ -2897,8 +2951,8 @@ function ofPo(r) {
 function ofInspRpt(r) {
   var h = supIsHire(r), A = h ? 'จ้าง' : 'ซื้อ', L = supLines(r), V = supVat(r), tot = V.tot, s = sup(r), no = supNo(r), ts = supTs(r, 'insp'), ins = supIns(r), what = BL(supWhat(r)), vn = s.vendor ? BL(s.vendor) : '................................', po = supPoB(r), D = sdlB(ts), N = h || ins.length > 1, hd = handTs(r);
   var p1 = [{ k: 'code', x: no, plain: 1 }, NP([{ x: 'ใบตรวจรับพัสดุ', b: 1, sz: 20 }], { al: 'c' }),
-    NP('ตามระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ.2560 ข้อ 175', { al: 'c' }),
-    NP('เขียนที่' + t('school_name'), { al: 'r', sp: 3 }), NP('วันที่ ' + D, { al: 'r' }),
+    NP('ตามระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ.2560 ข้อ 175', { al: 'c', sp: 7.8 }),
+    NP('เขียนที่' + t('school_name'), { al: 'r', sp: 7.8 }), NP('วันที่ ' + D, { al: 'r' }),
     NP('ตามที่' + t('school_name') + ' ได้จัด' + A + ' ' + what + ' จาก ' + vn + ' ตามสัญญา/ใบสั่ง' + A + ' เลขที่ ' + po + ' ลงวันที่ ' + sdlB(supTs(r, 'order')) + ' ครบกำหนดส่งมอบวันที่ ' + sdlB(supDue(r)), { ind: 36, j: 1 }),
     NP(h ? 'บัดนี้ผู้รับจ้างได้ทำงาน ' + what + ' ตามใบส่งมอบงานของผู้รับจ้าง ลงวันที่ ' + (hd ? BL(dlong(hd)) : '..............') + ' การจ้างรายนี้ได้สั่งแก้ไขเปลี่ยนแปลงคือ ..........-.......................................' : 'บัดนี้ผู้ขายได้จัดส่ง ' + what + ' ตามหนังสือส่งมอบของ ผู้ขาย เลขที่ ' + dB(s.dn, 14) + ' ลงวันที่ ' + (s.dnDate ? BL(dlong(new Date(s.dnDate + 'T00:00:00').getTime())) : '..............') + ' การซื้อนี้ได้สั่งแก้ไขเปลี่ยนแปลงคือ ..........-.......................................', { ind: 36, j: 1 }),
     NP((N ? 'คณะกรรมการตรวจรับพัสดุ' : 'ผู้ตรวจรับพัสดุ') + 'ได้ตรวจรับงานเมื่อวันที่ ' + D + ' แล้วปรากฏว่างานเสร็จเรียบร้อยถูกต้องตามสัญญา/ใบสั่ง' + A + ' ทุกประการ เมื่อวันที่ ' + D + ' โดยส่งมอบเกินกำหนด จำนวน ......-..... วัน คิดค่าปรับในอัตรา .......-......... รวมเป็นเงินทั้งสิ้น ..........-.......... บาท', { ind: 36, j: 1 }),
@@ -3729,7 +3783,7 @@ function ofLoanRet(r) {
   var a = act(r.act), pj = proj(a.project), o = USERS[r.owner], sch = t('school_name');
   var bx = function (re) { return re.test(a.fund) ? '☑' : '☐'; }, fb = bx(/รายได้|ค่าเช่าตึก|บำรุง/) + ' รายได้สถานศึกษา ' + bx(/อุดหนุนรายหัว/) + ' เงินอุดหนุนรายหัว ' + bx(/กิจกรรมพัฒนาผู้เรียน/) + ' เงินอุดหนุนค่ากิจกรรมพัฒนาผู้เรียน';
   var paid = r.loan ? r.loan.paid : r.amount, used = r.cutAmount || r.actual || r.amount, back = Math.max(0, paid - used), n = r.rcptN || Math.max(1, r.items.length);
-  var p1 = [{ k: 'mh', no: 'งป ' + dl(10) + ' / ' + beYear(NOW), date: dlong(NOW), subj: 'ส่งใช้เงินยืม ' + fb },
+  var p1 = [{ k: 'mh', no: r.retMemoNo ? 'งป ' + r.retMemoNo + '/' + beYear(NOW) : 'งป ' + dl(10) + ' / ' + beYear(NOW), date: dlong(NOW), subj: 'ส่งใช้เงินยืม ' + fb },
     { k: 'p', runs: [{ x: 'เรียน  ผู้อำนวยการ' + sch }], sp: 3 },
     P('ตามที่ข้าพเจ้า ' + o.name + ' ตำแหน่ง ' + o.pos + ' กลุ่มสาระการเรียนรู้/ฝ่าย ' + (o.dept || dl(20)) + ' ได้ยืมเงิน' + fundShort(a) + ' เพื่อดำเนินการตามโครงการ ' + pj.code + ' ' + pj.name + ' (' + r.title + ') ตามสัญญายืมเงินเลขที่ ' + (r.loanNo || dl(12)) + ' เป็นจำนวนเงิน ' + baht(paid) + ' บาท (' + bahtText(paid) + ')', { ind: 1, sp: 6 }),
     P('บัดนี้ ข้าพเจ้าได้ดำเนินการตามโครงการดังกล่าว เสร็จสิ้นเป็นที่เรียบร้อยแล้ว จึงขอนำส่งหลักฐานการล้างหนี้เงินยืมตามสัญญา โดยมีรายละเอียดดังนี้', { ind: 1, sp: 4 }),
@@ -3859,7 +3913,7 @@ function jxPara(el, keeps) {
   keeps.forEach(function (kw) { var p = S.indexOf(kw); while (p >= 0) { lock(p, p + kw.length, 0); p = S.indexOf(kw, p + kw.length); } });
   S.replace(/(กิจกรรม|โครงการ|ข้อ|ฉบับ|หน้า|ที่)\s*(ที่\s*)?[\d๐-๙]+/g, function (m) { var p = arguments[arguments.length - 2]; lock(p, p + m.length, 0); return m; });
   S.replace(/(เช็ค)?เลขที่(เช็ค|สัญญา)?\s*[\d๐-๙.\-\/…]+/g, function (m) { var p = arguments[arguments.length - 2]; lock(p, p + m.length, 0); return m; });
-  S.replace(/[.…]{3,}/g, function (m) { var p = arguments[arguments.length - 2]; if (m.length > 30 || p < 2) return m; var q = p; while (q > 0 && /\s/.test(S[q - 1])) q--; var s1 = -1, s2 = -1; for (var z = 0; z < segs.length && segs[z] < q; z++) { s2 = s1; s1 = segs[z]; } var from = s2 >= 0 ? s2 : s1; if (from >= 0) lock(from, p + m.length, 0); return m; });
+  S.replace(/[.…]{3,}/g, function (m) { var p = arguments[arguments.length - 2]; if (m.length > 30 || p < 2 || S[p + m.length] === '/' || S[p - 1] === '/') return m; var q = p; while (q > 0 && /\s/.test(S[q - 1])) q--; var s1 = -1, s2 = -1; for (var z = 0; z < segs.length && segs[z] < q; z++) { s2 = s1; s1 = segs[z]; } var from = s2 >= 0 ? s2 : s1; if (from >= 0) lock(from, p + m.length, 0); return m; });
   S.replace(/[\d,.]+\s*บาท/g, function (m) { var p = arguments[arguments.length - 2]; lock(p, p + m.length, 0); return m; });
   var DT = [];
   S.replace(/วันที่|เลขที่/g, function (m) { var p = arguments[arguments.length - 2]; lock(p, p + m.length, 0); return m; });
@@ -3867,12 +3921,13 @@ function jxPara(el, keeps) {
   S.replace(/พ\.ศ\.\s*\d+/g, function (m) { var p = arguments[arguments.length - 2]; lock(p, p + m.length, 0); return m; });
   S.replace(/\d+\s+(มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม)\s+\d{4}/g, function (m) { var p = arguments[arguments.length - 2]; lock(p, p + m.length, 0); return m; });
   S.replace(/\([ก-๙]*(บาท|สตางค์)[ก-๙]*\)/g, function (m) { var p = arguments[arguments.length - 2]; lock(p, p + m.length, 2); return m; });
+  var QV = jxQ(S, brk.map(function (v, i) { return v ? i : -1; }).filter(function (i) { return i > 0; }));
   /* 3. boxes between break points, measured in their own font */
   var boxes = [], st = 0;
   for (var j = 1; j <= S.length; j++) {
     if (j === S.length || brk[j] || owner[j] !== owner[j - 1]) {
       var txt = S.slice(st, j), pc = pieces[owner[st]];
-      boxes.push({ x: txt, dt: DT.some(function (q) { return st >= q[0] && st < q[1]; }), p: owner[st], sp: /^\s+$/.test(txt), w: pc.atom ? pc.atom.getBoundingClientRect().width : jxWidth(txt, pc.font), brk: j === S.length ? 1 : brk[j] });
+      boxes.push({ x: txt, dt: DT.some(function (q) { return st >= q[0] && st < q[1]; }), p: owner[st], sp: /^\s+$/.test(txt), w: pc.atom ? pc.atom.getBoundingClientRect().width : jxWidth(txt, pc.font), brk: j === S.length ? 1 : brk[j], q: j === S.length || QV[j] == null ? 0 : QV[j] });
       st = j;
     }
   }
@@ -3881,19 +3936,25 @@ function jxPara(el, keeps) {
   if (!(full > 50)) return false;
   var lines = [], cur = [], w = 0, hy = jxWidth('-', pieces[0].font);
   var limit = function () { return (lines.length ? full : full - ind) * 0.997; };
-  var flush = function (upto, hyph) { var ln = cur.slice(0, upto); cur = cur.slice(upto); while (ln.length && ln[ln.length - 1].sp) ln.pop(); while (cur.length && cur[0].sp) cur.shift(); lines.push({ b: ln, hy: hyph }); w = cur.reduce(function (s2, x) { return s2 + x.w; }, 0); };
+  var flush = function (upto, hyph) { var ln = cur.slice(0, upto), es = false; cur = cur.slice(upto); while (ln.length && ln[ln.length - 1].sp) { ln.pop(); es = true; } while (cur.length && cur[0].sp) { cur.shift(); es = true; } lines.push({ b: ln, hy: hyph, es: es }); w = cur.reduce(function (s2, x) { return s2 + x.w; }, 0); };
+  /* each possible line end is scored like a typist would: how far the line must stretch (or squeeze, at most 5%) plus how bad the break point is */
+  var QP = [0, 0.012, 0.035, 0.12];
   boxes.forEach(function (bx) {
     if (!cur.length && bx.sp) return;
     cur.push(bx); w += bx.w;
     while (w > limit() && cur.length > 1) {
-      var cut = -1, acc = 0, best = -1, best2 = -1, accB = 0;
-      for (var k = 0; k < cur.length; k++) { acc += cur[k].w; var hh = cur[k].brk === 2 ? hy : 0;
-        if (k < cur.length - 1 && cur[k].brk && acc + hh <= limit()) { best = k; accB = acc + hh; }
-        if (cur[k].brk && acc + hh > limit() && acc + hh <= limit() * (cur[k].dt ? 1.08 : 1.05)) best2 = k; }
-      /* a line that would be left loose (gap > 6%) takes one more word and is squeezed (letters closer, at most 4%) instead of being stretched */
-      if (best2 >= 0 && (best < 0 || (limit() - accB) / limit() > 0.05)) { flush(best2 + 1, cur[best2].brk === 2); continue; }
-      cut = best; if (cut < 0) break;
-      flush(cut + 1, cur[cut].brk === 2);
+      var acc = 0, bk = -1, bsc = 1e9, Lm = limit();
+      for (var k = 0; k < cur.length; k++) {
+        acc += cur[k].w; if (!cur[k].brk) continue;
+        var tw = acc + (cur[k].brk === 2 ? hy : 0), sc;
+        if (tw <= Lm) { if (k === cur.length - 1) continue; sc = (Lm - tw) / Lm; if (sc > 0.1) sc += 0.25; }
+        else if (tw <= Lm * (cur[k].dt ? 1.08 : 1.05)) sc = (tw - Lm) / Lm * 1.5;
+        else continue;
+        sc += QP[cur[k].q || 0] + (cur[k].brk === 2 ? 0.05 : 0);
+        if (sc < bsc) { bsc = sc; bk = k; }
+      }
+      if (bk < 0) break;
+      flush(bk + 1, cur[bk].brk === 2);
     }
   });
   if (cur.length) lines.push({ b: cur, hy: false, last: true });
@@ -3908,7 +3969,7 @@ function jxPara(el, keeps) {
   var mk = function (pc, x) { if (pc.atom) return pc.atom.cloneNode(true); var n = pc.tpl ? pc.tpl.cloneNode(false) : document.createElement('span'); n.textContent = x; return n; };
   el.textContent = '';
   lines.forEach(function (ln, li) {
-    var row = document.createElement('span'); row.className = 'jl' + (ln.last ? ' jlast' : '');
+    var row = document.createElement('span'); row.className = 'jl' + (ln.last ? ' jlast' : ''); if (ln.es) row.dataset.es = '1';
     if (li === 0 && ind) row.style.marginLeft = ind + 'px';
     var dotSpan = null;
     ln.b.forEach(function (bx) {
@@ -3939,7 +4000,8 @@ function thwDeep(root, sel) { [].forEach.call(root.querySelectorAll(sel), functi
 function jusAll(root) {
   if (!JX_SEG || (root.closest && root.closest('.editing'))) return;
   try { thwDeep(root, '.osb>span,.nsub>span,.fsub>span'); } catch (e) { /* keep default wrapping */ }
-  var keeps = jxKeeps();
+  try { thwDeep(root, '.a4 th, .a4 td'); } catch (e) { /* keep default wrapping */ }
+  var keeps = jxKeeps().concat(JX_EXTRA);
   [].forEach.call(root.querySelectorAll('.a4 p, .a4 .np'), function (el) {
     if (el.classList.contains('jx') || el.isContentEditable || el.closest('td, .ocmt, [contenteditable="true"]')) return;
     var al = getComputedStyle(el).textAlign; if (al === 'center' || al === 'right' || al === 'end') return;
@@ -4261,11 +4323,12 @@ function vDoc() {
   var m = ofModel(ty, S.doc.id), ek = docKey(), ed = DOCEDITS[ek], nEd = ed ? Object.keys(ed).length : 0, can = canEditDoc(), editing = can && S.docEdit === ek;
   var draft = !!SD_BUILD[ty] && !SD_REAL[ty]; if (!editing && S.docEdit === ek) S.docEdit = null;
   $('view').innerHTML = '<div class="row between" style="gap:10px;align-items:center;margin-bottom:12px"><button type="button" class="back sm" data-back>' + T('btn_back') + '</button><span class="row" style="gap:8px;align-items:center">' +
-    (can ? '<button type="button" class="sm' + (editing ? ' primary' : '') + '" id="docEdit">' + (editing ? '✓ เสร็จสิ้นการแก้ไข' : '✎ แก้ไขข้อความ') + '</button>' : '') + docIcons(ty, S.doc.id, true) + '</span></div>' +
+    (can ? '<button type="button" class="sm' + (editing ? ' primary' : '') + '" id="docEdit">' + (editing ? '✓ เสร็จสิ้นการแก้ไข' : '✎ แก้ไขข้อความ') + '</button>' : '') + docIcons(ty, S.doc.id, true) + '</span></div>' + docNoBar(ty) +
     (draft ? '<div class="note" style="border-color:#E5A23A;background:#FFF6E6">ร่างเอกสารของ' + SD_OFFICE[ty] + ' ระบบเติมข้อมูลจากคำขอให้ รูปแบบและถ้อยคำจะปรับให้ตรงแบบฟอร์มจริงเมื่อได้ไฟล์จาก' + SD_OFFICE[ty] + '</div>' : '<div class="note">' + (SD_REAL[ty] ? 'แบบตามไฟล์จริงของ' + SD_OFFICE[ty] + ' ระบบเติมข้อมูลจากคำขอให้ ตรวจและแก้ข้อความได้ก่อนพิมพ์' + (/memo/.test(ty) ? ' เลขที่ งป เว้นไว้ให้เขียนเอง' : '') : T(ty === 'project' ? 'note_project' : 'note_memo_real')) + '</div>') +
     (editing ? '<div class="note" style="margin-top:8px">คลิกที่ย่อหน้าบนกระดาษเพื่อแก้ข้อความได้ทันที ไฟล์ PDF และ Word จะใช้ข้อความที่แก้</div>' : '') +
     (nEd ? '<div class="note row between" style="margin-top:8px;gap:8px"><span>แก้ไขข้อความแล้ว ' + nEd + ' ย่อหน้า ไฟล์ที่พิมพ์จะใช้ข้อความที่แก้</span><button type="button" class="sm" id="docReset">คืนข้อความเดิม</button></div>' : '') +
     '<div class="paperwrap ofit' + (editing ? ' editing' : '') + '"><div class="ofin" id="ofin">' + ofHtml(m) + '</div></div>';
+  if ($('docNoIn')) $('docNoIn').onchange = function () { var d0 = docNoDef(ty, req(S.doc.id)); if (d0) { d0.set(this.value.trim()); try { if (window.SYNC && SYNC.flush) SYNC.flush(); } catch (e) { /* saved on next sync */ } vDoc(); } };
   if ($('docEdit')) $('docEdit').onclick = function () { S.docEdit = editing ? null : ek; vDoc(); };
   if ($('docReset')) $('docReset').onclick = function () { delete DOCEDITS[ek]; S.docEdit = null; vDoc(); toast('t_doc_reset'); };
   var arm = function () { if (!editing) return; [].forEach.call(document.querySelectorAll('#ofin [data-bi]'), function (el) { el.contentEditable = 'true'; el.spellcheck = false; el.oninput = function () { (DOCEDITS[ek] = DOCEDITS[ek] || {})[el.dataset.bi] = el.innerText.replace(/\s*\n\s*/g, ' ').trim(); }; }); };
