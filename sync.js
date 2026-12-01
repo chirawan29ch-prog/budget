@@ -103,6 +103,7 @@
       short: role === 'director' ? 'ผอ.' + p.name.replace(TITLE, '').split(' ')[0] : p.name.replace(TITLE, 'ครู'), pin: p.must ? null : 'set', disabled: p.status === 'ปิดใช้งาน' };
     if (roles.length > 1) u.roles = roles.slice();
     if (role !== 'teacher' && role !== 'director') u.fdept = p.dept || '';
+    u.duty = p.duty || '';
     if (p.must) u.tempPin = roles.length === 1 && roles[0] === 'teacher' ? '2570' : '••••';
     return u;
   }
@@ -296,6 +297,7 @@
     REQS.length = 0; var seenId = {}; (d.requests || []).forEach(function (r) { var o = ingestReq(r), k = String(o.id); if (seenId[k] != null) REQS[seenId[k]] = o; else { seenId[k] = REQS.length; REQS.push(o); } });   // แถวซ้ำในชีท: เอาแถวล่างสุด
     TAX_OPEN = d.tax ? d.tax.open : 0; setTax(d.tax); setOld(d.oldLoans);
     var st = d.settings || {};
+    if (Number(st.loanDays) > 0 && Number(st.loanDays) <= 120) LOAN_DAYS = Number(st.loanDays);   // อายุสัญญายืมเงิน (วัน) จากชีต ระบบ_ตั้งค่า
     (st.supplyList || []).forEach(function (p) { if (p[1]) PG_SUPPLY[p[0]] = p[1]; });
     SUPPLY_X.length = 0; (st.supplyExtra || []).forEach(function (n) { if (n && SUPPLY_X.indexOf(n) < 0) SUPPLY_X.push(n); });
     SUPPLY_LIST.length = SUPPLY_BASE; SUPPLY_X.forEach(function (n) { if (SUPPLY_LIST.indexOf(n) < 0) SUPPLY_LIST.push(n); });
@@ -642,7 +644,40 @@
         function (e2) { $('cErr').textContent = failMsg(e2); badPin('c0'); });
     };
   };
+  /* ข้อมูลของฉัน: ตำแหน่ง + หน้าที่ (ต่อท้ายชื่อในบันทึกข้อความ) */
+  window.PROFILE_SAVE = function (o) {
+    var me = USERS[S.u.id] || S.u;
+    return callB('profileSave', { pos: o.pos != null ? o.pos : me.pos, duty: o.duty != null ? o.duty : (me.duty || '') }).then(function (res) {
+      [me, S.u].forEach(function (u) { if (u) { u.pos = res.pos || u.pos; u.duty = res.duty; } }); return res;
+    }, function (e) { say('บันทึกหน้าที่ไม่สำเร็จ: ' + failMsg(e), 7000); throw e; });
+  };
+  function profOpen() {
+    var me = USERS[S.u.id] || S.u, pl = ['ครู', 'ครูผู้ช่วย', 'รองผู้อำนวยการโรงเรียน', 'ผู้อำนวยการโรงเรียน', 'ครูอัตราจ้าง', 'เจ้าหน้าที่'], other = pl.indexOf(me.pos) < 0;
+    var d = document.createElement('div'); d.id = 'profM';
+    d.style.cssText = 'position:fixed;inset:0;background:rgba(15,20,50,.45);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px';
+    d.innerHTML = '<section class="card" role="dialog" aria-modal="true" aria-labelledby="profH" style="max-width:440px;width:100%;margin:0;max-height:92vh;overflow:auto"><h3 id="profH" style="margin:0 0 4px">ข้อมูลของฉัน</h3><div class="small muted" style="margin-bottom:10px">ใช้พิมพ์ต่อท้ายชื่อในบันทึกข้อความทุกฉบับ กรอกครั้งเดียว ระบบจำไว้</div>' +
+      '<label>ชื่อ - สกุล</label><input value="' + esc(me.name) + '" disabled>' +
+      '<label for="pfPos">ตำแหน่ง</label><select id="pfPos">' + pl.map(function (x) { return '<option' + (x === me.pos ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '<option value="__o"' + (other ? ' selected' : '') + '>อื่น ๆ (พิมพ์เอง)</option></select>' +
+      '<input id="pfPosO" value="' + esc(other ? me.pos : '') + '" placeholder="พิมพ์ตำแหน่ง" style="margin-top:6px"' + (other ? '' : ' hidden') + '>' +
+      '<label for="pfDuty">หน้าที่ / งานที่รับผิดชอบ</label><input id="pfDuty" value="' + esc(me.duty || '') + '" placeholder="เช่น หัวหน้างานยานพาหนะ กลุ่มบริหารงบประมาณ">' +
+      '<div class="small muted" style="margin-top:4px" id="pfEx"></div><div class="err" id="pfErr" style="margin-top:6px"></div>' +
+      '<div class="row" style="margin-top:14px;gap:8px;justify-content:flex-end"><button type="button" id="pfCancel">ยกเลิก</button><button type="button" class="primary" id="pfSave">บันทึก</button></div></section>';
+    document.body.appendChild(d);
+    var ex = function () { $('pfEx').textContent = 'ตัวอย่างในบันทึก: ข้าพเจ้า ' + me.name + ($('pfDuty').value.trim() ? ' ' + $('pfDuty').value.trim() : '') + ' ได้เสนอโครงการ …'; };
+    ex(); $('pfDuty').oninput = ex;
+    $('pfPos').onchange = function () { $('pfPosO').hidden = this.value !== '__o'; if (!$('pfPosO').hidden) $('pfPosO').focus(); };
+    var close = function () { d.remove(); };
+    $('pfCancel').onclick = close; d.onclick = function (e) { if (e.target === d) close(); };
+    $('pfSave').onclick = function () {
+      var pos = $('pfPos').value === '__o' ? $('pfPosO').value.trim() : $('pfPos').value, duty = $('pfDuty').value.trim();
+      if (!pos) { $('pfErr').textContent = 'กรุณาระบุตำแหน่ง'; return; }
+      $('pfSave').disabled = true;
+      window.PROFILE_SAVE({ pos: pos, duty: duty }).then(function () { close(); say('บันทึกข้อมูลของฉันแล้ว'); try { render(); } catch (e) {} }, function (e) { $('pfSave').disabled = false; $('pfErr').textContent = failMsg(e); });
+    };
+  }
   document.addEventListener('click', function (e) {
+    var pf = e.target.closest && e.target.closest('[data-prof]');
+    if (pf && S.u) { profOpen(); return; }
     var x = e.target.closest && e.target.closest('[data-chpin]');
     if (x && S.u) { S.chpin = true; S.view = 'login'; render(); window.scrollTo(0, 0); }
   });

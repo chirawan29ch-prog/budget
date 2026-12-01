@@ -1009,6 +1009,37 @@ body.editing .ftitem>.fdet{display:block!important}
   .lgbrand .bs{font-size:clamp(13px,2.1vw,17px)}
   .lgmain h2{font-size:clamp(26px,4.2vw,36px)}
 }
+/* ธค: ตารางรายการตามแผนแบบกลุ่ม */
+.pt tr.pgh td{background:var(--surface2);font-weight:700;padding-top:10px;padding-bottom:6px;border-top:1px solid var(--line)}
+.pt tr.sub td:nth-child(2){padding-left:22px}
+.pt .pbud{color:var(--info);font-weight:600}
+.pt .pleft{color:var(--bad);font-weight:600}
+/* ธค: ทะเบียนคำขอทั้งหมด */
+.sumrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.sumrow>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.sumrow b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.sumrow small{color:var(--muted);font-size:13px}
+.qseg{display:flex;gap:4px;background:var(--surface2);border-radius:12px;padding:4px;margin:6px 0 12px;overflow-x:auto}
+.qseg button{flex:1;border:0;background:none;border-radius:9px;padding:9px 12px;white-space:nowrap;font-weight:600;color:var(--muted)}
+.qseg button.on{background:var(--surface);color:var(--fg,inherit);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.qseg .n{margin-left:6px;font-size:12px;background:var(--line);border-radius:10px;padding:1px 7px}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.fchips .fc{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:14px}
+.fchips .fc.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.daygrp{font-weight:700;color:var(--muted);font-size:14px;margin:16px 0 6px}
+.didbox{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--surface2);font-size:14px;line-height:1.55}
+.nowok{color:var(--ok);font-weight:600}.nowgo{color:var(--wait);font-weight:600}
+@media (max-width:560px){.sumrow{gap:6px}.sumrow>div{padding:9px 8px}.sumrow b{font-size:21px}.sumrow small{font-size:12px}}
+/* ธค: ช่องวันที่ไม่ล้นการ์ดบนไอโฟน */
+input[type=date],input[type=datetime-local]{max-width:100%;min-width:0;box-sizing:border-box}
+@supports (-webkit-touch-callout:none){input[type=date],input[type=datetime-local]{-webkit-appearance:none;display:block;width:100%;min-height:44px;text-align:left}}
+/* ธค ข้อ 21: ขนาดตัวอักษรตามแบบหนังสือราชการ */
+.a4 .ntt{font-size:29pt;line-height:32pt}
+.a4.loan .ott,.a4 .ott{font-size:29pt}
+.a4.fin .ftt{font-size:29pt}
+.a4 .nl:not(.nto)>b,.a4 .nl .ndt>b{font-size:20pt}
+.a4 .nsub>b{width:38pt}
+.a4 .ntb .nnote{font-size:16pt;line-height:18pt}
 
 
 /* รูปที่แนบ: ปุ่มลบ */
