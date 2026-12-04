@@ -299,6 +299,7 @@
     var st = d.settings || {};
     if (Number(st.loanDays) > 0 && Number(st.loanDays) <= 120) LOAN_DAYS = Number(st.loanDays);   // อายุสัญญายืมเงิน (วัน) จากชีต ระบบ_ตั้งค่า
     (st.supplyList || []).forEach(function (p) { if (p[1]) PG_SUPPLY[p[0]] = p[1]; });
+    if (st.finOwners && typeof st.finOwners === 'object') { Object.keys(FIN_OWN).forEach(function (k) { delete FIN_OWN[k]; }); Object.keys(st.finOwners).forEach(function (k) { FIN_OWN[k] = st.finOwners[k]; }); }   // ผู้ทำจ่ายตามแหล่งเงิน
     SUPPLY_X.length = 0; (st.supplyExtra || []).forEach(function (n) { if (n && SUPPLY_X.indexOf(n) < 0) SUPPLY_X.push(n); });
     SUPPLY_LIST.length = SUPPLY_BASE; SUPPLY_X.forEach(function (n) { if (SUPPLY_LIST.indexOf(n) < 0) SUPPLY_LIST.push(n); });
     buildLegacy(d.legacy || []);
@@ -409,9 +410,14 @@
       return call('saveRequest', { req: copy, baseVersion: VER[r.id] || 0 }).then(function (d) {
         if (d.conflict) { takeServer(r, d); return; }
         VER[r.id] = d.version; SNAP[r.id] = js;
-      });
+      }, function (e) { if (/ถูกลบ/.test(failMsg(e))) { dropReq(r.id); say('เรื่อง ' + r.id + ' ถูกลบโดยผู้ดูแลระบบแล้ว', 8000); _render(); return; } throw e; });
     });
   }
+  function dropReq(id) { for (var i = REQS.length - 1; i >= 0; i--) if (REQS[i].id === id) REQS.splice(i, 1); delete VER[id]; delete SNAP[id]; if (S.open === id) S.open = null; if (S.doc && S.doc.id === id) S.doc = null; }
+  /* ลบคำขอ (แอดมิน): ลบในชีตทุกแท็บที่เกี่ยวข้อง แล้วเอาออกจากหน้านี้ หน้าอื่นที่เปิดค้างจะเอาออกเองรอบดึงข้อมูลถัดไป */
+  window.REQ_DELETE = function (id, o) {
+    return callB('deleteRequest', { id: id, db: !!(o && o.db), loan: !!(o && o.loan) }).then(function (res) { dropReq(id); return res; });
+  };
   function takeServer(r, d) {               // มีคนอื่นแก้เรื่องนี้ไปก่อน: ใช้ฉบับในชีท แล้วแจ้งผู้ใช้
     var nr = d.req || {}; nr._v = d.version; var i = REQS.indexOf(r); ingestReq(nr); if (i >= 0) REQS[i] = nr; else REQS.push(nr);
     say('เรื่อง ' + r.id + ' มีผู้อื่นแก้ไขไปก่อน ระบบโหลดฉบับล่าสุดให้แล้ว กรุณาตรวจและทำรายการใหม่ถ้าจำเป็น', 12000);
@@ -432,6 +438,7 @@
     call('sync', { known: known }).then(function (d) {
       var changed = false, ids = {};
       (d.ids || []).forEach(function (i) { ids[i] = 1; });
+      if (d.ids) REQS.slice().forEach(function (r) { if (VER[r.id] != null && !ids[r.id] && SNAP[r.id] === ser(r)) { dropReq(r.id); changed = true; } });
       (d.changed || []).forEach(function (nr) {
         var cur = REQS.filter(function (x) { return x.id === nr.id; })[0];
         if (cur && SNAP[cur.id] !== ser(cur)) return;                    // ฝั่งนี้มีแก้ที่ยังไม่ส่ง ปล่อยให้ชนตอนบันทึก
@@ -593,6 +600,9 @@
 
   /* ---------------------------------------------------------- เจ้าหน้าที่พัสดุที่เพิ่มเอง */
   saveSup = function () { callB('settingSave', { key: 'เจ้าหน้าที่พัสดุเพิ่มเติม', value: JSON.stringify(SUPPLY_X) }).catch(function (e) { say('บันทึกรายชื่อเจ้าหน้าที่พัสดุไม่สำเร็จ: ' + failMsg(e), 8000); }); };
+
+  /* ---------------------------------------------------------- ผู้ทำจ่ายตามแหล่งเงิน (แอดมินตั้งในหน้า ตั้งค่าหน้าเว็บ) */
+  saveFinOwn = function (done) { callB('settingSave', { key: 'ผู้ทำจ่ายตามแหล่งเงิน', value: JSON.stringify(FIN_OWN) }).then(function () { if (done) done(true); }).catch(function (e) { say('บันทึกผู้ทำจ่ายตามแหล่งเงินไม่สำเร็จ: ' + failMsg(e), 8000); if (done) done(false); }); };
 
   /* ---------------------------------------------------------- ข้อความที่แอดมินแก้ (บันทึกลงชีท) */
   var WORDSIG = '';

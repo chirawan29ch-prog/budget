@@ -30,7 +30,18 @@ var DEF = {
   f_act_date: 'กำหนดดำเนินกิจกรรม วันที่ (ถ้ามี)', f_place: 'สถานที่', f_reason_carry: 'เหตุผลที่ขอกันเงิน (ใช้ภายในระบบ)', e_purpose: 'กรุณากรอกว่าขอใช้งบเพื่อใช้ทำอะไร', e_amount: 'กรุณากรอกจำนวนเงินที่ขออนุมัติ', e_lines: 'กรุณากรอกรายการค่าใช้จ่ายและจำนวนเงินให้ครบทุกรายการ', menu_paper: 'เพิ่มคำขอจากใบกระดาษ', pp_title: 'เพิ่มคำขอจากใบกระดาษ', recv_method_paper: 'ครูเซ็นในสมุดรับ-ส่ง · บันทึกโดย {name}', chip_paper: 'นอกระบบ', btn_pp_recv: 'บันทึกว่าได้รับเอกสารจากครูแล้ว', pp_step_note: 'คำขอนี้ทำนอกระบบ — {name} เซ็นส่ง-รับเอกสารในสมุดเหมือนเดิม เมื่อครูนำเอกสารมาส่งที่ห้องนี้ ให้กดบันทึกด้านล่าง ระบบจะเดินเรื่องต่อเอง', pp_photo: 'ถ่ายรูปหรือแนบรูปใบคำขอที่ครูเขียนและเซ็นแล้ว', pp_photo_hint: 'ระบบอ่านข้อมูลจากรูปแล้วกรอกฟอร์มให้ ตรวจเทียบกับใบจริงก่อนกดบันทึก', pp_reading: 'กำลังอ่านข้อมูลจากรูป…', pp_manual: 'หรือเลือกครูแล้วกรอกเอง', pp_ai_note: 'ระบบอ่านข้อมูลจากรูปและกรอกให้แล้ว', pp_ai_note2: 'ช่องสีเหลืองคือช่องที่ระบบอ่าน ตรวจเทียบกับใบจริง แก้ให้ถูกแล้วจึงกดส่ง', pp_ai_note3: 'ตัวอย่างระบบนี้ใช้ข้อมูลจำลอง ระบบจริงบน Google จะอ่านจากรูปด้วย Gemini', pp_sub: 'สำหรับครูที่ไม่ได้ใช้ระบบ ครูนำใบคำขอที่เขียนและเซ็นแล้วมาส่ง งานแผนถ่ายรูปเพิ่มเรื่องเข้าระบบ แล้วเรื่องจะเดินต่อเหมือนคำขอออนไลน์', pp_pick: 'ครูเจ้าของคำขอ', pp_pick_ph: '— เลือกครู —', pp_for: 'กำลังบันทึกแทน {name}', pp_change: 'เปลี่ยนครู', pp_scan: 'รูปถ่ายหรือสแกนใบที่ครูเขียนและเซ็นแล้ว', pp_scan_hint: 'ไฟล์ภาพหรือ PDF ไม่เกิน 3 MB', pp_scan_ok: 'แนบแล้ว: {name}', pp_noacts: 'ครูคนนี้ยังไม่มีงบโครงการในระบบ', e_scan: 'กรุณาแนบรูปถ่ายหรือสแกนใบคำขอที่ครูเซ็นแล้ว', lg_paper: 'รับใบคำขอกระดาษ บันทึกเข้าระบบโดย {name}', lg_legacy: 'ดำเนินการแล้วก่อนใช้ระบบ · ลงข้อมูลเดิมโดย {name}', i_channel: 'ช่องทาง', ch_paper: 'ใบกระดาษ (บันทึกโดย {name})', ch_online: 'ออนไลน์', pp_view_scan: 'ดูใบที่สแกน', pp_note_steps: 'ครูเซ็นส่ง-รับเอกสารในสมุดเหมือนเดิม ระบบบันทึกเฉพาะฝั่งเจ้าหน้าที่: ห้องที่ยื่นเอกสารให้ครูหรือรับเอกสารจากครู เป็นคนกดบันทึก เช่น ครูนำชุดจัดซื้อมาส่ง งานพัสดุกด ครูส่งใช้เงินยืม งานการเงินกด', menu_queue: 'งานของฉัน', menu_all: 'ทะเบียนคำขอทั้งหมด', menu_overview: 'สรุปภาพรวมงบประมาณ',
   role_teacher: 'ผู้รับผิดชอบโครงการ', role_plan: 'งานแผนงาน', role_supply: 'งานพัสดุ', role_finance: 'งานการเงิน', role_director: 'ผู้อำนวยการ',
   track_bill: 'วางบิล', track_loan: 'ยืมเงิน',
-  s_submit: 'ขออนุมัติใช้งบ', s_plan_check: 'งานแผนตรวจสอบ', s_dir1: 'เสนอผู้อำนวยการ', s_dir1_loan: 'เสนอผู้อำนวยการ', s_loan_pay: 'จ่ายเงินยืม', s_buy: 'จัดซื้อและรับพัสดุ', s_inspect_doc: 'พัสดุจัดทำเอกสาร', s_inspect_sign: 'กรรมการตรวจรับ', s_dir2: 'อนุมัติผลตรวจรับ', s_cut: 'ตัดยอดงบประมาณ', s_pay: 'เบิกจ่าย', s_loan_clear: 'ตัดจ่ายเงินยืม', s_loan_ret: 'ส่งใช้เงินยืม', d_loan_ret: 'ผู้ยืมทำบันทึกข้อความส่งใช้เงินยืม พร้อมเงินสดเหลือจ่าย (ถ้ามี) แล้วนำส่งงานการเงิน', todo_loan_ret: 'ทำบันทึกส่งใช้เงินยืม แล้วนำส่งงานการเงิน', dset_loanret: 'บันทึกส่งใช้เงินยืม', doc_loanret: 'บันทึกส่งใช้เงินยืม', a_loanret_text: 'ระบบเติมบันทึกส่งใช้เงินยืมจากข้อมูลในระบบให้แล้ว พิมพ์ ลงนาม แล้วนำส่งงานการเงิน พร้อมเงินสดเหลือจ่าย (ถ้ามี)', f_rcpt_n: 'จำนวนใบสำคัญ/ใบเสร็จรับเงิน (ฉบับ)', btn_loanret_sent: 'ส่งบันทึกและเอกสารถึงงานการเงินแล้ว', lg_loanret: 'ส่งใช้เงินยืม ใช้จริง {used} บาท คืนเงินสด {back} บาท',
+  s_submit: 'ขออนุมัติใช้งบ', s_plan_check: 'งานแผนตรวจสอบ', s_dir1: 'เสนอผู้อำนวยการ', s_dir1_loan: 'เสนอผู้อำนวยการ', s_loan_pay: 'จ่ายเงินยืม', s_buy: 'จัดซื้อและรับพัสดุ', s_inspect_doc: 'พัสดุจัดทำเอกสาร', s_inspect_sign: 'กรรมการตรวจรับ', s_dir2: 'อนุมัติผลตรวจรับ', s_cut: 'ตัดยอดงบประมาณ', s_cut_hand: 'ตัดยอดงบ ส่งผู้ทำจ่าย', chip_hand: 'ไม่เขียนเช็ค',
+  d_cut_hand: 'งานแผนตัดยอดงบประมาณ แล้วส่งเอกสารให้ผู้ทำจ่ายของแหล่งเงินนี้ เป็นอันจบเรื่องในระบบ (เงินแหล่งนี้ไม่เขียนเช็ค ไม่ผ่านพัสดุและงานการเงินในระบบ)',
+  btn_cut_hand: 'ตัดยอดงบ และส่งเอกสารให้ผู้ทำจ่าย', f_payer: 'ส่งเอกสารให้ผู้ทำจ่าย', a_hand_note: 'แหล่งเงินนี้ไม่เขียนเช็ค · กดแล้วเรื่องจบที่งานแผน ระบบแจ้งครูว่าเอกสารถึงผู้ทำจ่ายแล้ว ให้ติดตามการจ่ายกับผู้ทำจ่ายโดยตรง',
+  e_payer: 'กรุณาเลือกผู้ทำจ่าย', lg_cut_hand: 'ตัดยอด {amount} บาท · ส่งเอกสารให้ผู้ทำจ่าย ({name})', t_hand_sent: 'ตัดยอดงบแล้ว · ส่งเอกสารถึงผู้ทำจ่าย ({name}) เรียบร้อย',
+  st_closed_hand: 'ส่งถึงผู้ทำจ่ายแล้ว', st_hand_note: 'ส่งเอกสารถึงผู้ทำจ่าย ({name}) เรียบร้อยแล้ว หากต้องการติดตามการจ่าย กรุณาติดต่อผู้ทำจ่ายโดยตรง',
+  pf_mine: 'ของฉัน', pf_other: 'ของคนอื่น', pf_all: 'ทั้งหมด', pf_grp_mine: 'ของฉัน · แหล่งเงินที่ฉันรับผิดชอบทำจ่าย', pf_grp_other: 'ของคนอื่น · ทำแทนได้',
+  pf_tag: 'ผู้ทำจ่าย: {name}', pf_me: 'ฉัน', pf_none: 'ยังไม่กำหนด', pf_can: 'ทำแทนได้ ›', pf_empty: 'ไม่มีเรื่อง',
+  pf_note: 'เปิดเรื่องของคนอื่นแล้วทำต่อได้เลย ระบบบันทึกชื่อคนที่กด · ตัวเลขบนเมนู "งานของฉัน" นับเฉพาะเรื่องของฉัน',
+  f_signer: 'ผู้ลงนามในบันทึกขออนุมัติจ่าย', f_signer_hint: 'ค่าเริ่มต้น: ถ้าทำแทน ใช้ชื่อผู้ทำจ่ายของแหล่งเงินนี้ · เปลี่ยนได้',
+  fo_title: 'ผู้ทำจ่ายตามแหล่งเงิน', fo_sub: 'เรื่องที่ใช้แหล่งเงินไหน จะขึ้นเป็น "ของ" ผู้ทำจ่ายคนนั้นในเมนูงานของฉันของงานการเงิน · ทุกคนในงานการเงินทำแทนกันได้ตามปกติ แค่แยกรายการให้ไม่งง',
+  fo_col_fund: 'แหล่งเงิน', fo_col_payer: 'ผู้ทำจ่าย', fo_col_how: 'วิธีจ่าย', fo_pick: '— เลือกผู้ทำจ่าย —', fo_how_chq: 'เขียนเช็ค (ทำจ่ายในระบบ)', fo_how_hand: 'ไม่เขียนเช็ค · งานแผนตัดงบแล้วส่งเอกสารให้ผู้ทำจ่าย จบ',
+  fo_save: 'บันทึกผู้ทำจ่าย', fo_saved: 'บันทึกผู้ทำจ่ายตามแหล่งเงินแล้ว', fo_note: 'การเปลี่ยน "วิธีจ่าย" มีผลกับคำขอที่ส่งใหม่หรือส่งแก้ไขหลังจากนี้ · การเปลี่ยนผู้ทำจ่ายมีผลทันที', s_pay: 'เบิกจ่าย', s_loan_clear: 'ตัดจ่ายเงินยืม', s_loan_ret: 'ส่งใช้เงินยืม', d_loan_ret: 'ผู้ยืมทำบันทึกข้อความส่งใช้เงินยืม พร้อมเงินสดเหลือจ่าย (ถ้ามี) แล้วนำส่งงานการเงิน', todo_loan_ret: 'ทำบันทึกส่งใช้เงินยืม แล้วนำส่งงานการเงิน', dset_loanret: 'บันทึกส่งใช้เงินยืม', doc_loanret: 'บันทึกส่งใช้เงินยืม', a_loanret_text: 'ระบบเติมบันทึกส่งใช้เงินยืมจากข้อมูลในระบบให้แล้ว พิมพ์ ลงนาม แล้วนำส่งงานการเงิน พร้อมเงินสดเหลือจ่าย (ถ้ามี)', f_rcpt_n: 'จำนวนใบสำคัญ/ใบเสร็จรับเงิน (ฉบับ)', btn_loanret_sent: 'ส่งบันทึกและเอกสารถึงงานการเงินแล้ว', lg_loanret: 'ส่งใช้เงินยืม ใช้จริง {used} บาท คืนเงินสด {back} บาท',
   d_submit: 'ผู้รับผิดชอบโครงการกรอกคำขอในระบบ ยังไม่ต้องพิมพ์เอกสาร',
   d_plan_check: 'งานแผนงานตรวจสอบความถูกต้องในระบบก่อนพิมพ์ หากต้องแก้ไข ผู้รับผิดชอบโครงการแก้บนหน้าจอได้ทันที ไม่ต้องพิมพ์ใหม่',
   d_dir1: 'งานแผนงานรับเอกสารที่ลงนามแล้ว และเสนอผู้อำนวยการพิจารณาลงนามอนุมัติ',
@@ -364,6 +375,25 @@ function docNoBar(ty) {
   var r = req(S.doc.id), d = docNoDef(ty, r); if (!d) return '';
   return '<div class="note row" style="gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px"><label for="docNoIn" style="margin:0">' + d.lab + ' <span class="muted" style="font-weight:400">(ไม่บังคับ)</span></label><div class="pfx" style="max-width:300px;flex:1 1 220px"><span>' + esc(d.pre) + '</span><input id="docNoIn" value="' + esc(d.get) + '" placeholder="ว่าง = เว้นให้เขียนเอง" aria-label="' + esc(d.lab) + '"><span>' + esc(d.suf) + '</span></div><span class="small muted">พิมพ์แล้วกด Enter เลขจะขึ้นในเอกสารทันที</span></div>';
 }
+function delBox(r) {
+  if (!r || !S.u || !S.u.admin || !window.REQ_DELETE || !$('view')) return;
+  var loan = r.track === 'loan' || !!r.loan;
+  $('view').insertAdjacentHTML('beforeend', '<section class="card" id="delCard" style="margin-top:18px;border:1px solid var(--bad)"><h3 style="margin:0 0 4px;color:var(--bad)">ลบคำขอนี้ (ผู้ดูแลระบบ)</h3>' +
+    '<div class="small muted">ลบเรื่อง ' + esc(reqNo(r)) + ' ' + esc(r.title) + ' ออกจากระบบและชีตถาวร กู้คืนไม่ได้ · ประวัติขั้นตอนยังเก็บในแท็บ ระบบ_ขั้นตอน และมีบันทึกการลบในแท็บ ระบบ_ลบแล้ว · หน้าเว็บของคนอื่นที่เปิดค้างจะเอาเรื่องนี้ออกเองภายใน 30 วินาที</div>' +
+    (r.dbNo ? '<label style="font-weight:400;display:flex;gap:8px;align-items:flex-start;margin:10px 0 0"><input type="checkbox" id="delDb" checked style="width:auto;margin-top:4px"> <span>ลบแถวในแท็บ DATABASE เลขที่ ' + esc(r.dbNo) + ' ด้วย (งานแผนออก ผง.01 แล้ว ถ้าไม่ลบ ยอดจะยังหักงบเป็นรายการยกมา)</span></label>' : '') +
+    (loan ? '<label style="font-weight:400;display:flex;gap:8px;align-items:flex-start;margin:8px 0 0"><input type="checkbox" id="delLoan" checked style="width:auto;margin-top:4px"> <span>ลบสัญญายืมเงินของเรื่องนี้ในแท็บ ระบบ_ยืมเงิน ด้วย (สรุปยืมเงิน)</span></label>' : '') +
+    '<div class="row" style="gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap"><button type="button" class="danger" id="reqDel">ลบคำขอ</button><span class="small" id="reqDelMsg"></span></div></section>');
+  $('reqDel').onclick = function () {
+    var b = this;
+    if (!b.dataset.armed) { b.dataset.armed = 1; b.textContent = 'ยืนยันลบถาวร (กดอีกครั้ง)'; $('reqDelMsg').textContent = 'กดอีกครั้งภายใน 5 วินาทีเพื่อลบ'; setTimeout(function () { if (b.isConnected && !b.disabled) { delete b.dataset.armed; b.textContent = 'ลบคำขอ'; $('reqDelMsg').textContent = ''; } }, 5000); return; }
+    b.disabled = true; $('reqDelMsg').textContent = 'กำลังลบ…';
+    var nm = reqNo(r) + ' ' + r.title;
+    window.REQ_DELETE(r.id, { db: !!($('delDb') && $('delDb').checked), loan: !!($('delLoan') && $('delLoan').checked) }).then(function (res) {
+      S.open = null; S.doc = null; S.tab = S.u.role === 'teacher' ? 'mine' : (tabsFor(S.u).indexOf('all') >= 0 ? 'all' : tabsFor(S.u)[0]); render();
+      if ($('view')) $('view').insertAdjacentHTML('afterbegin', '<div class="note" style="margin-bottom:12px;border-color:var(--ok)">ลบคำขอ ' + esc(nm) + ' แล้ว (' + esc((res.removed || []).join(' · ')) + ')</div>');
+    }, function (e) { b.disabled = false; delete b.dataset.armed; b.textContent = 'ลบคำขอ'; $('reqDelMsg').textContent = 'ลบไม่สำเร็จ: ' + ((e && e.message) || e); });
+  };
+}
 function sumRowHtml() {
   var nA = REQS.filter(function (r) { return r.status === 'active'; }).length, nD = REQS.filter(function (r) { return r.status === 'done'; }).length, nR = REQS.filter(function (r) { return r.status === 'returned' || r.status === 'rejected'; }).length;
   return '<div class="sumrow"><div><b style="color:var(--wait)">' + nA + '</b><small>กำลังดำเนินการ</small></div><div><b style="color:var(--ok)">' + nD + '</b><small>เสร็จสิ้นแล้ว</small></div><div><b style="color:var(--bad)">' + nR + '</b><small>ส่งคืน/ไม่อนุมัติ</small></div></div>';
@@ -383,7 +413,7 @@ function mineBody(list) {
 var JX_COH = new Set('บันทึก|ข้อความ,ส่วน|ราชการ,โรงเรียน|สุวรรณ,สุวรรณ|พลับพลา,พลับพลา|พิทยาคม,ขอ|อนุมัติ,อนุมัติ|เบิก,เบิก|จ่าย,ได้|สถาน,สถาน|ศึกษา,ผู้|อำนวย,กลุ่ม|บริหาร,บริหาร|งบ,งบ|ประมาณ,ครู|อัตรา,อัตรา|จ้าง,ลูกจ้าง|ชั่วคราว,ประจำ|เดือน,เดือน|เมษายน,หนึ่ง|แสน,ประกัน|สังคม,นำ|ฝาก,ฝาก|เข้า,เข้า|บัญชี,โดย|ใช้,ตาม|ข้อมูล,ข้อมูล|เลข,เพื่อ|โปรด,โปรด|พิจารณา,พิจารณา|อนุมัติ,นาย|ชาย,ชาย|ชาต,ชาต|รึ,หัวหน้า|งานการ,อุดหนุน|ทั่วไป,หนึ่ง|หมื่น,ค่าน้ำ|มัน,มัน|เชื้อ,เชื้อ|เพ,เพ|ลิง,ลิง|ฟ,ฟ|ลี,ลี|ทการ์ด,ธนาคาร|กรุง,กรุง|ไทย,ส่ง|ใบ,ใบ|แจ้ง,แจ้ง|ยอด,เชื้อ|เพลิง,เพลิง|รถ,รถ|ตู้,ตู้|โรงเรียน,เดือน|มีนาคม,ชาย|ชาตรี,ให้|แก่,อนุมัติ|เขียน,เขียน|เช็ค,สาขา|บางขุนนนท์,ใน|นาม,ชำระ|บัตร,บัตร|เติม,เติม|น้ำมัน,ดัง|กล่าว,แจ้ง|ค่า,ค่า|ใช้,ใช้|บริการ,บริการ|โทรศัพท์,หมายเลข|บริการ,ราย|ละเอียด,ละเอียด|ดังนี้,ลง|วัน,ร้อย|สามสิบ,โทรคมนาคม|แห่ง,แห่ง|ชาติ,เดือน|กุมภาพันธ์,ชำระ|ค่าน้ำ,ค่าน้ำ|ประปา,ประปา|นครหลวง,แจ้ง|ค่าน้ำ,ใช้|น้ำ,ประปา|ประจำ,สอง|หมื่น,ร้อย|ยี่สิบ,ค่า|ไฟฟ้า,ไฟฟ้า|นครหลวง,ยี่สิบ|เอ็ด,ภาษี|หัก,จัด|ซื้อ,จัด|จ้าง,กับ|คู่,คู่|ค้า,ของ|ทาง,โรงเรียน|จะ,จะ|ดำเนิน,หัก|ภาษี,นำ|ส่ง,ส่ง|กรม,กรม|สรรพากร,ใน|ทุก,ทุก|สิ้น,ใบ|แนบ,เอกสาร|ดัง,ดัง|แนบ,นางสาว|จิ,จิ|ราว,ราว|รรญ,จัน|ท,ท|จร,ผู้|ช่วย,เจ้า|หน้าที่,กับ|กรม,เรียน|ดี,มี|ความ,ความ|สุข,สมทบ|ประกัน,พระ|ราช,ราช|บัญญัติ,บัญญัติ|ประกัน,ให้|รัฐบาล,รัฐบาล|นายจ้าง,ประกัน|ตน,ตาม|มาตรา,สมทบ|เข้า,เข้า|กองทุน,จ่าย|ประโยชน์,ประโยชน์|ทดแทน,กรณี|ประสบ,ประสบ|อันตราย,หรือ|เจ็บ,เจ็บ|ป่วย,กรณี|ทุพพลภาพ,กรณี|ตาย,กรณี|คลอด,คลอด|บุตร,ฝ่าย|ละ,ละ|เท่า,เท่า|กัน,ใน|กฎ,กฎ|กระทรวง,ฝ่าย|นายจ้าง,นางสาว|ปัทมา,ปัทมา|วรรณ,วรรณ|กิ่ง,กิ่ง|แก้ว,นาง|สาว,สาว|เพ็ญ,เพ็ญ|พิชญา,นาย|ณรงค์,ณรงค์|ฤทธิ์,ฤทธิ์|จันทร์,จันทร์|คำเป็น,นาย|เฉลิม,เฉลิม|ศักดิ์,ศักดิ์|สิถิล,สิถิล|วัน,นางสาว|มัลลิกา,มัลลิกา|เหลย,เหลย|ชัย,นาย|นครินทร์,นครินทร์|สี,สี|ดา,นาย|สันติ,สันติ|โชติ,โชติ|สุมน,สุมน|นอก,ฝ่าย|ลูกจ้าง,โดย|หัก,สำนักงาน|ประกัน,จ้าง|เหมา,เหมา|บริการ,บริการ|ปรับ,ปรับ|พื้น,พื้น|ผิว,ผิว|ประตู,และ|หน้าต่าง,พร้อม|ทาสี,นาย|สิงห์,สิงห์|ทอง,แซ่|โค้ว,งาน|พัสดุ,แล้ว|นั้น,นาย|ปฐพี,ไร่|กลาง,หัวหน้า|โครงการ,โครงการ|พัฒนา,พัฒนา|งาน,งาน|อาคาร,อาคาร|สถาน,และ|สิ่ง,สิ่ง|แวดล้อม,ทำ|ชุด,ชุด|จัด,ท่อ|น้ำ,ร้าน|บาง,บาง|พรม,พรม|เคหะ,เคหะ|ภัณฑ์,ตรวจ|รับ,รับ|พัสดุ,นาย|รณ,รณ|กร,ยาน|พาหนะ,ตรวจ|สภาพ,สภาพ|รถ,พร้อม|ประกัน,ประกัน|ภัย,ภัย|ชั้น,รักษ์|ศิลป,สำรอง|จ่าย,เนื่องจาก|ไม่,ไม่|สามารถ,สามารถ|วาง,วาง|บิล,กับ|ทาง,ทาง|ร้าน,นางสาว|รัชนี,ศรี|ทับทิม,เดิน|ทาง,ร่วม|ประชุม,ประชุม|สัมมนา,ผู้รับ|ผิด,ผิด|ชอบ,ระหว่าง|วัน,ค่าที่|พัก,อาหาร|ว่าง,มื้อ|ละ,อาหาร|กลาง,ระดับ|ชั้น,ชั้น|มัธยมศึกษา,มัธยมศึกษา|ปี,เด็ก|หญิง,เด็ก|ชาย,ชาย|พิทยา,พิทยา|ดนย์,ผู้|ปกครอง,ทั้ง|สิ้น,นาย|ฐิต,ฐิต|วันต์,วนา|ศิลป์,ศิลป์|ศิริ,ศิริ|วงศ์,โครงการ|ส่ง,ส่ง|เสริม,เสริม|ทักษะ,ทักษะ|กีฬา,กีฬา|พัฒนา,สู่|ความ,หอพัก|นักกีฬา,ใน|มือ,ซื้อ|น้ำมัน,ตัด|หญ้า,ร้าน|ค้า,น้ำมัน|สำหรับ,สำหรับ|ตัด,ยู|เนี่ยน,อิน|ฟิ,ฟิ|นิ,นิ|ตี้,ซึ่ง|ชุด,ซื้อ|ดัง,กล่าว|ไม่,เพลิง|ฟรี,ฟรี|ทการ์ด,บัตร|ฟรี,ซื้อ|วัสดุ,วัสดุ|อุปกรณ์,อุปกรณ์|ต่าง,ค่า|เครื่อง,เครื่อง|แบบ,แบบ|นักเรียน,นักเรียน|ระดับ,ประจำ|ภาค,ภาค|เรียน,วัน|อาทิตย์,ไม่|เพียง,เพียง|พอ,กิจกรรม|พัฒนา,เบิก|ถอน,จัดสรร|งบ,รวม|ทั้งหมด,เดือน|พฤษภาคม,กร|วิ,วิ|มล,มล|ชวิ,ชวิ|ศกุล,ทำความ|สะอาด,อัศว|พลัส,ปรับปรุง|ซ่อมแซม,ซ่อมแซม|ระบบ,ระบบ|ไฟฟ้า,จ้าง|ซ่อม,ซ่อม|ปั๊ม,ปั๊ม|น้ำ,นาย|ชู,ชู|ศักดิ์,จ้าง|เปลี่ยน,กระดาน|ไวท์,ไวท์|บอร์ด,นาย|สุ,สุ|ชิน,พูล|แสง,จ้าง|ต่างๆ,สิบ|เอ็ด,ตาม|ระเบียบ,เก็บ|รักษา,สำนักงาน|เขต,เขต|พื้นที่,มัธยมศึกษา|กรุงเทพมหานคร,ดำเนิน|การนำ,นาย|วีร,วีร|ภัทร,รุ่งโรจน์|นภา,นภา|ดล,พื้น|ฐาน,หัวหน้า|โครง,โครง|กา,กา|รพัฒา,รพัฒา|งาน,งาน|ยาน,น้ำมัน|เครื่อง,ความ|ปลอดภัย,ไป|ร่วม,ร่วม|กิจกรรม,กิจกรรม|ต่างๆ,ของ|นักเรียน,บุคลากร|ทางการ,ทางการ|ศึกษา,นาย|นิ,นิ|รุ,รุ|ติ,รส|รื่น,นาย|อรรถ,อรรถ|พล,ออฟฟิศ|เมท,เสริม|ความ,เลิศ|ทาง,ทาง|คณิตศาสตร์,จ้าง|ซ่อมแซม,ล้าง|เครื่อง,เครื่อง|ปรับ,ปรับ|อากาศ,นาย|เก่ง,เก่ง|กล้า,เดช|พุ่ม,พุ่ม|ไสว,สำหรับ|กิจกรรม,ใบ|เสร็จ,เสร็จ|รับ,เอ็ด|สตางค์,ทำ|ไว,ไว|นิล,หอ|ประชุม,ประชุม|ราชาวดี,พริ้น|ติ้ง,ห้อง|สำนักงาน,อะค|ริ,นาย|ว,ว|ราวุ,ราวุ|ธ,พัฒนาการ|เรียน,กลุ่ม|สาระ,เรียน|รู้,ซ่อม|เครื่อง,นาย|เลิศ,เลิศ|พงศ์,ยง|กิจ,กิจ|เจริญ,เจริญ|ลาภ,ความ|สามารถ,ใช้|เทคโนโลยี,เทคโนโลยี|ทางการ,ทางการ|สื่อสาร,ร้าน|เอส,อุปกรณ์|กล่อง,กล่อง|รับ,รับ|สัญญาณ,สัญญาณ|โปร,โปร|เจ,เจ|ก,ก|เตอร์,ซื้อ|คอมพิวเตอร์,เครื่องพิมพ์|เอกสาร,นาย|สมพงศ์,ตัน|ติ,ติ|กาญ,กาญ|จนะ,เดือน|มิถุนายน,แสน|สอง,โครงการ|โสต,โสต|ทัศนศึกษา,สุวรรณ|พลับ,พลับ|พลาฯ,จ้าง|ติด,ติด|ตั้ง,ตั้ง|จอ,ซ่อมแซม|ประตู,นาย|เสฎฐ,เสฎฐ|วุฒิ,เอนก|อนันต์,ร่วม|โครงการ,โครงการ|อบรม,อบรม|พัฒนา,ช่วย|บรรจุ,บรรจุ|ใหม่,ประจำ|ปีงบประมาณ,ซ่อมแซม|ห้องน้ำ,นาย|สุร,สุร|ชร,ปกครอง|นักเรียน,นักเรียน|ชั้น,รายการ|ต่อ,สาว|ธาริ,ธาริ|นี,จิต|สำราญ,งาน|อนามัย,อนามัย|โรงเรียน,ประกัน|อุบัติเหตุ,อุบัติเหตุ|นักเรียน,เมือง|ไทย,นาย|ธรรมนูญ,สอน|สูงเนิน,ทะเบียน|วัดผล,ซื้อ|หมึก,หมึก|พิมพ์,พิมพ์|สำเนา,กระดาษ|ไข,ไข|มาสเตอร์,ห้าง|หุ้น,หุ้น|ส่วน,ซี|อี,อี|โอ,มาร์เก็ต|ติ้ง,อุปกรณ์|ต่างๆ,นายก|รก,รก|ฤต,ศรี|เรือง,รู้|ภาษา,ภาษา|ไทย,อุปกรณ์|สำหรับ,วัน|สุนทร,สุนทร|ภู่,ขจร|ศักดิ์,สุ|ธิ,ธิ|สา,อึง|ขจร,เดือน|กรกฎาคม,พิชญา|จตุ,จตุ|รัส,กิจกรรม|พัฒนาการ,อุปกรณ์|สาร,สาร|เคมี,แกมมา|โก้,องค์การ|ค้า,และ|พลศึกษา,ซื้อ|สื่อ,นาง|สา,สา|วอัณฉ,วอัณฉ|รี,ศิลา|งัด,รับ|น้อง,สา|วณิช,วณิช|า,อิน|พา,พา|นิช,เทิดทูน|สถาบัน,สถาบัน|พระ,พระ|มหา,มหา|กษัตริย์,ค่า|นิยม,ดี|งาม,ทำ|ธง,ธงชาติ|ไทย,รู้|สุขศึกษา,พัฒนา|บุคลากร,ผล|งาน,ทาง|วิชาการ,ค่า|ตอบแทน,ตอบแทน|วิทยากร,มี|คุณธรรม,สมใจ|บิ,บิ|ซก,ซก|รุ๊ป,ซ่อม|บำรุง,บำรุง|เครื่อง,เครื่อง|ตัด,สิน|ดำรงค์,ดำรงค์|อะไหล่,ตัด|ต้นไม้,ตัด|แต่ง,แต่ง|ต้นไม้,ต้นไม้|ภายใน,นาย|ก้อง,ก้อง|เกียรติ,แสง|เพิ่ม,โครงการ|สนับสนุน,ศึกษา|ขั้น,ขั้น|พื้น,ปัจจัย|พื้น,นักเรียน|ยากจน,ประกัน|สัญญา,เช่า|พื้นที่,พื้นที่|จำหน่าย,จำหน่าย|อาหาร,เมื่อ|วัน,ฝาก|สำนักงาน,เอ็น|ตัด,รู้|วิทยาศาสตร์,งาน|สัปดาห์,สัปดาห์|วิทยาศาสตร์,นางสาว|ปัทม,ปัทม|วรรณ,ศรี|วิลัย,ซื้อ|หนังสือ,เบญจ|วิโรฒ,เพิ่ม|เติม,นางสาว|กร,กร|รัตน์,สระ|ทอง,ทอง|ฮัก,พัฒนา|คุณภาพ,คุณภาพ|ผู้,กิจกรรม|ทัศนศึกษา,สวน|สนุก,สนุก|ดรีม,ดรีม|เวิลด์,สัญญา|ยืม,ซื้อ|เวชภัณฑ์,เวชภัณฑ์|ยา,วิทยากร|พิเศษ,บริหาร|วิชาการ,วิทยากร|กิจกรรม,กิจกรรม|เติม,เติม|เต็ม,เต็ม|ความ,ความ|รู้,ตาม|ศักยภาพ,ไป|เมื่อ,นา|งกุลว,งกุลว|ริ,ริ|นทร์,กิตติ|ภพ,ภพ|ว,ว|รพัฒน์,นาย|รัฐ,รัฐ|กิตติ์,ค่า|เช่า,อรช|รี,ศรี|นวม,นวม|กุล,กรอง|น้ำ,โป|รดักส์,ซื้อ|กระดาษ,ถ่าย|เอกสาร,อุปกรณ์|สนับสนุน,งาน|บุคคล,งาน|ธุรการ,แร็พ|เตอร์,เครื่อง|ถ่าย,ห้อง|สมุด,แอด|ไวซ์,ฟิ|นิท,วาง|หลัก,หลัก|ประกัน,ตาม|เงื่อนไข,เงื่อนไข|สัญญา,สัญญา|ค้ำ,ค้ำ|ประกัน,สิ้น|สุด,และ|หมด,หมด|ภาระ,ภาระ|ผูกพัน,คณะ|กร,กร|รม,รม|การฯ,ได้|ทำการ,ทำการ|ตรวจ,ตรวจ|สอบ,ถูก|ต้อง,ไอ|เดีย,ค่า|ธรรมเนียม,ธรรมเนียม|เก็บ,มูลฝอย|ประจำ,หัก|ออก,สำหรับ|ห้อง,กระดาษ|โรเนียว,งาน|โสต,โสต|ทัศนูปกรณ์,ภาษา|ต่าง,ต่าง|ประเทศ,เหมา|รถ,รถ|บัส,นาย|ธนา,ธนา|ยุทธ,แจ่ม|ศิริ,ซ่อมแซม|หอพัก,นักเรียน|เพิ่ม,เดือน|ตุลาคม,รวม|ถึง,ถึง|ภาษี,กับ|สำนักงาน,นาย|ทศพล,ปัญญา|ยิ่ง,มอบ|ทุน,ใช้|ยาน,จึง|ใคร่,ใคร่|ขอ,พื้น|สนาม,สนาม|ดิน,นาย|ขจร,ขจร|ยศ,มี|ทรัพย์,เดือน|พฤศจิกายน,นิล|ธงชาติ,นาย|ไกรศร,พล|เธียร,กิจกรรม|อบรม,อบรม|แผน,แผน|เผชิญ,เผชิญ|เหตุ,เหตุ|ภายใน,เช่า|ตึก,ซ่อม|รถ,ราย|หัว,และ|สินทรัพย์,ชัย|เด่,เด่|นพงษ์,คำร้อง|ขอ,หลัก|ฐาน,โครงการ|ดูแล,ดูแล|ความ,และ|ป้องกัน,ป้องกัน|ภัย,ป้าย|ไว,เดือน|ธันวาคม,กีฬา|สี,สาว|ชนิ,ชนิ|กานต์,บัว|ศรี,ฝึก|ซ้อม,ศิลป|หัตถกรรม,กิจกรรม|ค่าย,ค่าย|ลูก,ลูก|เสือ,เนตร|นารี,และ|ยุว,ยุว|กาชาด,สาว|ศิรั,ศิรั|ญญา,คง|โนน,โนน|กอก,แข่งขัน|ทักษะ,ทักษะ|ภายนอก,งาน|อาชีพ,วัสดุ|สำหรับ,สำหรับ|ซ่อม,ซ่อม|ท่อ,ท่อ|ประปา,อุปกรณ์|กีฬา,นางสาว|รังสิ,รังสิ|ยา,ฑีฆา|วงค์,เดือน|มกราคม,ว่าที่|ร้อย,ร้อย|ตรี,ตรี|หญิง,หญิง|พรรณ,พรรณ|ภัสสร,ภัสสร|สมัคร,ใช้|ประเภท,บริการ|ลูกจ้าง,รู้|สังคมศึกษา,และ|วัฒนธรรม,และ|คุรุ,คุรุ|ภัณฑ์,นาง|กรรณ,กรรณ|ภิรมย์,วงค์|โรจ,โรจ|นภ,นภ|รณ์,นางสาว|สายใจ,เอียด|จุ้ย,นิทรรศการ|วิชาการ,นิ|ทร,ทร|รศน์,ตรวจ|สุขภาพ,สุขภาพ|นักเรียน,แพทย์|นว,นว|มิ,มิ|นทร์,รถ|โดยสาร,โดยสาร|ไม่,จ้าง|รื้อ,รื้อ|ถอน,ภายนอก|กลุ่ม,สวน|ถาด,ถาด|แบบ,แบบ|ชื้น,แข่งขัน|ทำ,ทำ|อาหาร,อาหาร|คาว,คาว|หวาน,สุขภาพ|เชิง,เชิง|ธุรกิจ,ค่าย|คุณธรรม,ซื้อ|กระดาษA,สามสิบ|เอ็ด,จด|หน่วย,เปลี่ยน|ถ่าย,ถ่าย|น้ำมัน,ดารา|ศิลป์,ศิลป์|ซิ,ซิ|วอิ้ง,วอิ้ง|เม,เม|ชีน,ชีน|แอนด์,แอนด์|สปอร์ต,ทำ|ป้าย,รับ|สมัคร,สมัคร|นักเรียน,จ้าง|ยิง,ยิง|แอด,แอด|โฆษณา,โฆษณา|รับ,ร|ชา,ชา|นนท์,แสง|เทียน,เทียน|มงคล,เอกสาร|ออก,ออก|แนะแนว,แผ่น|พับ,ห้องน้ำ|นักเรียน,ค่าย|บูรณ,บูรณ|า,ซ่อมแซม|ปรับปรุง,ปรับปรุง|ห้องน้ำ,นักเรียน|หอพัก,ได|ชาร์จ,ตู้|ทะเบียน,อาหาร|น้ำ,น้ำ|พริก,ผัก|สด,เครื่อง|เคียง,งาน|แนะแนว,เครื่อง|เย็น,เอ็น|จิ,จิ|เนีย,เนีย|ริ่ง,พูล|สวัสดิ์,เอกสาร|หลัก,ส่ง|ผล,ปรับปรุง|บัญชี,ความ|ถูก,คืน|หนังสือ,หนังสือ|ค้ำ,อี|ดู,ดู|เคชั่น,ผู้รับ|จ้าง,สอบ|เอกสาร,ฉบับ|ดัง,เช่า|ร้าน,สั่ง|จ่าย,ตาม|วัตถุประสงค์,เพื่อ|ให้การ,คง|เหลือ,นาย|ณัฐ,ณัฐ|พงศ์,เข้า|ร่วม,สร้าง|ห้องน้ำ,นา|ริน,พุทธ|ศรี,ซื้อ|วัตถุดิบ,ปลอก|แขน,คณะ|กรรมการ,สภา|นักเรียน,นาย|สุว,สุว|รา,ซื้อ|เพา,เพา|เวอร์,เวอร์|มิ,มิ|ก,ก|เซอร์,ซ่อม|ลำโพง,ระบบ|ประปา,ละเอียด|แจ้ง,สร้าง|ผล,ซื้อ|ตัว,ตัว|แปลง,แปลง|พอร์ต,และ|แบตเตอรี่,แบตเตอรี่|กล้อง,กล้อง|ถ่าย,ถ่าย|รูป'.split(','));
 var JX_CONN = { 'ที่': 1, 'ซึ่ง': 1, 'และ': 1, 'เพื่อ': 1, 'โดย': 1, 'จาก': 1, 'ของ': 1, 'ใน': 1, 'ให้': 1, 'กับ': 1, 'ตาม': 1, 'เป็น': 1, 'จำนวน': 1, 'ณ': 1, 'หรือ': 1, 'แต่': 1, 'จึง': 1, 'ดัง': 1, 'ทั้ง': 1, 'รวม': 1, 'ลงวันที่': 1, 'เมื่อ': 1, 'แห่ง': 1, 'ครบ': 1 };
 var JX_FUNC = { 'และ': 1, 'หรือ': 1, 'ที่': 1, 'ใน': 1, 'ณ': 1, 'ให้': 1, 'แก่': 1, 'กับ': 1, 'ไป': 1, 'มา': 1, 'ได้': 1, 'ไว้': 1, 'แล้ว': 1, 'นี้': 1, 'นั้น': 1, 'จึง': 1, 'ว่า': 1, 'ซึ่ง': 1, 'คือ': 1, 'ต่อ': 1 };
-var JX_EXTRA = ['รถตู้', 'เป็นเงิน', 'จำนวนเงิน', 'รวมเป็นเงิน', 'น้ำมันเครื่อง', 'ถ่ายน้ำมัน', 'ผู้รับจ้าง', 'ผู้เสนอราคา', 'ใบส่งมอบงาน', 'ส่งมอบงาน', 'ครั้งนี้', 'ดังกล่าว', 'เรียบร้อย', 'ทะเบียน', 'จัดจ้าง', 'จัดซื้อ', 'รายงานขอจ้าง', 'รายงานขอซื้อ', 'ราคากลาง', 'วงเงิน', 'ตรวจรับ', 'กรรมการ', 'ใบเสนอราคา', 'เจ้าหน้าที่', 'งบประมาณ', 'ผู้อำนวยการ', 'สถานศึกษา', 'กลุ่มบริหาร', 'รายละเอียด', 'แนบท้าย', 'ประจำปี', 'โครงการ', 'กิจกรรม', 'อุดหนุน', 'สั่งจ้าง', 'สั่งซื้อ', 'ทั้งสิ้น', 'ต่อไป', 'แล้วนั้น', 'พิจารณา', 'อนุมัติ', 'ระเบียบ', 'กระทรวงการคลัง', 'ภาครัฐ', 'พัสดุ', 'ประกอบ', 'อาชีพ', 'ครุภัณฑ์', 'วัสดุ', 'อุปกรณ์', 'ค่าใช้จ่าย', 'ค่าอาหาร', 'อาหารว่าง', 'เครื่องดื่ม', 'นักเรียน', 'ครูผู้ควบคุม'];
+var JX_EXTRA = ['รถตู้', 'เป็นเงิน', 'จำนวนเงิน', 'รวมเป็นเงิน', 'น้ำมันเครื่อง', 'ถ่ายน้ำมัน', 'ผู้รับจ้าง', 'ผู้เสนอราคา', 'ใบส่งมอบงาน', 'ส่งมอบงาน', 'ครั้งนี้', 'ดังกล่าว', 'เรียบร้อย', 'ทะเบียน', 'จัดจ้าง', 'จัดซื้อ', 'รายงานขอจ้าง', 'รายงานขอซื้อ', 'ราคากลาง', 'วงเงิน', 'ตรวจรับ', 'กรรมการ', 'ใบเสนอราคา', 'เจ้าหน้าที่', 'งบประมาณ', 'ผู้อำนวยการ', 'สถานศึกษา', 'กลุ่มบริหาร', 'รายละเอียด', 'แนบท้าย', 'ประจำปี', 'โครงการ', 'กิจกรรม', 'อุดหนุน', 'สั่งจ้าง', 'สั่งซื้อ', 'ทั้งสิ้น', 'ต่อไป', 'แล้วนั้น', 'พิจารณา', 'อนุมัติ', 'ระเบียบ', 'กระทรวงการคลัง', 'ภาครัฐ', 'พัสดุ', 'ประกอบ', 'อาชีพ', 'ถูกต้อง', 'ทุกประการ', 'ค่าปรับ', 'หนังสือสำคัญ', 'ผู้ขาย', 'เป็นผู้รับจ้าง', 'เป็นผู้ขาย', 'ครุภัณฑ์', 'วัสดุ', 'อุปกรณ์', 'ค่าใช้จ่าย', 'ค่าอาหาร', 'อาหารว่าง', 'เครื่องดื่ม', 'นักเรียน', 'ครูผู้ควบคุม'];
 function jxGl(w) { return String(w).replace(/[ัิ-ฺ็-๎]/g, '').length; }
 function jxQ(S, starts) {
   var b = [0], q = {};
@@ -400,6 +430,62 @@ function jxQ(S, starts) {
   }
   return q;
 }
+/* DEC4FIX: ผู้ทำจ่ายตามแหล่งเงิน — ค่าเริ่มต้นตามที่โรงเรียนแบ่งงาน แอดมินเปลี่ยนได้ในหน้าตั้งค่าหน้าเว็บ */
+var FIN_OWN = {};
+function saveFinOwn(done) { try { localStorage.setItem('budget_finown', JSON.stringify(FIN_OWN)); } catch (e) {} if (done) done(true); }
+try { var fo0 = JSON.parse(localStorage.getItem('budget_finown') || 'null'); if (fo0) FIN_OWN = fo0; } catch (e) {}
+function uidByName(n) { var k = Object.keys(USERS).filter(function (x) { return USERS[x] && !USERS[x].disabled && String(USERS[x].name).indexOf(n) >= 0; })[0]; return k || ''; }
+function finOwnDef(f) {
+  f = String(f || '');
+  var who = /อุดหนุน|1 อำเภอ|นวัตกรรม/.test(f) ? 'ขจรยศ' : /รายได้|บำรุง/.test(f) ? 'จิราวรรญ' : /สมาคม/.test(f) ? 'ชายชาตรี' : /สวัสดิการ/.test(f) ? 'เลิศพงศ์' : '';
+  return { p: who ? uidByName(who) : '', n: /สมาคม|สวัสดิการ/.test(f) ? 1 : 0 };
+}
+function finOwn(f) { var d = finOwnDef(f), o = FIN_OWN[f] || {}; return { p: o.p != null ? String(o.p) : d.p, n: o.n != null ? +o.n : d.n }; }
+function fundOfR(r) { var a = act(r.act); return a ? String(a.fund || '') : ''; }
+function finPayer(r) { var p = r.payer || finOwn(fundOfR(r)).p; return p && USERS[p] ? p : ''; }
+function handFund(f) { return finOwn(f).n === 1; }
+function shortName(id) { var u = USERS[id]; if (!u) return ''; return 'ครู' + String(u.name).replace(/^(นางสาว|นาย|นาง|ว่าที่ร้อยตรี|ว่าที่ ร\.ต\.|ดร\.)\s*/, '').split(/\s+/)[0]; }
+/* งานการเงินที่เป็น "ของฉัน": ผู้ทำจ่ายของแหล่งเงินคือฉัน หรือยังไม่กำหนดผู้ทำจ่าย */
+function finMine(r, u) { var p = finPayer(r); return !p || p === u.id; }
+function isFinUser(k) { var x = USERS[k]; return !!x && !x.disabled && (x.roles || [x.role]).indexOf('finance') >= 0; }
+function finSignDef(r) { var p = finPayer(r), u = S.u; if (u && u.role === 'finance') return p && p !== u.id && isFinUser(p) ? p : u.id; return p && isFinUser(p) ? p : 'fi'; }
+function finStepOf(r) {
+  var ty = FIN_CUR && FIN_CUR.r === r ? FIN_CUR.ty : '';
+  if (ty === 'loanpaymemo') return 'loan_pay'; if (ty === 'recurmemo') return 'rpay'; if (ty === 'paymemo') return 'pay';
+  if (r.status === 'active' && cur(r) && cur(r).role === 'finance') return cur(r).k;
+  return r.recur ? 'rpay' : 'pay';
+}
+function signBox(r, k) {
+  var sg = (r.finSigns && r.finSigns[k]) || finSignDef(r), list = Object.keys(USERS).filter(isFinUser);
+  if (list.indexOf(sg) < 0 && USERS[sg]) list.unshift(sg);
+  return '<label for="aSigner">' + T('f_signer') + '</label><select id="aSigner" data-sk="' + k + '" style="max-width:100%;width:340px">' + list.map(function (x) { return '<option value="' + x + '"' + (x === sg ? ' selected' : '') + '>' + esc(USERS[x].name) + (x === finPayer(r) ? ' (ผู้ทำจ่ายของแหล่งเงินนี้)' : '') + '</option>'; }).join('') + '</select><div class="small muted" style="margin:2px 0 10px">' + T('f_signer_hint') + '</div>';
+}
+function handBox(r) {
+  var p = r.payer || finPayer(r), ks = Object.keys(USERS).filter(function (x) { return USERS[x] && !USERS[x].disabled; }).sort(function (a, b) { return (isFinUser(b) - isFinUser(a)) || String(USERS[a].name).localeCompare(String(USERS[b].name), 'th'); });
+  return '<label for="aPayer">' + T('f_payer') + '</label><select id="aPayer" style="max-width:100%;width:340px"><option value="">' + T('fo_pick') + '</option>' + ks.map(function (x) { return '<option value="' + x + '"' + (x === p ? ' selected' : '') + '>' + esc(USERS[x].name) + '</option>'; }).join('') + '</select><div class="small muted" style="margin:4px 0 10px">' + T('a_hand_note') + '</div>';
+}
+function finTag(r, u) {
+  var p = finPayer(r), me = finMine(r, u);
+  return '<div style="margin-top:6px"><span class="chip ' + (p === u.id ? 'c-info' : 'c-mute') + '" style="font-weight:600">' + T('pf_tag', { name: p === u.id ? t('pf_me') : p ? shortName(p) : t('pf_none') }) + '</span>' + (me ? '' : ' <span class="small" style="color:var(--primary);font-weight:700;margin-left:6px">' + T('pf_can') + '</span>') + '</div>';
+}
+function finOwnCard() {
+  var funds = []; ACTS.forEach(function (a) { if (a.fund && funds.indexOf(a.fund) < 0) funds.push(a.fund); }); Object.keys(FIN_OWN).forEach(function (f) { if (funds.indexOf(f) < 0) funds.push(f); });
+  var rank = function (f) { return /อุดหนุน|1 อำเภอ|นวัตกรรม/.test(f) ? 0 : /รายได้|บำรุง/.test(f) ? 1 : /สมาคม/.test(f) ? 2 : /สวัสดิการ/.test(f) ? 3 : 4; };
+  funds.sort(function (a, b) { return rank(a) - rank(b) || a.localeCompare(b, 'th'); });
+  var ks = Object.keys(USERS).filter(function (x) { return USERS[x] && !USERS[x].disabled; }).sort(function (a, b) { return (isFinUser(b) - isFinUser(a)) || String(USERS[a].name).localeCompare(String(USERS[b].name), 'th'); });
+  return '<section class="card" id="foCard" style="margin-top:16px"><h3>' + T('fo_title') + '</h3><div class="small muted" style="margin:4px 0 10px">' + T('fo_sub') + '</div><div class="table"><table><thead><tr><th>' + T('fo_col_fund') + '</th><th>' + T('fo_col_payer') + '</th><th>' + T('fo_col_how') + '</th></tr></thead><tbody>' +
+    funds.map(function (f, i) { var o = finOwn(f); return '<tr data-fo="' + i + '"><td>' + esc(f) + '</td><td><select class="foP" aria-label="' + esc(t('fo_col_payer')) + '" style="min-width:220px"><option value="">' + T('fo_pick') + '</option>' + ks.map(function (x) { return '<option value="' + x + '"' + (x === o.p ? ' selected' : '') + '>' + esc(USERS[x].name) + '</option>'; }).join('') + '</select></td>' +
+      '<td><select class="foN" aria-label="' + esc(t('fo_col_how')) + '"><option value="0"' + (o.n ? '' : ' selected') + '>' + T('fo_how_chq') + '</option><option value="1"' + (o.n ? ' selected' : '') + '>' + T('fo_how_hand') + '</option></select></td></tr>'; }).join('') +
+    '</tbody></table></div><div class="small muted" style="margin-top:8px">' + T('fo_note') + '</div><div class="row" style="margin-top:10px"><button type="button" class="primary" id="foSave">' + T('fo_save') + '</button></div></section>';
+}
+function bindFinOwn() {
+  var b = $('foSave'); if (!b) return;
+  var funds = [].map.call(document.querySelectorAll('#foCard tbody td:first-child'), function (td) { return td.textContent; });
+  b.onclick = function () {
+    [].forEach.call(document.querySelectorAll('#foCard tr[data-fo]'), function (tr) { var f = funds[+tr.dataset.fo]; FIN_OWN[f] = { p: tr.querySelector('.foP').value, n: +tr.querySelector('.foN').value }; });
+    b.disabled = true; saveFinOwn(function (ok) { b.disabled = false; if (ok) toast('fo_saved'); });
+  };
+}
 function trSum(r) { return (r.transfers || []).reduce(function (x, tr) { return x + tr.amount; }, 0); }
 function needsConsent(r) { return (r.transfers || []).some(function (tr) { return srcOwner(tr) !== r.owner; }); }
 function buildConsents(r) { var c = {}; (r.transfers || []).forEach(function (tr) { var o = srcOwner(tr); if (o !== r.owner) c[o] = null; }); return c; }
@@ -411,6 +497,7 @@ function steps(r) {
   st.push({ k: 'plan_check', s: 'plan_check', role: 'plan', online: true }, { k: 'print', s: 'print', role: 'teacher' });
   if (r.type === 'change') return st.concat([{ k: 'dir1', s: 'dir1_change', role: 'plan' }, { k: 'apply', s: 'apply', role: 'plan' }]);
   if (r.type === 'carry') return st.concat([{ k: 'dir1', s: 'dir1_carry', role: 'plan' }, { k: 'carry_rec', s: 'carry_rec', role: 'finance' }]);
+  if (r.hand && r.type === 'use') return st.concat([{ k: 'cut', s: 'cut_hand', role: 'plan' }]);
   st.push({ k: 'dir1', s: r.track === 'loan' ? 'dir1_loan' : 'dir1', role: 'plan' });
   if (r.track === 'loan') st.push({ k: 'loan_pay', s: 'loan_pay', role: 'finance' });
   return st.concat((r.kind === 'svc' ? [{ k: 'evid', s: 'evid', role: 'teacher' }] : [{ k: 'buy', s: 'buy', role: 'teacher' }, { k: 'inspect_doc', s: 'inspect_doc', role: 'supply' }, { k: 'inspect_sign', s: 'inspect_sign', role: 'teacher' },
@@ -428,7 +515,7 @@ function ageChip(r) { if (r.status === 'done' || r.status === 'rejected') return
 function trackChip(r) {
   if (r.type === 'change') return '<span class="chip c-info">' + T('chip_change') + '</span>';
   if (r.type === 'carry') return '<span class="chip c-info">' + T('chip_carry') + '</span>';
-  return (r.paper ? '<span class="chip c-wait">' + T('chip_paper') + '</span> ' : '') + (r.track === 'loan' ? '<span class="chip c-info">' + T('track_loan') + '</span>' : '<span class="chip c-mute">' + T('track_bill') + '</span>') + (trSum(r) ? ' <span class="chip c-wait">' + T('chip_transfer') + '</span>' : '') + (r.itemOver ? ' <span class="chip c-wait">เกินงบรายการ</span>' : '');
+  return (r.paper ? '<span class="chip c-wait">' + T('chip_paper') + '</span> ' : '') + (r.hand ? '<span class="chip c-mute">' + T('chip_hand') + '</span>' : r.track === 'loan' ? '<span class="chip c-info">' + T('track_loan') + '</span>' : '<span class="chip c-mute">' + T('track_bill') + '</span>') + (trSum(r) ? ' <span class="chip c-wait">' + T('chip_transfer') + '</span>' : '') + (r.itemOver ? ' <span class="chip c-wait">เกินงบรายการ</span>' : '');
 }
 function reqNo(r) { return r.id + '/2570'; }
 function holderView(r) { var c = r.status === 'active' && !pending(r) ? cur(r) : null; return c && c.online && c.role !== 'teacher' ? c.role : holderRole(r); }
@@ -733,7 +820,7 @@ function lgShell(card) {
     '<li><span class="ic">' + LGI.shield + '</span><span>' + T('lg_f1') + '</span></li><li><span class="ic">' + LGI.doc + '</span><span>' + T('lg_f2') + '</span></li><li><span class="ic">' + LGI.pin + '</span><span>' + T('lg_f3') + '</span></li></ul></div>' +
     '<div class="lgfoot">' + T('school_name') + ' · ' + T('lg_internal') + '</div></section>' +
     '<section class="lgside"><div class="lgglow"></div><div class="lgcard">' + (S.u ? '<button type="button" class="link lgback" data-home>' + HI.back + T('lg_back') + '</button>' : '') + card + '</div>' +
-    (card.indexOf('id="lf"') >= 0 ? '<div class="lgsteps"><span><b>1</b>' + T('lg_s1') + '</span><span><b>2</b>' + T('lg_s2') + '</span><span><b>3</b>' + T('lg_s3') + '</span></div>' : '') + '</section></div>';
+    '</section></div>';
 }
 /* ===================== front page (before sign-in) ===================== */
 var heroTimer = null;
@@ -1162,7 +1249,8 @@ function ltBind() {
     window.loaderSave(LTSEL).then(function () { b.disabled = false; m.textContent = '✓ บันทึกแล้ว ผู้ใช้จะเห็นธีมใหม่เมื่อเปิดเว็บครั้งถัดไป'; }, function (e) { b.disabled = false; m.textContent = 'บันทึกไม่สำเร็จ: ' + (e && e.message || e) + ' (ถ้าขึ้นว่าไม่รู้จักคำสั่ง ให้ Deploy Apps Script เป็นเวอร์ชันใหม่)'; });
   };
 }
-function vSite() {
+function vSite() { vSite0(); if (S.u && S.u.admin && $('view')) { $('view').insertAdjacentHTML('beforeend', finOwnCard()); bindFinOwn(); } }
+function vSite0() {
   var sl = SITE.slides;
   $('view').innerHTML = '<div class="row between"><div><h2>' + T('menu_site') + '</h2><div class="muted small" style="margin-top:4px">' + T('sa_sub') + '</div></div><div class="row"><button type="button" data-home>' + T('sa_view_home') + '</button><button type="button" id="saLogin">' + T('sa_view_login') + '</button></div></div>' +
     '<div class="note" style="margin-top:12px">' + T('sa_note_real') + '</div>' +
@@ -1299,7 +1387,7 @@ function render() {
   ['site', 'nav', 'mainBox'].forEach(function (k) { $(k).hidden = outside; }); $('lg').hidden = !outside;
   if (outside) { if (S.view === 'login') vLogin(); else vHome(); return; }
   var tabs = tabsFor(S.u); if (!S.tab || tabs.indexOf(S.tab) < 0) S.tab = tabs[0];
-  var mine = REQS.filter(function (r) { return needsMe(r, S.u); }).length;
+  var mine = REQS.filter(function (r) { return needsMe(r, S.u) && (S.u.role !== 'finance' || finMine(r, S.u)); }).length;
   var swH = (S.u.roles && S.u.roles.length > 1 ? '<span class="rsw">' + S.u.roles.map(function (rl) { return '<button type="button" data-role="' + rl + '" class="' + (S.u.role === rl ? 'on' : '') + '">' + ROLE_SW[rl] + '</button>'; }).join('') + '</span>' : '');
   $('tabs').classList.toggle('hasrsw', !!swH);
   $('tabs').innerHTML = swH + '<span class="tbs">' + tabs.map(function (k) {
@@ -1307,7 +1395,7 @@ function render() {
     return '<button type="button" data-tab="' + k + '" class="' + (S.tab === k && !S.open && !S.doc ? 'on' : '') + '">' + T(TABKEY[k]) + b + '</button>';
   }).join('') + '</span>';
   if (S.doc && S.doc.type !== 'project' && S.u && (restricted(req(S.doc.id), S.u) || lenderOnly(req(S.doc.id), S.u))) { S.open = S.doc.id; S.doc = null; }
-  if (S.doc) vDoc(); else if (S.open) vDetail(req(S.open)); else ({ mine: vMine, budget: vBudget, new: vNew, queue: vQueue, all: vAll, overview: vOverview, loans: vLoans, tax: vTax, carryin: function () { return window.vCarryin && window.vCarryin(); }, register: vRegister, paper: vPaper, recur: vRecur, site: vSite, board: vBoard, dash: vDash, users: vUsers })[S.tab]();
+  if (S.doc) vDoc(); else if (S.open) { vDetail(req(S.open)); delBox(req(S.open)); } else ({ mine: vMine, budget: vBudget, new: vNew, queue: vQueue, all: vAll, overview: vOverview, loans: vLoans, tax: vTax, carryin: function () { return window.vCarryin && window.vCarryin(); }, register: vRegister, paper: vPaper, recur: vRecur, site: vSite, board: vBoard, dash: vDash, users: vUsers })[S.tab]();
   $('chgCount').textContent = Object.keys(DEF).filter(function (k) { return L[k] !== DEF[k]; }).length;
 }
 document.addEventListener('click', function (e) {
@@ -1372,6 +1460,7 @@ function miniHtml(r) {
   }).join('') + '</div>';
 }
 function statusLine(r) {
+  if (r.status === 'done' && r.hand) return '<span class="chip c-ok">' + T('st_closed_hand') + '</span>' + (r.payer && USERS[r.payer] ? ' <span class="small">' + T('st_hand_note', { name: USERS[r.payer].name }) + '</span>' : '');
   if (r.status === 'done') return '<span class="chip c-ok">' + T(r.type === 'change' ? 'st_closed_change' : r.type === 'carry' ? 'st_closed_carry' : r.track === 'loan' ? 'st_closed_loan' : 'st_closed_bill') + '</span>';
   if (r.status === 'rejected') return '<span class="chip c-bad">' + T('st_rejected') + '</span> <span class="muted small">' + esc(r.note) + '</span>';
   if (r.status === 'returned') return '<span class="chip c-bad">' + T('st_returned') + '</span> <span class="muted small">' + esc(r.note) + '</span>';
@@ -1867,12 +1956,13 @@ function bindNew() {
     dutyRemember(d, fields.duty);
     if (d.type === 'use' && planOn(d)) { var po = planOver(d); fields.itemSel = planSelOut(d); fields.itemOver = po.total > 0 ? { total: po.total, list: po.list, reason: String(d.overReason || '').trim(), from: d.overFrom ? { id: d.overFrom, name: (PLAN_ITEMS.filter(function (q) { return q.id === d.overFrom; })[0] || {}).title || '' } : null } : null; }
     if (d.editId) {
-      var er = req(d.editId); Object.assign(er, fields); er.consents = buildConsents(er); if (er.paper && d.scan) { er.paperScan = d.scan; er.paperScanName = d.scanName; }
+      var er = req(d.editId); Object.assign(er, fields); if (er.type === 'use' && !er.recur) { er.hand = handFund(fundOfR(er)) ? 1 : 0; if (er.hand) er.track = 'bill'; } er.consents = buildConsents(er); if (er.paper && d.scan) { er.paperScan = d.scan; er.paperScanName = d.scanName; }
       resubmit(er, S.u.id, now); S.draft = null; S.tab = er.paper && er.owner !== S.u.id ? 'all' : 'mine'; openReq(er.id); toast('t_resubmitted'); return;
     }
     if (d.type === 'use') Object.assign(fields, { kind: d.kind || 'proc', svcKind: d.kind === 'svc' ? d.svcKind : '', buyHire: d.kind === 'svc' ? '' : d.buyHire, insp: d.kind === 'svc' ? [] : fields.insp });
     if (d.forUser) Object.assign(fields, { paper: true, enteredBy: S.u.id, paperScan: d.scan, paperScanName: d.scanName });
     var r = Object.assign({ id: newReqId(), owner: d.forUser || S.u.id, actual: null, cutAmount: 0, step: 0, status: 'active', log: [], custody: [], photos: [], loan: null, ref: '', note: '', created: now }, fields);
+    if (r.type === 'use' && !r.recur && handFund(fundOfR(r))) { r.hand = 1; r.track = 'bill'; }
     r.consents = buildConsents(r);
     if (d.legacy && d.forUser) legApply(r, d, now); else complete(r, S.u.id, now, d.forUser ? 'lg_paper' : '', d.forUser ? { name: S.u.name } : {});
     REQS.push(r); S.draft = null; S.tab = d.forUser ? 'all' : 'mine'; openReq(r.id); toast('t_submitted');
@@ -1893,7 +1983,7 @@ function vQueue() {
   var mineL = function (r) { return (r.log || []).filter(function (l) { var s = steps(r)[l.step]; return s && s.role === u.role && !l.back; }); };
   var mine = REQS.filter(function (r) { return mineL(r).length; }), lastMine = function (r) { return Math.max.apply(null, mineL(r).map(function (l) { return l.at; })); };
   var nA = REQS.filter(function (r) { return r.status === 'active'; }).length, nD = REQS.filter(function (r) { return r.status === 'done'; }).length, nR = REQS.filter(function (r) { return r.status === 'returned' || r.status === 'rejected'; }).length;
-  var nWait = conf.length + doit.length;
+  var nWait = conf.length + doit.filter(function (r) { return conf.indexOf(r) < 0; }).length;
   var head = '<h2>' + T('menu_queue') + '</h2><div class="muted small">' + roleT(u.role) + ' · เฉพาะงานที่ต้องทำ และที่ทำไปแล้ว</div>' +
     
     '<div class="qseg" role="tablist">' + [['wait', 'รอดำเนินการ', nWait], ['done', 'ดำเนินการแล้ว', mine.length]].map(function (x) { return '<button type="button" role="tab" data-qtab="' + x[0] + '" class="' + (qt === x[0] ? 'on' : '') + '">' + x[1] + '<span class="n">' + x[2] + '</span></button>'; }).join('') + '</div>';
@@ -1913,8 +2003,17 @@ function vQueue() {
         var did = '<div class="didbox"><b>' + roleT(u.role) + 'ดำเนินการ:</b> ' + T('s_' + s.s) + ' · ' + dt(l.at) + ' โดย ' + esc(USERS[l.by] ? USERS[l.by].name : l.by) + '<br>สถานะตอนนี้: ' + now + '</div>';
         return gh + reqItem(r, true).replace(/(<\/(a|div|button)>)\s*$/, did + '$1');
       }).join('') : '<div class="card empty">ยังไม่มีเรื่องที่ดำเนินการ</div>');
+  } else if (u.role === 'finance') {
+    var pf = S.pf || 'mine', allW = conf.concat(doit.filter(function (r) { return conf.indexOf(r) < 0; })), mW = allW.filter(function (r) { return finMine(r, u); }), oW = allW.filter(function (r) { return !finMine(r, u); });
+    var fitem = function (r) { var h = reqItem(r, true).replace(/(<\/(a|div|button)>)\s*$/, finTag(r, u) + '$1'); return finMine(r, u) ? h : h.replace('<button type="button" class="item', '<button type="button" style="opacity:.62" class="item'); };
+    var grp = function (tk, list) { return list.length ? '<div class="daygrp">' + T(tk) + ' <span class="num">' + list.length + '</span></div><div class="list">' + list.sort(function (a, b) { return lastMove(a) - lastMove(b); }).map(fitem).join('') + '</div>' : ''; };
+    body = '<div class="fchips" style="margin-top:14px">' + [['mine', 'pf_mine', mW.length], ['other', 'pf_other', oW.length], ['all', 'pf_all', allW.length]].map(function (x) { return '<button type="button" class="fc' + (pf === x[0] ? ' on' : '') + '" data-pf="' + x[0] + '">' + T(x[1]) + ' ' + x[2] + '</button>'; }).join('') + '</div>' +
+      (pf === 'mine' ? grp('pf_grp_mine', mW) : pf === 'other' ? grp('pf_grp_other', oW) : grp('pf_grp_mine', mW) + grp('pf_grp_other', oW)) +
+      ((pf === 'mine' ? mW : pf === 'other' ? oW : allW).length ? '' : '<div class="card empty">' + T('pf_empty') + '</div>') +
+      '<div class="small muted" style="margin-top:10px">' + T('pf_note') + '</div>' + (held.length ? sec('q_held', '', held, 'q_do_empty') : '');
   } else body = sec('q_receive', 'q_receive_sub', conf, 'q_receive_empty') + sec('q_do', 'q_do_sub', doit, 'q_do_empty') + (held.length ? sec('q_held', '', held, 'q_do_empty') : '');
   $('view').innerHTML = head + body; bind();
+  [].forEach.call(document.querySelectorAll('[data-pf]'), function (b) { b.onclick = function () { S.pf = b.dataset.pf; vQueue(); }; });
 }
 function vAll() {
   var f = S.filter, q = S.q.trim();
@@ -2230,7 +2329,7 @@ function bubble(r, i) {
   return '<div class="bub" id="bub" style="--c:' + c + '"><button type="button" class="x" data-bubclose aria-label="' + esc(t('tl_close')) + '">×</button><h4>' + (i + 1) + '. ' + T('s_' + s.s) + '</h4><p>' + T('d_' + s.s) + '</p><div class="small">' + line + '</div>' + notes + '</div>';
 }
 /* step names break only where Thai readers expect (ขออนุมัติ | ใช้งบ), never inside a word */
-var TLBR = { buy: 'จัดซื้อและ|รับพัสดุ', inspect_doc: 'พัสดุ|จัดทำเอกสาร', inspect_sign: 'กรรมการ|ตรวจรับ', dir2: 'อนุมัติผล|ตรวจรับ', cut: 'ตัดยอด|งบประมาณ', loan_clear: 'ตัดจ่าย|เงินยืม', loan_ret: 'ส่งใช้|เงินยืม', evid: 'ดำเนินการและ|ส่งหลักฐาน', consent: 'เจ้าของงบ|ยินยอม', apply: 'ปรับงบ|ในระบบ', carry_rec: 'บันทึก|กันเงิน', r_submit: 'บันทึก|รายจ่ายประจำ', submit: 'ขออนุมัติ|ใช้งบ', plan_check: 'งานแผน|ตรวจสอบ', print: 'พิมพ์และ|ส่งเอกสาร', dir1: 'เสนอ|ผู้อำนวยการ', dir1_loan: 'เสนอ|ผู้อำนวยการ', dir1_change: 'เสนอ|ผู้อำนวยการ', dir1_carry: 'เสนอ|ผู้อำนวยการ', loan_pay: 'จ่าย|เงินยืม',
+var TLBR = { cut_hand: 'ตัดยอดงบ |ส่งผู้ทำจ่าย', buy: 'จัดซื้อและ|รับพัสดุ', inspect_doc: 'พัสดุ|จัดทำเอกสาร', inspect_sign: 'กรรมการ|ตรวจรับ', dir2: 'อนุมัติผล|ตรวจรับ', cut: 'ตัดยอด|งบประมาณ', loan_clear: 'ตัดจ่าย|เงินยืม', loan_ret: 'ส่งใช้|เงินยืม', evid: 'ดำเนินการและ|ส่งหลักฐาน', consent: 'เจ้าของงบ|ยินยอม', apply: 'ปรับงบ|ในระบบ', carry_rec: 'บันทึก|กันเงิน', r_submit: 'บันทึก|รายจ่ายประจำ', submit: 'ขออนุมัติ|ใช้งบ', plan_check: 'งานแผน|ตรวจสอบ', print: 'พิมพ์และ|ส่งเอกสาร', dir1: 'เสนอ|ผู้อำนวยการ', dir1_loan: 'เสนอ|ผู้อำนวยการ', dir1_change: 'เสนอ|ผู้อำนวยการ', dir1_carry: 'เสนอ|ผู้อำนวยการ', loan_pay: 'จ่าย|เงินยืม',
   buy: 'จัดซื้อและ|รับพัสดุ', inspect_doc: 'พัสดุ|จัดทำเอกสาร', inspect_sign: 'กรรมการ|ตรวจรับ', dir2: 'อนุมัติ|ผลตรวจรับ', cut: 'ตัดยอด|งบประมาณ', loan_clear: 'ส่งใช้|เงินยืม', consent: 'เจ้าของงบ|ยินยอม', apply: 'ปรับงบ|ในระบบ', carry_rec: 'บันทึก|กันเงิน' };
 function tlLab(k) {
   var key = 's_' + k, br = TLBR[k];
@@ -2260,7 +2359,7 @@ function vDetail(r) {
     (own && r.status !== 'done' && r.status !== 'rejected' && cand.length ? '<div class="row" style="margin-top:10px;gap:8px"><select id="hAdd" style="flex:1 1 200px" aria-label="' + esc(t('hp_title')) + '"><option value="">' + esc(t('hp_pick')) + '</option>' + cand.map(function (k) { return '<option value="' + k + '">' + esc(USERS[k].name) + '</option>'; }).join('') + '</select><button type="button" class="sm" id="hAddBtn">' + T('hp_add') + '</button></div>' : '') +
     '<details style="margin-top:10px"><summary class="small">' + T('hp_rules') + '</summary><div class="small" style="margin-top:6px">' + T('hp_can') + '</div><div class="small muted" style="margin-top:4px">' + T('hp_cannot') + '</div>' + (r.track === 'loan' && r.type === 'use' ? '<div class="small" style="margin-top:4px;color:var(--wait)">' + T('hp_loan_note', { owner: USERS[r.owner].name }) + '</div>' : '') + '</details></section>';
   var custody = '<section class="card"><h3>' + T('custody_title') + '</h3>' +
-    (r.status === 'done' ? '<div class="holder" style="margin-top:6px">' + T('holder_closed') + '</div><div class="muted small">' + T('custody_closed_sub') + '</div>' :
+    (r.status === 'done' ? '<div class="holder" style="margin-top:6px">' + T('holder_closed') + '</div>' + (r.hand && r.payer && USERS[r.payer] ? '<div class="note" style="margin-top:8px">' + T('st_hand_note', { name: USERS[r.payer].name }) + '</div>' : '<div class="muted small">' + T('custody_closed_sub') + '</div>') :
       pd ? '<div class="holder" style="margin-top:6px;color:var(--wait)">' + T('custody_moving', { to: holderTxt(pd.to, r) }) + '</div><div class="small" style="color:var(--wait)">' + T('custody_sent', { from: USERS[pd.from].name, at: dt(pd.at) }) + '</div>' :
       '<div class="holder" style="margin-top:6px">' + holderT(hr, r) + '</div>' + (lastC ? '<div class="muted small">' + T('custody_recv', { by: USERS[lastC.by].name, at: dt(lastC.byAt) }) + '</div>' + (lastC.missing && lastC.missing.length ? '<div class="small">' + missNote(lastC) + '</div>' + (!lastC.fixedAt && canFixMiss(lastC, r) ? '<button type="button" class="sm" style="margin-top:6px" data-a="missing-done">' + T('btn_miss_done') + '</button>' : '') : '') : '')) +
     '<details style="margin-top:10px"><summary class="small">' + T('custody_hist', { n: r.custody.length }) + '</summary><ul class="log" style="margin-top:6px">' +
@@ -2316,10 +2415,10 @@ function actionPanel0(r, u) {
     return '<section class="card"><div class="muted small">' + T('wait_for') + '</div><div style="font-weight:600">' + (p2 ? T('wait_receive', { who: holderTxt(p2.to, r) }) : s.role === 'source' ? T('wait_consent', { names: Object.keys(r.consents).filter(function (o) { return r.consents[o] === null; }).map(function (o) { return USERS[o].name; }).join(', ') }) : (s.role === 'teacher' ? esc(USERS[r.owner].name) : roleT(s.role)) + ' · ' + T('s_' + s.s)) + '</div>' + (isTeam(r, u) ? '<div class="small muted" style="margin-top:4px">' + T(s.role === 'teacher' && isHelper(r, u) && !helperMay(r) ? 'hp_cannot' : 'wait_nothing') + '</div>' : (u.role === 'teacher' ? '<div class="note" style="margin:8px 0 0">' + T('view_only') + '</div>' : '')) + '</section>';
   }
   var k = cur(r).k, a = act(r.act), st = stats(a), title = 's_' + cur(r).s;
-  if (STAFFDOCS[k]) { var boxS = box; box = function (tk, body, tv) { return boxS(tk, sdList(r, k) + numBlock(r, k) + (k === 'pay' ? payOpts(r) : '') + body, tv); }; }
+  if (STAFFDOCS[k]) { var boxS = box; box = function (tk, body, tv) { return boxS(tk, (cur(r).role === 'finance' ? signBox(r, k) : '') + sdList(r, k) + numBlock(r, k) + (k === 'pay' ? payOpts(r) : '') + body, tv); }; }
   if (cur(r).role === 'teacher' && r.owner !== u.id && !r.paper) { var box0 = box; box = function (tk, body, tv) { return box0(tk, '<div class="note" style="margin:6px 0 10px">' + T('hp_acting', { owner: USERS[r.owner].name }) + '</div>' + body, tv); }; }
   var sw = '<div class="small muted">' + T('track_switch_lbl') + '</div><div class="seg" style="margin:4px 0"><button type="button" data-a="track-bill" class="' + (r.track === 'bill' ? 'on' : '') + '">' + T('f_track_bill') + '</button><button type="button" data-a="track-loan" class="' + (r.track === 'loan' ? 'on' : '') + '">' + T('f_track_loan') + '</button></div><div class="small muted" style="margin-bottom:12px">' + T('track_switch_hint') + '</div>';
-  if (r.type !== 'use') sw = '';
+  if (r.type !== 'use' || r.hand) sw = '';
   if (k === 'consent') return box(title, r.transfers.filter(function (x) { return srcOwner(x) === u.id; }).map(function (x) { return txt('a_consent_text', { name: USERS[r.owner].name, act: srcLabel(x, 1), amount: baht(x.amount), title: r.title }); }).join('') +
     btn('primary', 'consent-ok', 'btn_consent_ok') + '<label for="aNote">' + T('f_consent_note') + '</label><textarea id="aNote" rows="2"></textarea><div style="margin-top:8px">' + btn('danger', 'consent-no', 'btn_consent_no') + '</div>');
   if (k === 'apply') return box(title, txt('a_apply_text') + '<div class="table" style="margin:4px 0 12px"><table><tbody>' + r.transfers.map(function (x) { return '<tr><td>' + esc(srcLabel(x, 1)) + ' → ' + esc(pjCode(proj(a.project)) + ' ' + proj(a.project).name + (r.offPlan ? ' (' + r.offAct + ')' : ' (' + a.fund + ')')) + '</td><td class="n">' + baht(x.amount) + '</td></tr>'; }).join('') + '</tbody></table></div>' + btn('primary', 'ok', 'btn_apply'));
@@ -2344,7 +2443,7 @@ function actionPanel0(r, u) {
   if (k === 'inspect_sign') return box(title, txt('a_sign_text') + btn('primary', 'ok', 'btn_sign_done'));
   if (k === 'dir2') return box(title, txt('a_dir2_text') + btn('primary', 'ok', 'btn_dir2_ok'));
   if (k === 'cut') return box(title, '<label for="aAmt">' + T('f_cut_amount') + '</label><input id="aAmt" type="number" min="1" step="0.01" value="' + (r.actual || r.amount) + '" style="max-width:200px">' +
-    '<div class="small" style="margin:6px 0 10px">' + esc(pjCode(proj(a.project)) + ' ' + proj(a.project).name + (r.offPlan ? ' (กิจกรรมนอกโครงการ: ' + r.offAct + ')' : '')) + ' · ' + esc(a.fund) + '<br>' + T('a_cut_text', { budget: baht(st.budget), cut: baht(st.cut) }) + ' <b class="num" id="aAfter">' + baht(st.left) + '</b> ' + T('baht') + '</div>' + btn('primary', 'ok', 'btn_cut_done'));
+    '<div class="small" style="margin:6px 0 10px">' + esc(pjCode(proj(a.project)) + ' ' + proj(a.project).name + (r.offPlan ? ' (กิจกรรมนอกโครงการ: ' + r.offAct + ')' : '')) + ' · ' + esc(a.fund) + '<br>' + T('a_cut_text', { budget: baht(st.budget), cut: baht(st.cut) }) + ' <b class="num" id="aAfter">' + baht(st.left) + '</b> ' + T('baht') + '</div>' + (r.hand ? handBox(r) : '') + btn('primary', 'ok', r.hand ? 'btn_cut_hand' : 'btn_cut_done'));
   if (k === 'pay') { var diff = r.loan ? r.loan.paid - r.cutAmount : 0;
     return box(title, '<div class="small" style="margin:6px 0 10px">' + (r.loan ? T('a_pay_loan', { paid: baht(r.loan.paid), used: baht(r.cutAmount) }) + (diff > 0 ? ' · <b>' + T('a_pay_refund', { diff: baht(diff) }) + '</b>' : '') : T('a_pay_bill', { vendor: r.vendor || '-', amount: baht(r.cutAmount) })) + '</div>' + btn('primary', 'ok', r.loan ? 'btn_loan_clear_done' : 'btn_pay_done')); }
   return '';
@@ -2405,12 +2504,15 @@ function bindActions(r) {
           if (k === 'rpay') { r.ref = $('aRef').value.trim(); if ($('aChq')) r.chq = $('aChq').value.trim(); lk = 'lg_rpay'; }
           if (k === 'apply') { lk = 'lg_adj'; lv = { amount: baht(trSum(r)) }; }
           if (k === 'inspect_doc') { var se = supCheck(r); if (se) return err('e_sp', { m: se }); var ss = sup(r), st2 = supTotal2(ss); if (ss.fix && Math.abs(st2 - (r.actual || r.amount)) > 0.005) r.actual = st2; r.vendor = ss.vendor.trim(); r.supBy = u.id; r.ref = ($('aRef').value || '').trim(); lk = 'lg_sup'; lv = { n: ss.items.length, amount: baht(st2), vendor: r.vendor }; }
-          if (k === 'cut') { var c = Number($('aAmt').value); if (!(c > 0)) return err('e_cut'); if (c - (r.actual || r.amount) > stats(act(r.act)).left) return err('e_cut_over'); r.cutAmount = c; lk = 'lg_cut'; lv = { amount: baht(c) }; }
+          if (k === 'cut') { var c = Number($('aAmt').value); if (!(c > 0)) return err('e_cut'); if (c - (r.actual || r.amount) > stats(act(r.act)).left) return err('e_cut_over'); r.cutAmount = c; lk = 'lg_cut'; lv = { amount: baht(c) };
+            if (r.hand) { var py = $('aPayer') ? $('aPayer').value : ''; if (!py) return err('e_payer'); r.payer = py; lk = 'lg_cut_hand'; lv = { amount: baht(c), name: USERS[py].name }; } }
           if (k === 'pay' && r.track !== 'loan' && (r.payType || 'vendor') === 'vendor' && !r.wht && (r.cutAmount || r.actual || r.amount) >= 10000 && !window.confirm('ยอดตั้งแต่ 10,000 บาทและจ่ายให้ร้านค้า แต่ยังไม่ได้ติ๊ก “หักภาษี ณ ที่จ่าย 1%”\nระบบจึงจะไม่บันทึกลงแท็บภาษี\n\nกด OK = ปิดเรื่องโดยไม่บันทึกภาษี · กด ยกเลิก = กลับไปติ๊กก่อน')) return;
           if (k === 'pay') taxFromReq(r);
           if ((k === 'pay' && r.track !== 'loan') || (k === 'rpay' && recurType(r) !== 'wage')) claimNo(r, 'vch');
           var label = t('s_' + cur(r).s);
+          if ($('aSigner')) (r.finSigns = r.finSigns || {})[k] = $('aSigner').value;
           complete(r, u.id, now, lk, lv);
+          if (r.status === 'done' && r.hand && r.payer) return after('t_hand_sent', { name: USERS[r.payer].name });
           return r.status === 'done' ? after('t_closed') : after('t_saved', { step: label });
       }
     };
@@ -2953,7 +3055,7 @@ function ofInspRpt(r) {
   var p1 = [{ k: 'code', x: no, plain: 1 }, NP([{ x: 'ใบตรวจรับพัสดุ', b: 1, sz: 20 }], { al: 'c' }),
     NP('ตามระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ.2560 ข้อ 175', { al: 'c', sp: 7.8 }),
     NP('เขียนที่' + t('school_name'), { al: 'r', sp: 7.8 }), NP('วันที่ ' + D, { al: 'r' }),
-    NP('ตามที่' + t('school_name') + ' ได้จัด' + A + ' ' + what + ' จาก ' + vn + ' ตามสัญญา/ใบสั่ง' + A + ' เลขที่ ' + po + ' ลงวันที่ ' + sdlB(supTs(r, 'order')) + ' ครบกำหนดส่งมอบวันที่ ' + sdlB(supDue(r)), { ind: 36, j: 1 }),
+    NP('ตามที่' + t('school_name') + ' ได้จัด' + A + ' ' + what + ' จาก ' + vn + ' ตามสัญญา/ใบสั่ง' + A + ' เลขที่ ' + po + ' ลงวันที่ ' + sdlB(supTs(r, 'order')) + ' ครบกำหนดส่งมอบวันที่ ' + sdlB(supDue(r)), { ind: 36, j: 1, sp: 7.8 }),
     NP(h ? 'บัดนี้ผู้รับจ้างได้ทำงาน ' + what + ' ตามใบส่งมอบงานของผู้รับจ้าง ลงวันที่ ' + (hd ? BL(dlong(hd)) : '..............') + ' การจ้างรายนี้ได้สั่งแก้ไขเปลี่ยนแปลงคือ ..........-.......................................' : 'บัดนี้ผู้ขายได้จัดส่ง ' + what + ' ตามหนังสือส่งมอบของ ผู้ขาย เลขที่ ' + dB(s.dn, 14) + ' ลงวันที่ ' + (s.dnDate ? BL(dlong(new Date(s.dnDate + 'T00:00:00').getTime())) : '..............') + ' การซื้อนี้ได้สั่งแก้ไขเปลี่ยนแปลงคือ ..........-.......................................', { ind: 36, j: 1 }),
     NP((N ? 'คณะกรรมการตรวจรับพัสดุ' : 'ผู้ตรวจรับพัสดุ') + 'ได้ตรวจรับงานเมื่อวันที่ ' + D + ' แล้วปรากฏว่างานเสร็จเรียบร้อยถูกต้องตามสัญญา/ใบสั่ง' + A + ' ทุกประการ เมื่อวันที่ ' + D + ' โดยส่งมอบเกินกำหนด จำนวน ......-..... วัน คิดค่าปรับในอัตรา .......-......... รวมเป็นเงินทั้งสิ้น ..........-.......... บาท', { ind: 36, j: 1 }),
     NP('จึงออกหนังสือสำคัญ ฉบับนี้ให้ไว้ วันที่ ' + D + ' ' + (h ? 'ผู้รับจ้าง' : 'ผู้ขาย') + 'ควรได้รับเงินเป็นจำนวนเงินทั้งสิ้น ' + BL(mtext(tot)) + ' ตามสัญญา/ใบสั่ง' + A, { ind: 36, j: 1 }),
@@ -3047,7 +3149,9 @@ function finFund(a) {
 /* the bank account the money comes out of */
 function finAcct(a) { return /^เงินอุดหนุน/.test(a.fund) ? 'เงินอุดหนุนทั่วไป' : /รายได้|บำรุง/.test(a.fund) ? 'เงินรายได้สถานศึกษา' : a.fund; }
 /* who signs a finance memo: the finance staff who did the step, else the one viewing it, else the head of finance */
-function finMe(r) { return (r && r.finBy && USERS[r.finBy]) || (S.u && S.u.role === 'finance' ? S.u : USERS.fi); }
+function finMe(r) {
+  if (r) { var fk = finStepOf(r), sg = r.finSigns && r.finSigns[fk]; if (sg && USERS[sg]) return USERS[sg]; if (r.status === 'active' && cur(r) && cur(r).k === fk && S.u && S.u.role === 'finance') return USERS[finSignDef(r)] || S.u; }
+  return (r && r.finBy && USERS[r.finBy]) || (S.u && S.u.role === 'finance' ? S.u : USERS.fi); }
 function finI(u) { return 'ข้าพเจ้า ' + u.name + ' ตำแหน่ง ' + u.pos + ' ' + (u.duty ? dutyFull(u.duty) : (u.fdept || u.dept) + ' กลุ่มบริหารงบประมาณ'); }
 function finTop(subj) { var fr = FIN_CUR && FIN_CUR.r, fno = fr && fr.finNo && fr.finNo[FIN_CUR.ty]; return [{ k: 'code', x: '', plain: 1 }, { k: 'fmh', no: fno ? 'งป ' + fno + '/' + beYear(NOW) : 'งป       /' + beYear(NOW), date: dlong(NOW).replace(/ /g, '  '), subj: subj }]; }
 function finSign(u) { return { k: 'fsign', name: u.name.replace(' ', '  '), pos: u.duty ? dutyShort(u.duty) : (u.fdept || u.dept) }; }
@@ -3116,7 +3220,7 @@ function ofPayMemo(r) {
     p1.push(NP('ตามที่ ' + whoOf(r) + ' ได้ดำเนินการ' + ttl + (r.place ? ' ณ ' + r.place : '') + (r.people ? ' ซึ่งมี' + r.people.replace(/^ซึ่งมี/, '') : '') + ' โดยมีค่าใช้จ่ายในการดำเนินกิจกรรม ดังต่อไปนี้', { ind: 72, j: 1 }));
     its.forEach(function (it, i) { p1.push(NP((i + 1) + '. ' + it.name + ' จำนวนเงินรวม ' + baht(it.qty * it.price) + ' บาท', { left: 108 })); });
     p1.push(NP('รวมเป็นเงินทั้งสิ้น ' + mtext(used), { left: 108 }));
-    p1.push(NP('ในการนี้ ' + finI(me) + ' ขออนุมัติเขียนเช็คและจ่ายเช็ค' + ff + ' ' + BANK + ' เช็คเลขที่ ' + dots(r.chq, 16) + ' ในนาม ' + payee + ' จำนวนเงิน ' + mtext(net) + ' เพื่อเป็นค่าใช้จ่ายในการ' + ttl, { ind: 72, j: 1, sp: 7.8 }));
+    p1.push(NP('ในการนี้ งานการเงิน กลุ่มบริหารงบประมาณ จึงขออนุมัติเขียนเช็คและจ่ายเช็คบัญชี' + ff + ' ' + BANK + ' เช็คเลขที่ ' + dots(r.chq, 16) + ' ในนาม ' + payee + ' จำนวนเงิน ' + mtext(net) + ' เพื่อเป็นค่าใช้จ่ายในการ' + ttl, { ind: 72, j: 1, sp: 7.8 }));
     return { name: 'จ่ายเช็ค_' + r.id + '_' + r.title, st: 'ngp', v: 'fin', pages: [finEnd(p1, me)] };
   }
   if (r.kind === 'svc') {
@@ -3128,7 +3232,7 @@ function ofPayMemo(r) {
     purpose = pt === 'refund' ? 'เพื่อชดใช้คืนเงินที่ได้สำรองจ่ายในการ' + whatOf(r) + ' ต่อไป' : 'เพื่อ' + whatOf(r) + ' ต่อไป';
   }
   p1.push(NP(lead, { ind: 72, j: 1 }),
-    NP('ในการนี้ ' + finI(me) + ' ขออนุมัติเขียนเช็คและจ่ายเช็ค' + ff + ' ' + BANK + ' เช็คเลขที่ ' + dots(r.chq, 16) + ' ในนาม ' + payee + ' จำนวนเงิน ' + mtext(net) + (wht ? ' (หักภาษี ณ ที่จ่าย 1% จำนวน ' + bahtD(wht) + ' บาท แล้ว)' : '') + ' ชำระให้แก่ ' + payee + ' ' + purpose, { ind: 72, j: 1, sp: 7.8 }));
+    NP('ในการนี้ งานการเงิน กลุ่มบริหารงบประมาณ จึงขออนุมัติเขียนเช็คและจ่ายเช็คบัญชี' + ff + ' ' + BANK + ' เช็คเลขที่ ' + dots(r.chq, 16) + ' ในนาม ' + payee + ' จำนวนเงิน ' + mtext(net) + (wht ? ' (หักภาษี ณ ที่จ่าย 1% จำนวน ' + bahtD(wht) + ' บาท แล้ว)' : '') + ' ชำระให้แก่ ' + payee + ' ' + purpose, { ind: 72, j: 1, sp: 7.8 }));
   return { name: 'จ่ายเช็ค_' + r.id + '_' + r.title, st: 'ngp', v: 'fin', pages: [finEnd(p1, me)] };
 }
 /* ส่งใช้เงินยืม: deducted from the loan contract (used it all) or paid back with the cash left over */
@@ -3138,7 +3242,7 @@ function ofLoanClear(r) {
     p1 = finTop('ขออนุมัติจ่าย' + ff);
     p1.push(NP('ตามที่ ' + whoOf(r) + ' ' + (r.kind === 'svc' ? 'ดำเนินการจัดทำชุดเบิก' + r.title + ' เป็นจำนวนเงิน ' + mtext(used) + ' และได้รับการอนุมัติแล้วนั้น'
         : 'ดำเนินการจัดทำชุด' + whatOf(r) + (r.vendor ? ' จาก ' + r.vendor : '') + ' เป็นจำนวนเงิน ' + mtext(used) + ' ซึ่งชุด' + bh + 'ดังกล่าว งานพัสดุมีการตรวจรับพัสดุเป็นที่เรียบร้อยแล้วนั้น'), { ind: 72, j: 1 }),
-      NP('ในการนี้ ' + finI(me) + ' จึงขออนุมัติจ่าย' + ff + ' จำนวนเงิน ' + mtext(used) + ' โดยหักออกจากสัญญาการยืมเงิน เลขที่ ' + no + ' จำนวนเงิน ' + mtext(used) + ' เพื่อเป็น' + purpOf(r) + ' ต่อไป', { ind: 72, j: 1, sp: 7.8 }));
+      NP('ในการนี้ งานการเงิน กลุ่มบริหารงบประมาณ จึงขออนุมัติจ่าย' + ff + ' จำนวนเงิน ' + mtext(used) + ' โดยหักออกจากสัญญาการยืมเงิน เลขที่ ' + no + ' จำนวนเงิน ' + mtext(used) + ' เพื่อเป็น' + purpOf(r) + ' ต่อไป', { ind: 72, j: 1, sp: 7.8 }));
   } else {
     p1 = finTop('ขออนุมัติเบิกจ่าย' + ff + ' และส่งใช้เงินยืม');
     p1.push(NP('ตามที่ ' + t('school_name') + ' ได้อนุมัติให้' + o.name + ' ตำแหน่ง ' + o.pos + ' ผู้รับผิดชอบโครงการ' + pj.name + ' ยืม' + ff + ' ตามสัญญายืมเงินเลขที่ ' + no + ' เป็นจำนวนเงิน ' + mtext(paid) + ' เพื่อเป็น' + purpOf(r) + ' นั้น', { ind: 72, j: 1 }),
@@ -3150,8 +3254,8 @@ function ofLoanClear(r) {
 function ofLoanPayMemo(r) {
   var a = act(r.act), o = USERS[r.owner], me = finMe(r), ff = finFund(a), amt = r.loan ? r.loan.paid : r.amount, chq = r.loan ? r.loan.chq : r.loanChq;
   var p1 = finTop('ขออนุมัติเขียนเช็คและจ่ายเช็ค' + ff);
-  p1.push(NP('ตามที่ ' + whoOf(r) + ' ได้รับอนุมัติยืม' + ff + ' เพื่อเป็น' + purpOf(r) + ' เป็นจำนวนเงิน ' + mtext(amt) + ' ตามสัญญายืมเงินเลขที่ ' + loanNo(r) + ' ความละเอียดแจ้งแล้ว นั้น', { ind: 72, j: 1 }),
-    NP('ในการนี้ งานการเงิน กลุ่มบริหารงบประมาณ ได้ตรวจสอบเอกสารหลักฐานดังกล่าวเรียบร้อยแล้ว จึงใคร่ขออนุมัติเขียนเช็คและจ่ายเช็ค บัญชี' + ff + ' ' + BANK + ' เช็คเลขที่ ' + dots(chq, 16) + ' สั่งจ่ายในนาม ' + o.name + ' จำนวนเงิน ' + mtext(amt) + ' เพื่อดำเนินการตามวัตถุประสงค์ต่อไป', { ind: 72, j: 1, sp: 7.8 }));
+  p1.push(NP('ตามที่ ' + whoOf(r) + ' ขอยืม' + ff + (/[)]$/.test(ff) ? ' ' : '') + 'เพื่อเป็น' + purpOf(r) + ' เป็นจำนวนเงิน ' + mtext(amt) + ' ตามสัญญายืมเลขที่ ' + loanNo(r) + ' เนื่องจากไม่สามารถวางบิลได้ แล้วนั้น', { ind: 72, j: 1 }),
+    NP('ในการนี้ งานการเงิน กลุ่มบริหารงบประมาณ จึงขออนุมัติเขียนเช็คและจ่ายเช็คบัญชี' + ff + ' ' + BANK + ' เช็คเลขที่ ' + dots(chq, 16) + ' ในนาม ' + o.name + ' จำนวนเงิน ' + mtext(amt) + ' เพื่อเป็นเงินยืมในการ' + (r.kind === 'svc' ? 'จ่าย' + r.title : whatOf(r)) + ' ต่อไป', { ind: 72, j: 1, sp: 7.8 }));
   return { name: 'จ่ายเงินยืม_' + r.id + '_' + r.title, st: 'ngp', v: 'fin', pages: [finEnd(p1, me)] };
 }
 
@@ -3165,7 +3269,7 @@ function ssoEmp(r) { return r.ssoEmp != null ? r.ssoEmp : ssoList(r).reduce(func
 function chqAmt(r) { return recurType(r) === 'sso' ? r.amount + ssoEmp(r) : r.amount; }
 function ofRecurMemo(r) {
   var a = act(r.act), me = finMe(r), ty = recurType(r), mon = monthName(r.month), acct = finAcct(a), payee = dots(r.vendor || RECUR_PAYEE[ty], 30), p1;
-  var chqP = function (what) { return NP('ในการนี้ ' + finI(me) + ' ขออนุมัติเขียนเช็คและจ่ายเช็ค' + acct + ' ' + BANK + ' เช็คเลขที่ ' + dots(r.chq, 16) + ' ในนาม ' + payee + ' จำนวนเงิน ' + mtext(r.amount) + ' ' + what, { ind: 72, j: 1, sp: 7.8 }); };
+  var chqP = function (what) { return NP('ในการนี้ งานการเงิน กลุ่มบริหารงบประมาณ จึงขออนุมัติเขียนเช็คและจ่ายเช็คบัญชี' + acct + ' ' + BANK + ' เช็คเลขที่ ' + dots(r.chq, 16) + ' ในนาม ' + payee + ' จำนวนเงิน ' + mtext(r.amount) + ' ' + what, { ind: 72, j: 1, sp: 7.8 }); };
   if (ty === 'wage') {
     var w = r.wage || {}, n = w.n || 0, sso = w.sso || 0, tax = w.tax || 0, net = Math.round((r.amount - sso - tax) * 100) / 100;
     p1 = finTop('ขออนุมัติเบิกจ่าย' + acct);
@@ -3487,6 +3591,7 @@ document.addEventListener('change', function (e) {
   if (e.target.id === 'aWht') { r.wht = e.target.checked; var wi = $('whtInfo'); if (wi) wi.innerHTML = whtInfoTxt(r); }
   if (e.target.id === 'aChq') r.chq = e.target.value.trim();
   if (e.target.id === 'aLoanChq') r.loanChq = e.target.value.trim();
+  if (e.target.id === 'aSigner') (r.finSigns = r.finSigns || {})[e.target.dataset.sk] = e.target.value;
   if (e.target.id === 'aFinNo') { (r.finNo = r.finNo || {})[e.target.dataset.fk] = e.target.value.trim(); }
   var vf = { aAddr: 'payAddr', aTel: 'payTel', aTax: 'payTax' }[e.target.id];
   if (vf) { r[vf] = e.target.value.trim(); var pe = payeeOf(r); if (pe) (VENDORS[pe] = VENDORS[pe] || {})[vf] = r[vf]; }
