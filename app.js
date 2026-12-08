@@ -2131,8 +2131,8 @@ function bindNew() {
     if (d.form === '01' && (tot >= 5000) !== !!$('ins1')) return vNew();
     if (over || (!over && d.transfers.length)) { if (!over) d.transfers = []; vNew(); }
   };
-  if ($('nPA')) $('nPA').onchange = function () { keep(); var v = this.value.split('|'); d.transfers = []; d.sel = {}; d.xl = []; if (!v[0]) { d.act = ''; return vNew(); } d.actNo = +v[1] || 1; d.act = pickFund(owner, v[0], d.actNo); vNew(); };
-  if ($('nAct')) $('nAct').onchange = function () { keep(); d.act = this.value; d.actNo = 1; d.transfers = []; d.sel = {}; d.xl = []; vNew(); };
+  if ($('nPA')) $('nPA').onchange = function () { keep(); var v = this.value.split('|'); d.transfers = []; d.sel = {}; d.xl = []; if (!v[0]) { d.act = ''; return vNew(); } d.actNo = +v[1] || 1; d.act = pickFund(d.forUser || S.u.id, v[0], d.actNo); vNew(); };
+  if ($('nAct')) $('nAct').onchange = function () { keep(); d.act = this.value; d.actNo = $('nPA') ? (+d.actNo || 1) : 1; d.transfers = []; d.sel = {}; d.xl = []; vNew(); };
   q('[data-rtype]', function (b) { b.onclick = function () { keep(); var tp = b.dataset.rtype; if (tp === d.type) return; d.type = tp; d.transfers = []; vNew(); }; });
   q('[data-form2]', function (b) { b.onclick = function () { keep(); d.form = b.dataset.form2; d.transfers = []; vNew(); }; });
   q('[data-bh]', function (b) { b.onclick = function () { keep(); d.buyHire = b.dataset.bh; vNew(); }; });
