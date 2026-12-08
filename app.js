@@ -30,7 +30,28 @@ var DEF = {
   f_act_date: 'กำหนดดำเนินกิจกรรม วันที่ (ถ้ามี)', f_place: 'สถานที่', f_reason_carry: 'เหตุผลที่ขอกันเงิน (ใช้ภายในระบบ)', e_purpose: 'กรุณากรอกว่าขอใช้งบเพื่อใช้ทำอะไร', e_amount: 'กรุณากรอกจำนวนเงินที่ขออนุมัติ', e_lines: 'กรุณากรอกรายการค่าใช้จ่ายและจำนวนเงินให้ครบทุกรายการ', menu_paper: 'เพิ่มคำขอจากใบกระดาษ', pp_title: 'เพิ่มคำขอจากใบกระดาษ', recv_method_paper: 'ครูเซ็นในสมุดรับ-ส่ง · บันทึกโดย {name}', chip_paper: 'นอกระบบ', btn_pp_recv: 'บันทึกว่าได้รับเอกสารจากครูแล้ว', pp_step_note: 'คำขอนี้ทำนอกระบบ — {name} เซ็นส่ง-รับเอกสารในสมุดเหมือนเดิม เมื่อครูนำเอกสารมาส่งที่ห้องนี้ ให้กดบันทึกด้านล่าง ระบบจะเดินเรื่องต่อเอง', pp_photo: 'ถ่ายรูปหรือแนบรูปใบคำขอที่ครูเขียนและเซ็นแล้ว', pp_photo_hint: 'ระบบอ่านข้อมูลจากรูปแล้วกรอกฟอร์มให้ ตรวจเทียบกับใบจริงก่อนกดบันทึก', pp_reading: 'กำลังอ่านข้อมูลจากรูป…', pp_manual: 'หรือเลือกครูแล้วกรอกเอง', pp_ai_note: 'ระบบอ่านข้อมูลจากรูปและกรอกให้แล้ว', pp_ai_note2: 'ช่องสีเหลืองคือช่องที่ระบบอ่าน ตรวจเทียบกับใบจริง แก้ให้ถูกแล้วจึงกดส่ง', pp_ai_note3: 'ตัวอย่างระบบนี้ใช้ข้อมูลจำลอง ระบบจริงบน Google จะอ่านจากรูปด้วย Gemini', pp_sub: 'สำหรับครูที่ไม่ได้ใช้ระบบ ครูนำใบคำขอที่เขียนและเซ็นแล้วมาส่ง งานแผนถ่ายรูปเพิ่มเรื่องเข้าระบบ แล้วเรื่องจะเดินต่อเหมือนคำขอออนไลน์', pp_pick: 'ครูเจ้าของคำขอ', pp_pick_ph: '— เลือกครู —', pp_for: 'กำลังบันทึกแทน {name}', pp_change: 'เปลี่ยนครู', pp_scan: 'รูปถ่ายหรือสแกนใบที่ครูเขียนและเซ็นแล้ว', pp_scan_hint: 'ไฟล์ภาพหรือ PDF ไม่เกิน 3 MB', pp_scan_ok: 'แนบแล้ว: {name}', pp_noacts: 'ครูคนนี้ยังไม่มีงบโครงการในระบบ', e_scan: 'กรุณาแนบรูปถ่ายหรือสแกนใบคำขอที่ครูเซ็นแล้ว', lg_paper: 'รับใบคำขอกระดาษ บันทึกเข้าระบบโดย {name}', lg_legacy: 'ดำเนินการแล้วก่อนใช้ระบบ · ลงข้อมูลเดิมโดย {name}', i_channel: 'ช่องทาง', ch_paper: 'ใบกระดาษ (บันทึกโดย {name})', ch_online: 'ออนไลน์', pp_view_scan: 'ดูใบที่สแกน', pp_note_steps: 'ครูเซ็นส่ง-รับเอกสารในสมุดเหมือนเดิม ระบบบันทึกเฉพาะฝั่งเจ้าหน้าที่: ห้องที่ยื่นเอกสารให้ครูหรือรับเอกสารจากครู เป็นคนกดบันทึก เช่น ครูนำชุดจัดซื้อมาส่ง งานพัสดุกด ครูส่งใช้เงินยืม งานการเงินกด', menu_queue: 'งานของฉัน', menu_all: 'ทะเบียนคำขอทั้งหมด', menu_overview: 'สรุปภาพรวมงบประมาณ',
   role_teacher: 'ผู้รับผิดชอบโครงการ', role_plan: 'งานแผนงาน', role_supply: 'งานพัสดุ', role_finance: 'งานการเงิน', role_director: 'ผู้อำนวยการ',
   track_bill: 'วางบิล', track_loan: 'ยืมเงิน',
-  s_submit: 'ขออนุมัติใช้งบ', s_plan_check: 'งานแผนตรวจสอบ', s_dir1: 'เสนอผู้อำนวยการ', s_dir1_loan: 'เสนอผู้อำนวยการ', s_loan_pay: 'จ่ายเงินยืม', s_buy: 'จัดซื้อและรับพัสดุ', s_inspect_doc: 'พัสดุจัดทำเอกสาร', s_inspect_sign: 'กรรมการตรวจรับ', s_dir2: 'อนุมัติผลตรวจรับ', s_cut: 'ตัดยอดงบประมาณ', s_cut_hand: 'ตัดยอดงบ ส่งผู้ทำจ่าย', chip_hand: 'ไม่เขียนเช็ค',
+  s_submit: 'ขออนุมัติใช้งบ', s_plan_check: 'งานแผนตรวจสอบ', s_dir1: 'เสนอผู้อำนวยการ', s_dir1_loan: 'เสนอผู้อำนวยการ', s_loan_pay: 'จ่ายเงินยืม', s_buy: 'จัดซื้อและรับพัสดุ', s_inspect_doc: 'พัสดุจัดทำเอกสาร', s_inspect_sign: 'กรรมการตรวจรับ', s_dir2: 'อนุมัติผลตรวจรับ', s_cut: 'ตัดยอดงบประมาณ', menu_imp: 'นำเข้าข้อมูล', no_wait: 'รอเลขจากงานแผน', no_req: 'รหัสคำขอ', tag_imp: 'ยกมาจากชีต',
+  lg_imp: '{name} นำเข้าจากชีตงานแผน (เลขที่ {no})', lg_imp_cancel: 'ยกเลิก (นำเข้าจากชีตงานแผน) · ไม่หักงบ', lg_imp_upd: '{name} อัปเดตจากชีตงานแผน: {what}',
+  f_dbno: 'เลขที่ DATABASE (ไม่บังคับ)', f_dbno_hint: 'เว้นว่าง = ระบบออกเลขถัดไปให้ · หรือพิมพ์เลขที่ได้จากไฟล์เดิมของงานแผน เช่น 42',
+  e_dbno_fmt: 'เลขที่ DATABASE ต้องเป็นตัวเลข เช่น 42 หรือ 42/2570', e_dbno_dup: 'เลขที่ {no} มีอยู่แล้ว',
+  imp_title: 'นำเข้าข้อมูลจากชีตงานแผน (DATABASE)', imp_sub: 'สำหรับแอดมิน/งานแผน · ใช้ช่วงทดลอง และนำเข้าซ้ำได้เมื่อมีรายการเพิ่ม — ระบบเทียบด้วย "เลขที่" ไม่สร้างซ้ำ ไม่ทับเรื่องที่ทำในระบบแล้ว',
+  imp_s1: '1 เลือกไฟล์', imp_s2: '2 ตรวจก่อนนำเข้า', imp_s3: '3 นำเข้า', imp_pick: 'เลือกไฟล์ DATABASE ของงานแผน (.xlsx)', imp_pick_sub: 'ในชีตของงานแผน: ไฟล์ > ดาวน์โหลด > Microsoft Excel (.xlsx) แล้วเลือกไฟล์นั้น · ระบบอ่านแท็บ DATABASE และ รายชื่อกิจกรรม',
+  imp_reading: 'กำลังอ่านไฟล์…', imp_bad: 'อ่านไฟล์ไม่ได้: {msg}', imp_nodb: 'ไม่พบแท็บ DATABASE (แถวที่ 2 ต้องมีหัวคอลัมน์ "เลขที่")',
+  imp_n_file: 'รายการในไฟล์', imp_n_new: 'ใหม่ (ยังไม่มีในระบบ)', imp_n_chg: 'เปลี่ยนแปลง', imp_n_same: 'เหมือนเดิม / ทำในระบบแล้ว (ข้าม)', imp_n_cut: 'ในไฟล์: ตัดยอดแล้ว', imp_n_hold: 'ในไฟล์: ยังไม่ตัดยอด',
+  imp_runs: 'เลขที่รันถึงไหนแล้ว', imp_runs_sub: 'ระบบอ่านจากไฟล์ + ให้กรอกเลขล่าสุดที่ไม่อยู่ในไฟล์ · หลังนำเข้า ระบบออกเลขต่อจากนี้',
+  imp_run_db: 'งานแผน · เลขที่ DATABASE', imp_run_db_sub: 'ถัดไป {next} · ระบบตั้งตัวนับให้อัตโนมัติ', imp_run_pg: 'เลข ผง.01- / งป (เล่มกลุ่มงบประมาณ)', imp_run_pg_sub: 'งานแผนพิมพ์เองในช่อง "เลขที่ งป" ของเรื่อง (ไม่บังคับ)',
+  imp_run_fin: 'งานการเงิน · เลขล่าสุดที่ออกแล้ว', imp_run_fin_sub: 'ไม่อยู่ในไฟล์ — กรอกเลขล่าสุด (เว้นว่าง = ไม่เปลี่ยน)', imp_loan: 'สัญญายืมเงิน', imp_vch: 'ใบสำคัญจ่าย',
+  imp_review: 'ตรวจก่อนนำเข้า', imp_review_sub: 'แก้ผู้ขอ/สถานะได้ทุกแถว · เอาติ๊กออก = ไม่นำเข้าแถวนั้น', imp_dup: '⚠ เลข ผง.01-{pg} ซ้ำ {n} แถว ({nos}) — ตั้งแถวก่อนหน้าเป็น "ยกเลิก (ไม่หักงบ)" ไว้ให้ ตรวจอีกครั้ง',
+  imp_col_no: 'เลขที่', imp_col_pg: 'ผง.01', imp_col_title: 'เรื่อง', imp_col_owner: 'ผู้ขอ', imp_col_amt: 'ยอดขอ', imp_col_used: 'ใช้จริง', imp_col_st: 'สถานะในระบบ', imp_col_do: 'จะทำอะไร',
+  imp_st_done: 'เสร็จสิ้น (การเงินจ่ายแล้ว)', imp_st_pay: 'รอการเงินเบิกจ่าย', imp_st_dir1: 'รอ ผอ. อนุมัติ', imp_st_buy: 'ครูกำลังจัดซื้อ/จัดจ้าง', imp_st_supply: 'พัสดุตรวจรับ/จัดทำเอกสาร', imp_st_cut: 'รองานแผนตัดยอดงบ', imp_st_cancel: 'ยกเลิก (ไม่หักงบ)',
+  imp_noact: 'ไม่พบโครงการนี้ในระบบ — นำเข้าไม่ได้', imp_lane_guess: 'แหล่งเงินในไฟล์ไม่มีในเล่มแผนของระบบ — เลือกแหล่งเงินที่จะหักงบ:', imp_do_cut: 'ตัดยอด {amt} → เสร็จสิ้น', imp_do_amt: 'แก้ยอดขอ {a} → {b}', imp_do_new: 'เพิ่มใหม่',
+  imp_go: 'นำเข้า {n} รายการ', imp_cancel: 'ยกเลิก', imp_busy: 'กำลังนำเข้า… อย่าปิดหน้านี้', imp_done: 'นำเข้าเสร็จ: เพิ่ม {a} เรื่อง · อัปเดต {b} เรื่อง', imp_open_all: 'ไปที่ทะเบียนคำขอทั้งหมด', imp_nothing: 'ไม่มีอะไรต้องนำเข้า — ข้อมูลในระบบตรงกับไฟล์แล้ว',
+  imp_offline: 'ต้องเชื่อมต่อเซิร์ฟเวอร์ก่อนนำเข้า', imp_fin_saved: 'บันทึกเลขการเงินแล้ว',
+  wipe_title: 'ล้างข้อมูลทดสอบ (แอดมิน)', wipe_sub: 'ลบคำขอ ขั้นตอน ยืมเงิน เล่มคุมภาษี รายจ่ายประจำ เลขที่ที่ออก ตัวนับเลข และทุกแถวในแท็บ DATABASE ของชีตระบบ · ผู้ใช้และการตั้งค่าไม่ถูกลบ · กู้คืนไม่ได้ — ทำสำเนาชีตไว้ก่อน (ไฟล์ > ทำสำเนา)',
+  wipe_type: 'พิมพ์คำว่า ล้างข้อมูล เพื่อยืนยัน', wipe_btn: 'ล้างข้อมูลทดสอบ', wipe_done: 'ล้างข้อมูลทดสอบแล้ว (คำขอ {req} · DATABASE {db} แถว) กำลังโหลดใหม่…', sa_poster: 'โปสเตอร์', sa_pm_none: 'ไม่มี', sa_pm_img: 'อัปโหลดภาพ', sa_pm_text: 'พิมพ์ข้อความ',
+  sa_poster_up: 'เลือกภาพ', sa_poster_del: 'เอาภาพออก', sa_poster_link: 'ลิงก์เมื่อกดภาพ (ไม่บังคับ) เช่น Google Drive / เว็บโรงเรียน',
+  sa_poster_hint: 'ภาพแนวนอน 3:1 (เช่น 1500×500) จะเต็มการ์ดพอดี · ภาพสัดส่วนอื่นระบบครอปกลางภาพให้', sa_pk: 'หัวเล็ก', sa_ph: 'หัวข้อใหญ่', sa_ps: 'รายละเอียด', sa_pth: 'สีพื้น', sa_pv: 'ตัวอย่าง',
+  sa_none_note: 'ไม่มีโปสเตอร์ = แสดงเป็นข้อความบรรทัดเดียว', sa_poster_where: 'โปสเตอร์แสดงในหน้าเมนู "ประกาศ"', sa_pk_def: 'ประกาศจากงานแผนงาน', s_cut_hand: 'ตัดยอดงบ ส่งผู้ทำจ่าย', chip_hand: 'ไม่เขียนเช็ค',
   d_cut_hand: 'งานแผนตัดยอดงบประมาณ แล้วส่งเอกสารให้ผู้ทำจ่ายของแหล่งเงินนี้ เป็นอันจบเรื่องในระบบ (เงินแหล่งนี้ไม่เขียนเช็ค ไม่ผ่านพัสดุและงานการเงินในระบบ)',
   btn_cut_hand: 'ตัดยอดงบ และส่งเอกสารให้ผู้ทำจ่าย', f_payer: 'ส่งเอกสารให้ผู้ทำจ่าย', a_hand_note: 'แหล่งเงินนี้ไม่เขียนเช็ค · กดแล้วเรื่องจบที่งานแผน ระบบแจ้งครูว่าเอกสารถึงผู้ทำจ่ายแล้ว ให้ติดตามการจ่ายกับผู้ทำจ่ายโดยตรง',
   e_payer: 'กรุณาเลือกผู้ทำจ่าย', lg_cut_hand: 'ตัดยอด {amount} บาท · ส่งเอกสารให้ผู้ทำจ่าย ({name})', t_hand_sent: 'ตัดยอดงบแล้ว · ส่งเอกสารถึงผู้ทำจ่าย ({name}) เรียบร้อย',
@@ -458,7 +479,7 @@ function finStepOf(r) {
 function signBox(r, k) {
   var sg = (r.finSigns && r.finSigns[k]) || finSignDef(r), list = Object.keys(USERS).filter(isFinUser);
   if (list.indexOf(sg) < 0 && USERS[sg]) list.unshift(sg);
-  return '<label for="aSigner">' + T('f_signer') + '</label><select id="aSigner" data-sk="' + k + '" style="max-width:100%;width:340px">' + list.map(function (x) { return '<option value="' + x + '"' + (x === sg ? ' selected' : '') + '>' + esc(USERS[x].name) + (x === finPayer(r) ? ' (ผู้ทำจ่ายของแหล่งเงินนี้)' : '') + '</option>'; }).join('') + '</select><div class="small muted" style="margin:2px 0 10px">' + T('f_signer_hint') + '</div>';
+  return '<label for="aSigner">' + T('f_signer') + '</label><select id="aSigner" data-sk="' + k + '" style="width:100%;max-width:560px">' + list.map(function (x) { return '<option value="' + x + '"' + (x === sg ? ' selected' : '') + '>' + esc(USERS[x].name) + (x === finPayer(r) ? ' (ผู้ทำจ่ายแหล่งเงินนี้)' : '') + '</option>'; }).join('') + '</select><div class="small muted" style="margin:2px 0 10px">' + T('f_signer_hint') + '</div>';
 }
 function handBox(r) {
   var p = r.payer || finPayer(r), ks = Object.keys(USERS).filter(function (x) { return USERS[x] && !USERS[x].disabled; }).sort(function (a, b) { return (isFinUser(b) - isFinUser(a)) || String(USERS[a].name).localeCompare(String(USERS[b].name), 'th'); });
@@ -485,6 +506,235 @@ function bindFinOwn() {
     [].forEach.call(document.querySelectorAll('#foCard tr[data-fo]'), function (tr) { var f = funds[+tr.dataset.fo]; FIN_OWN[f] = { p: tr.querySelector('.foP').value, n: +tr.querySelector('.foN').value }; });
     b.disabled = true; saveFinOwn(function (ok) { b.disabled = false; if (ok) toast('fo_saved'); });
   };
+}
+/* DEC5FIX: โปสเตอร์ประกาศ — อัปโหลดภาพ หรือพิมพ์ข้อความให้ระบบทำโปสเตอร์ (แสดงเฉพาะหน้าประกาศ) */
+function npm(x) { return x.pm || (x.img ? 'img' : 'none'); }
+function hasPoster(x) { var m = npm(x); return (m === 'img' && !!x.img) || (m === 'text' && !!(x.ph || x.title)); }
+function tpostHtml(x) { return '<div class="tpost th' + (+x.pth || 1) + '">' + (x.pk ? '<div class="k">' + esc(x.pk) + '</div>' : '') + '<div class="h">' + esc(x.ph || x.title || '') + '</div>' + (x.ps ? '<div class="s">' + esc(x.ps) + '</div>' : '') + '<div class="ln"></div></div>'; }
+function safeLink(u) { u = String(u || '').trim(); return /^https?:\/\//i.test(u) ? u : ''; }
+function posterCard(x) {
+  var i = SITE.news.indexOf(x), lk = safeLink(x.link), m = npm(x), inner = m === 'img' ? '<img src="' + esc(x.img) + '" alt="' + esc(x.title) + '" loading="lazy">' : tpostHtml(x);
+  var wrap = lk || m === 'img' ? '<button type="button" class="pimg' + (lk ? ' lnk' : '') + '" data-pimg="' + i + '" aria-label="' + esc(x.title) + '">' + inner + '</button>' : '<div class="pimg">' + inner + '</div>';
+  return '<div class="pcard">' + wrap + '<div class="cp"><span class="d">' + esc(x.date || '-') + '</span><b>' + esc(x.title) + '</b>' + (i === 0 ? '<span class="new">' + T('hm_new_badge') + '</span>' : '') + '</div></div>';
+}
+function newsBody() {
+  if (!SITE.news.length) return '<div class="empty">' + T('hm_no_news') + '</div>';
+  var P = SITE.news.filter(hasPoster), X = SITE.news.filter(function (x) { return !hasPoster(x); });
+  return (P.length ? '<div class="pgrid">' + P.map(posterCard).join('') + '</div>' : '') +
+    X.map(function (x) { var i = SITE.news.indexOf(x); return '<div class="it"><span class="dt">' + esc(x.date || '-') + '</span><span class="tt">' + esc(x.title) + (i === 0 ? '<span class="new">' + T('hm_new_badge') + '</span>' : '') + '</span></div>'; }).join('');
+}
+document.addEventListener('click', function (e) {
+  var lb = e.target.closest && e.target.closest('.plb'); if (lb) { lb.remove(); return; }
+  var b = e.target.closest && e.target.closest('[data-pimg]'); if (!b) return;
+  var x = SITE.news[+b.dataset.pimg]; if (!x) return; var lk = safeLink(x.link);
+  if (lk) { window.open(lk, '_blank', 'noopener'); return; }
+  if (npm(x) === 'img' && x.img) { var d = document.createElement('div'); d.className = 'plb'; d.innerHTML = '<img src="' + esc(x.img) + '" alt="' + esc(x.title) + '">'; document.body.appendChild(d); }
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var lb = document.querySelector('.plb'); if (lb) lb.remove(); } });
+function newsRowHtml(x, i) {
+  var m = npm(x), seg = '<div class="mseg" role="group" aria-label="' + esc(t('sa_poster')) + '">' + [['none', 'sa_pm_none'], ['img', 'sa_pm_img'], ['text', 'sa_pm_text']].map(function (p) { return '<button type="button" data-npm="' + i + ':' + p[0] + '" class="' + (m === p[0] ? 'on' : '') + '">' + T(p[1]) + '</button>'; }).join('') + '</div>';
+  var body = m === 'img' ? '<div class="nimg">' + (x.img ? '<img src="' + esc(x.img) + '" alt="">' : '') + '<button type="button" class="sm" data-img="news:' + i + '">' + T(x.img ? 'sa_change' : 'sa_poster_up') + '</button>' + (x.img ? '<button type="button" class="sm" data-nimgdel="' + i + '">' + T('sa_poster_del') + '</button>' : '') + '</div>' +
+      '<input data-nl="' + i + '" value="' + esc(x.link || '') + '" placeholder="' + esc(t('sa_poster_link')) + '" aria-label="' + esc(t('sa_poster_link')) + '" style="margin-top:8px"><div class="small muted" style="margin-top:4px">' + T('sa_poster_hint') + '</div>'
+    : m === 'text' ? '<div class="npv"><div><label for="npk' + i + '">' + T('sa_pk') + '</label><input id="npk' + i + '" data-npf="' + i + ':pk" value="' + esc(x.pk || '') + '"><label for="nph' + i + '">' + T('sa_ph') + '</label><input id="nph' + i + '" data-npf="' + i + ':ph" value="' + esc(x.ph || '') + '"><label for="nps' + i + '">' + T('sa_ps') + '</label><input id="nps' + i + '" data-npf="' + i + ':ps" value="' + esc(x.ps || '') + '">' +
+      '<label>' + T('sa_pth') + '</label><div class="sw">' + [1, 2, 3, 4, 5, 6].map(function (n) { return '<button type="button" class="th' + n + ((+x.pth || 1) === n ? ' on' : '') + '" data-nth="' + i + ':' + n + '" aria-label="' + esc(t('sa_pth')) + ' ' + n + '"></button>'; }).join('') + '</div></div>' +
+      '<div><div class="small muted" style="margin-bottom:6px">' + T('sa_pv') + '</div><div class="npvbox" id="npv' + i + '">' + tpostHtml(x) + '</div></div></div>'
+    : '<span class="small muted" style="margin-left:10px">' + T('sa_none_note') + '</span>';
+  return '<div class="nwrow"><div class="newsrow" style="margin-top:0"><input data-nd="' + i + '" value="' + esc(x.date) + '" aria-label="' + esc(t('sa_date')) + '" placeholder="' + esc(t('sa_date')) + '"><input data-nt="' + i + '" value="' + esc(x.title) + '" aria-label="' + esc(t('sa_news_title')) + '" placeholder="' + esc(t('sa_news_title')) + '"><button type="button" class="sm danger" data-ndel="' + i + '">' + T('sa_del') + '</button></div>' +
+    '<div class="small" style="margin:10px 0 6px"><b>' + T('sa_poster') + '</b> <span class="muted">· ' + T('sa_poster_where') + '</span></div>' + seg + body + '</div>';
+}
+function bindNews() {
+  var Q = function (s, f) { [].forEach.call(document.querySelectorAll(s), f); };
+  Q('[data-npm]', function (b) { b.onclick = function () { var p = b.dataset.npm.split(':'), x = SITE.news[+p[0]]; if (!x) return; x.pm = p[1]; if (p[1] === 'text') { if (!x.pk) x.pk = t('sa_pk_def'); if (!x.ph) x.ph = x.title || ''; if (!x.ps && x.date) x.ps = x.date; } saveSite(); vSite(); }; });
+  Q('[data-npf]', function (n) { n.oninput = function () { var p = n.dataset.npf.split(':'), x = SITE.news[+p[0]]; if (!x) return; x[p[1]] = n.value; var v = $('npv' + p[0]); if (v) v.innerHTML = tpostHtml(x); saveSite(); }; });
+  Q('[data-nth]', function (b) { b.onclick = function () { var p = b.dataset.nth.split(':'), x = SITE.news[+p[0]]; if (!x) return; x.pth = +p[1]; saveSite(); vSite(); }; });
+  Q('[data-nl]', function (n) { n.oninput = function () { var x = SITE.news[+n.dataset.nl]; if (x) { x.link = n.value.trim(); saveSite(); } }; });
+  Q('[data-nimgdel]', function (b) { b.onclick = function () { var x = SITE.news[+b.dataset.nimgdel]; if (x) { delete x.img; saveSite(); vSite(); } }; });
+}
+/* DEC6FIX: เลข DATABASE + นำเข้าจากชีตงานแผน */
+function noCell(r) {
+  if (r.dbNo) return esc(r.dbNo) + (r.docNo ? '<div class="small muted">ผง.01-' + esc(r.docNo) + '</div>' : '');
+  return '<span class="small" style="color:#9a5b00">' + T('no_wait') + '</span><div class="small muted">' + T('no_req') + ' ' + esc(r.id) + '</div>';
+}
+var _trackChip0 = trackChip; trackChip = function (r) { if (!r.imported) return _trackChip0(r); var pp = r.paper; r.paper = false; var h = _trackChip0(r); r.paper = pp; return '<span class="tagimp">' + T('tag_imp') + '</span>' + h; };
+function dbNoNorm(v) { v = String(v || '').trim().replace(/\s/g, ''); if (!v) return ''; if (/^\d+$/.test(v)) v = String(+v) + '/2570'; var m = /^(\d+)\/(\d{4})$/.exec(v); return m ? String(+m[1]) + '/' + m[2] : false; }
+function dbNoUsed(no, self) { return REQS.some(function (x) { return x !== self && String(x.dbNo || '') === no; }) || (window.LEGACY_ROWS || []).some(function (x) { return String(x.no) === no; }); }
+function dbNoField(r) {
+  if (r.type !== 'use' || r.recur || r.dbNo) return '';
+  return '<label for="aDbNo">' + T('f_dbno') + '</label><input id="aDbNo" inputmode="numeric" value="' + esc(r.dbNoWant || '') + '" placeholder="' + esc(t('f_dbno_hint')) + '" style="max-width:420px"><div class="small muted" style="margin:2px 0 10px">' + T('f_dbno_hint') + '</div>';
+}
+var IMP_API = null;        /* sync.js ใส่ฟังก์ชันเรียกเซิร์ฟเวอร์ให้ */
+var TH_MON = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+function thDate(s) {
+  if (s instanceof Date) return s.getTime(); if (typeof s === 'number' && s > 20000 && s < 80000) return Math.round((s - 25569) * 864e5) - 7 * 36e5;
+  var m = /(\d{1,2})\s*([ก-๙.]+)\s*(?:พ\.ศ\.)?\s*(\d{4})/.exec(String(s || '')); if (!m) return 0;
+  var mi = TH_MON.findIndex(function (x) { return m[2].indexOf(x) === 0 || x.indexOf(m[2].replace(/\./g, '')) === 0; }); if (mi < 0) return 0;
+  var y = +m[3]; if (y > 2400) y -= 543; return new Date(y, mi, +m[1], 10, 0).getTime();
+}
+function impNorm(s) { return String(s || '').replace(/^(นางสาว|นาย|นาง|ว่าที่ร้อยตรี|ว่าที่ ร\.ต\.|ดร\.)\s*/, '').replace(/[\s.]/g, ''); }
+function impUid(name) { var n = impNorm(name); if (!n) return ''; return Object.keys(USERS).filter(function (k) { return USERS[k] && impNorm(USERS[k].name) === n; })[0] || ''; }
+function impAct(code, fund) {
+  var nz = function (s) { return String(s || '').replace(/[.\s]/g, ''); };
+  var pj = PROJECTS.filter(function (p) { return nz(p.code) === nz(code); })[0]; if (!pj) return null;
+  var c = ACTS.filter(function (z) { return z.project === pj.id; });
+  return c.filter(function (z) { return z.fund === fund; })[0] || c.filter(function (z) { return String(z.fund).indexOf(fund) >= 0 || String(fund).indexOf(z.fund) >= 0; })[0] || null;
+}
+function impLanes(code) { var nz = function (s) { return String(s || '').replace(/[.\s]/g, ''); }; var pj = PROJECTS.filter(function (p) { return nz(p.code) === nz(code); })[0]; return pj ? ACTS.filter(function (z) { return z.project === pj.id; }) : []; }
+function loadXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; s.onload = function () { ok(window.XLSX); }; s.onerror = function () { bad(new Error('โหลดตัวอ่านไฟล์ Excel ไม่ได้ (ตรวจอินเทอร์เน็ต)')); }; document.head.appendChild(s); });
+}
+function impParse(buf) {
+  return loadXlsx().then(function (X) {
+    var wb = X.read(buf, { type: 'array', cellDates: true }), pick = null;
+    var rowsOf = function (ws) { return X.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '' }); };
+    wb.SheetNames.forEach(function (n) { if (pick) return; var R = rowsOf(wb.Sheets[n]); if (R[1] && String(R[1][0]).trim() === 'เลขที่' && (n === 'DATABASE' || /DATABASE/i.test(n) || !pick)) pick = R; });
+    if (wb.Sheets.DATABASE) { var R0 = rowsOf(wb.Sheets.DATABASE); if (R0[1] && String(R0[1][0]).trim() === 'เลขที่') pick = R0; }
+    if (!pick) throw new Error(t('imp_nodb'));
+    var own = {}; if (wb.Sheets['รายชื่อกิจกรรม']) rowsOf(wb.Sheets['รายชื่อกิจกรรม']).slice(1).forEach(function (a) { if (a[0]) own[String(a[0]).replace(/\s/g, '') + '|' + String(a[2]).trim()] = String(a[4] || ''); });
+    var out = [];
+    pick.slice(2).forEach(function (v) {
+      if (String(v[0]).trim() === '') return;
+      var no = dbNoNorm(v[0]); if (!no) return;
+      var used = v[14] === '' || v[14] == null ? null : Number(String(v[14]).replace(/,/g, ''));
+      var code = String(v[3] || '').trim(), fund = String(v[7] || '').trim(), actTxt = String(v[11] || '').trim();
+      out.push({ no: no, pg: String(v[1] == null ? '' : v[1]).trim(), work: String(v[2] || '').trim(), code: code, fund: fund, amt: Number(String(v[6]).replace(/,/g, '')) || 0, used: isNaN(used) ? null : used,
+        actTxt: actTxt, actNo: +((/กิจกรรมที่\s*(\d+)/.exec(actTxt) || [0, 1])[1]), title: String(v[12] || '').trim() || String(v[2] || '').trim(), date: v[13], ownerName: own[code.replace(/\s/g, '') + '|' + actTxt] || '',
+        raw: v.slice(0, 19).map(function (c) { return c instanceof Date ? c.toISOString() : c; }) });
+    });
+    return out;
+  });
+}
+function impPlan(rows) {
+  var byPg = {}; rows.forEach(function (x) { if (x.pg && /^\d+$/.test(x.pg) && +x.pg > 100) (byPg[x.pg] = byPg[x.pg] || []).push(x); });
+  var dups = Object.keys(byPg).filter(function (k) { return byPg[k].length > 1; }).map(function (k) { return { pg: k, list: byPg[k] }; });
+  rows.forEach(function (x) {
+    var ex = REQS.filter(function (r) { return String(r.dbNo || '') === x.no; })[0];
+    x.a = impAct(x.code, x.fund); x.sel = true;
+    if (!ex) {
+      if (!x.a) { x.lanes = impLanes(x.code); if (x.lanes.length) { x.guess = true; x.a = x.lanes.filter(function (z) { return /รายได้/.test(z.fund) && /อื่น/.test(z.fund) && /บำรุง|รายได้/.test(x.fund); })[0] || x.lanes[0]; } }
+      x.kind = x.a ? 'new' : 'bad'; x.sel = !!x.a;
+      var pu = x.a && proj(x.a.project) ? proj(x.a.project).owner : '';
+      x.owner = impUid(x.ownerName) || (pu && USERS[pu] ? pu : '') || S.u.id;
+      x.st = x.used != null ? 'done' : 'buy';
+    } else if (ex.imported && ex.status === 'active') {
+      x.ex = ex; x.chg = [];
+      if (x.used != null) x.chg.push('cut'); if (Math.abs(x.amt - ex.amount) > 0.004) x.chg.push('amt');
+      x.kind = x.chg.length ? 'chg' : 'same';
+    } else { x.ex = ex; x.kind = 'same'; }
+  });
+  dups.forEach(function (d) { var l = d.list.slice().sort(function (p, q) { return (+p.no.split('/')[0]) - (+q.no.split('/')[0]); }); l.slice(0, -1).forEach(function (x) { if (x.kind === 'new') x.st = 'cancel'; }); });
+  return { rows: rows, dups: dups };
+}
+function impSteps(x) { var o = ['done', 'cancel']; if (x.used != null) o.splice(1, 0, 'pay'); return o.concat(['dir1', 'buy', 'supply', 'cut']); }
+function vImp() {
+  var I = S.imp || (S.imp = {}), h = '<h2>' + T('imp_title') + '</h2><div class="muted small">' + T('imp_sub') + '</div>';
+  var stp = function (n) { return '<div class="stp">' + ['imp_s1', 'imp_s2', 'imp_s3'].map(function (k, i) { return '<i class="' + (i === n ? 'cur' : '') + '">' + T(k) + '</i>'; }).join('') + '</div>'; };
+  if (I.result) {
+    h += stp(2) + '<section class="card"><b>' + T('imp_done', I.result) + '</b><div class="row" style="margin-top:12px;gap:10px"><button type="button" class="primary" id="impAll">' + T('imp_open_all') + '</button><button type="button" class="sm" id="impAgain">' + T('imp_s1') + '</button></div></section>';
+  } else if (!I.plan) {
+    h += stp(0) + '<section class="card"><h3 style="margin:0 0 6px">' + T('imp_pick') + '</h3><div class="small muted">' + T('imp_pick_sub') + '</div><div class="dz" style="margin-top:12px"><input type="file" id="impFile" accept=".xlsx,.xls" aria-label="' + esc(t('imp_pick')) + '"><div class="small muted" id="impMsg" style="margin-top:8px">' + esc(I.msg || '') + '</div></div></section>' +
+      '<section class="card wipe" style="margin-top:16px"><h3 style="margin:0 0 6px">' + T('wipe_title') + '</h3><div class="small">' + T('wipe_sub') + '</div><div class="row" style="gap:10px;margin-top:10px;flex-wrap:wrap;align-items:center"><input id="wipeIn" placeholder="' + esc(t('wipe_type')) + '" aria-label="' + esc(t('wipe_type')) + '" style="max-width:280px"><button type="button" class="sm danger" id="wipeBtn">' + T('wipe_btn') + '</button></div></section>';
+  } else {
+    var P = I.plan, R = P.rows, cnt = function (k) { return R.filter(function (x) { return x.kind === k; }).length; };
+    var top = 0; R.forEach(function (x) { var q = +x.no.split('/')[0]; if (/\/2570$/.test(x.no)) top = Math.max(top, q); }); REQS.forEach(function (r) { if (/\/2570$/.test(String(r.dbNo || ''))) top = Math.max(top, +String(r.dbNo).split('/')[0]); });
+    var pgTop = 0; R.forEach(function (x) { if (/^\d+$/.test(x.pg)) pgTop = Math.max(pgTop, +x.pg); });
+    var C = IMP_API ? IMP_API.counters() : {};
+    h += stp(1) + '<div class="ist"><div class="card"><span class="small muted">' + T('imp_n_file') + '</span><b>' + R.length + '</b></div><div class="card"><span class="small muted">' + T('imp_n_new') + '</span><b style="color:#1f9d55">' + cnt('new') + '</b></div><div class="card"><span class="small muted">' + T('imp_n_chg') + '</span><b style="color:#c77700">' + cnt('chg') + '</b></div><div class="card"><span class="small muted">' + T('imp_n_same') + '</span><b>' + cnt('same') + '</b></div></div>' +
+      '<div class="small muted" style="margin:-4px 0 12px">' + T('imp_n_cut') + ' ' + R.filter(function (x) { return x.used != null; }).length + ' · ' + T('imp_n_hold') + ' ' + R.filter(function (x) { return x.used == null; }).length + '</div>' +
+      '<section class="card"><h3 style="margin:0">' + T('imp_runs') + '</h3><div class="small muted">' + T('imp_runs_sub') + '</div><div class="nrun">' +
+      '<div><div class="small muted">' + T('imp_run_db') + '</div><div class="big">' + (top ? top + '/2570' : '—') + '</div><div class="small">' + T('imp_run_db_sub', { next: (top + 1) + '/2570' }) + '</div></div>' +
+      '<div><div class="small muted">' + T('imp_run_pg') + '</div><div class="big">' + (pgTop || '—') + '</div><div class="small">' + T('imp_run_pg_sub') + '</div></div>' +
+      '<div><div class="small muted">' + T('imp_run_fin') + '</div><div class="row" style="gap:8px;margin-top:4px;flex-wrap:wrap"><label class="small" style="margin:0">' + T('imp_loan') + '<input id="impLoan" inputmode="numeric" value="' + esc(I.loan != null ? I.loan : (C.loan || '')) + '" style="width:110px;display:block"></label><label class="small" style="margin:0">' + T('imp_vch') + '<input id="impVch" inputmode="numeric" value="' + esc(I.vch != null ? I.vch : (C.vch || '')) + '" style="width:110px;display:block"></label></div><div class="small">' + T('imp_run_fin_sub') + '</div></div></div></section>';
+    var act = R.filter(function (x) { return x.kind === 'new' || x.kind === 'chg' || x.kind === 'bad'; });
+    var uopts = Object.keys(USERS).filter(function (k) { return USERS[k] && !USERS[k].disabled; }).sort(function (a, b) { return String(USERS[a].name).localeCompare(String(USERS[b].name), 'th'); });
+    h += '<section class="card" style="margin-top:16px"><div class="row between"><h3 style="margin:0">' + T('imp_review') + ' · ' + act.length + '</h3><span class="small muted">' + T('imp_review_sub') + '</span></div>' +
+      P.dups.map(function (d) { return '<div class="small" style="margin:6px 0">' + T('imp_dup', { pg: d.pg, n: d.list.length, nos: d.list.map(function (x) { return x.no; }).join(', ') }) + '</div>'; }).join('') +
+      (act.length ? '<div class="table" style="margin-top:8px"><table class="it"><thead><tr><th></th><th>' + T('imp_col_no') + '</th><th>' + T('imp_col_pg') + '</th><th>' + T('imp_col_title') + '</th><th>' + T('imp_col_owner') + '</th><th class="n">' + T('imp_col_amt') + '</th><th class="n">' + T('imp_col_used') + '</th><th>' + T('imp_col_st') + '</th></tr></thead><tbody>' +
+        act.map(function (x) {
+          var i = R.indexOf(x), cls = x.kind === 'new' ? 'newr' : x.kind === 'chg' ? 'chg' : 'bad', st;
+          if (x.kind === 'new') st = (x.used != null ? '<span class="chip c-ok">' + T('imp_n_cut') + '</span>' : '<span class="chip c-wait">' + T('imp_n_hold') + '</span>') + '<br><select data-ist="' + i + '" aria-label="' + esc(t('imp_col_st')) + '">' + impSteps(x).map(function (k) { return '<option value="' + k + '"' + (x.st === k ? ' selected' : '') + '>' + T('imp_st_' + k) + '</option>'; }).join('') + '</select>';
+          else if (x.kind === 'chg') st = x.chg.map(function (c) { return '<span class="chip c-wait">' + (c === 'cut' ? T('imp_do_cut', { amt: baht(x.used) }) : T('imp_do_amt', { a: baht(x.ex.amount), b: baht(x.amt) })) + '</span>'; }).join(' ');
+          else st = '<span class="chip c-bad">' + T('imp_noact') + '</span>';
+          return '<tr class="' + cls + '"><td><input type="checkbox" data-isel="' + i + '"' + (x.sel ? ' checked' : '') + (x.kind === 'bad' ? ' disabled' : '') + ' aria-label="' + esc(x.no) + '"></td><td class="num">' + esc(x.no) + '</td><td class="num">' + esc(x.pg) + '</td><td>' + esc(x.title) + '<div class="small muted">' + esc(x.code) + ' · ' + esc(x.fund) + '</div>' + (x.guess && x.kind === 'new' ? '<div class="small" style="color:#9a5b00;margin-top:4px">' + T('imp_lane_guess') + '</div><select data-ilane="' + i + '" aria-label="' + esc(t('imp_lane_guess')) + '">' + x.lanes.map(function (z) { return '<option value="' + z.id + '"' + (z === x.a ? ' selected' : '') + '>' + esc(z.fund) + '</option>'; }).join('') + '</select>' : '') + '</td>' +
+            '<td>' + (x.kind === 'new' ? '<select data-iown="' + i + '" aria-label="' + esc(t('imp_col_owner')) + '">' + uopts.map(function (k) { return '<option value="' + k + '"' + (k === x.owner ? ' selected' : '') + '>' + esc(USERS[k].name) + '</option>'; }).join('') + '</select>' + (x.ownerName && impUid(x.ownerName) !== x.owner ? '<div class="small muted">ในไฟล์: ' + esc(x.ownerName) + '</div>' : '') : x.ex ? esc(USERS[x.ex.owner] ? USERS[x.ex.owner].name : '') : '') + '</td>' +
+            '<td class="n">' + baht(x.amt) + '</td><td class="n">' + (x.used != null ? baht(x.used) : '<span class="muted">—</span>') + '</td><td>' + st + '</td></tr>';
+        }).join('') + '</tbody></table></div>' : '<div class="empty">' + T('imp_nothing') + '</div>') +
+      '<div class="row" style="margin-top:12px;gap:10px;align-items:center"><button type="button" class="primary" id="impGo"' + (I.busy ? ' disabled' : '') + '>' + T('imp_go', { n: act.filter(function (x) { return x.sel && x.kind !== 'bad'; }).length }) + '</button><button type="button" class="sm" id="impCancel">' + T('imp_cancel') + '</button><span class="small muted" id="impMsg">' + (I.busy ? T('imp_busy') : '') + '</span></div></section>';
+  }
+  $('view').innerHTML = h; bindImp();
+}
+function impBuild(x, id, by, at) {
+  var hire = /จ้าง/.test(x.work) || /^จัดจ้าง/.test(x.title);
+  var r = { id: id, owner: x.owner, type: 'use', kind: 'proc', svcKind: '', act: x.a.id, actNo: x.actNo || 1, form: '01', insp: [], docNo: x.pg, buyHire: hire ? 'จัดจ้าง' : 'จัดซื้อ', actDate: '', place: '', title: x.title,
+    items: [{ name: x.title, qty: 1, unit: '', price: x.amt }], track: 'bill', reason: '', vendor: '', useDate: '', transfers: [], commit: 'no', useBy: '', helpers: [], amount: x.amt, actual: null, cutAmount: 0,
+    step: 0, status: 'active', log: [], custody: [], photos: [], loan: null, ref: '', note: '', created: at, legacy: true, paper: true, dbNo: x.no, pgNo: x.no.split('/')[0],
+    imported: { no: x.no, pg: x.pg, date: String(x.date || ''), at: Date.now(), by: by } };
+  r.consents = buildConsents(r);
+  complete(r, by, at, 'lg_imp', { name: USERS[by].name, no: x.no });
+  if (x.st === 'cancel') { r.status = 'rejected'; r.note = t('lg_imp_cancel'); r.log.push({ step: r.step, at: at, by: by, k: 'lg_imp_cancel', v: {} }); return r; }
+  impWalk(r, x.st, by, at, x.used);
+  return r;
+}
+function impWalk(r, st, by, at, used) {
+  var tgt = st === 'done' ? '' : st === 'supply' ? 'inspect_doc' : st, g = 0;
+  if (tgt && steps(r).every(function (s) { return s.k !== tgt; })) tgt = 'cut';
+  while (r.status === 'active' && (!tgt || cur(r).k !== tgt) && g++ < 40) {
+    var c = cur(r);
+    if (c.k === 'consent') Object.keys(r.consents || {}).forEach(function (k) { r.consents[k] = true; });
+    if (c.k === 'buy' || c.k === 'evid') r.actual = used != null ? used : r.amount;
+    if (c.k === 'cut') r.cutAmount = used != null ? used : (r.actual || r.amount);
+    complete(r, by, at, 'lg_legacy', { name: USERS[by].name });
+  }
+  (r.custody || []).forEach(function (c) { if (!c.by) { c.by = by; c.byAt = at; c.how = 'manual'; } });
+}
+function bindImp() {
+  var I = S.imp || {};
+  var f = $('impFile'); if (f) f.onchange = function () {
+    var fl = f.files && f.files[0]; if (!fl) return; $('impMsg').textContent = t('imp_reading');
+    var rd = new FileReader(); rd.onload = function () { impParse(new Uint8Array(rd.result)).then(function (rows) { S.imp = { plan: impPlan(rows) }; vImp(); }, function (e) { S.imp = { msg: t('imp_bad', { msg: e.message || e }) }; vImp(); }); }; rd.readAsArrayBuffer(fl);
+  };
+  var wb = $('wipeBtn'); if (wb) wb.onclick = function () {
+    var v = $('wipeIn').value.trim(); if (v !== 'ล้างข้อมูล') { toast('wipe_type'); $('wipeIn').focus(); return; }
+    if (!IMP_API) { toast('imp_offline'); return; }
+    wb.disabled = true; IMP_API.wipe(v).then(function (d) { toast('wipe_done', d); setTimeout(function () { location.reload(); }, 1500); }, function () { wb.disabled = false; });
+  };
+  var q = function (s, fn) { [].forEach.call(document.querySelectorAll(s), fn); };
+  if (I.plan) {
+    var R = I.plan.rows;
+    q('[data-isel]', function (c) { c.onchange = function () { R[+c.dataset.isel].sel = c.checked; vImp(); }; });
+    q('[data-ist]', function (c) { c.onchange = function () { R[+c.dataset.ist].st = c.value; }; });
+    q('[data-ilane]', function (c) { c.onchange = function () { var x = R[+c.dataset.ilane]; x.a = x.lanes.filter(function (z) { return z.id === c.value; })[0] || x.a; }; });
+    q('[data-iown]', function (c) { c.onchange = function () { R[+c.dataset.iown].owner = c.value; }; });
+    ['impLoan', 'impVch'].forEach(function (k) { var e = $(k); if (e) e.oninput = function () { I[k === 'impLoan' ? 'loan' : 'vch'] = e.value.trim(); }; });
+  }
+  if ($('impCancel')) $('impCancel').onclick = function () { S.imp = {}; vImp(); };
+  if ($('impAgain')) $('impAgain').onclick = function () { S.imp = {}; vImp(); };
+  if ($('impAll')) $('impAll').onclick = function () { S.imp = {}; S.tab = 'all'; S.filter = 'all'; render(); };
+  if ($('impGo')) $('impGo').onclick = function () { impRun(); };
+}
+function impRun() {
+  var I = S.imp, R = I.plan.rows, by = S.u.id;
+  if (!IMP_API) { toast('imp_offline'); return; }
+  var add = R.filter(function (x) { return x.sel && x.kind === 'new'; }), chg = R.filter(function (x) { return x.sel && x.kind === 'chg'; });
+  I.busy = true; vImp();
+  var fin = {}; if (I.loan != null && I.loan !== '') fin.loan = I.loan; if (I.vch != null && I.vch !== '') fin.vch = I.vch;
+  var dbRows = add.filter(function (x) { return x.st !== 'cancel'; }).map(function (x) { return x.raw.map(function (c, i) { return i === 0 ? x.no : c; }); });
+  var p = Promise.resolve();
+  if (Object.keys(fin).length) p = p.then(function () { return IMP_API.setCounters(fin); });
+  if (dbRows.length) p = p.then(function () { return IMP_API.dbImport(dbRows); });
+  p.then(function () { return add.length ? IMP_API.ids(add.length) : []; }).then(function (ids) {
+    add.forEach(function (x, i) { var at = thDate(x.date) || Date.now(); var r = impBuild(x, String(ids[i]), by, at); REQS.push(r); });
+    var jobs = [];
+    chg.forEach(function (x) {
+      var r = x.ex, what = [];
+      if (x.chg.indexOf('amt') >= 0) { what.push(t('imp_do_amt', { a: baht(r.amount), b: baht(x.amt) })); r.amount = x.amt; r.items = [{ name: r.title, qty: 1, unit: '', price: x.amt }]; jobs.push({ no: x.no, g: x.amt }); }
+      if (x.chg.indexOf('cut') >= 0) { what.push(t('imp_do_cut', { amt: baht(x.used) })); impWalk(r, 'done', by, Date.now(), x.used); jobs.push({ no: x.no, o: x.used }); }
+      r.log.push({ step: r.step, at: Date.now(), by: by, k: 'lg_imp_upd', v: { name: USERS[by].name, what: what.join(' · ') } });
+    });
+    var q2 = Promise.resolve(); jobs.forEach(function (j) { q2 = q2.then(function () { return IMP_API.dbPatch(j); }); });
+    IMP_API.save();
+    return q2.then(function () { S.imp = { result: { a: add.length, b: chg.length } }; vImp(); });
+  }).catch(function (e) { I.busy = false; vImp(); toast('imp_bad', { msg: (e && e.message) || e }); });
 }
 function trSum(r) { return (r.transfers || []).reduce(function (x, tr) { return x + tr.amount; }, 0); }
 function needsConsent(r) { return (r.transfers || []).some(function (tr) { return srcOwner(tr) !== r.owner; }); }
@@ -517,7 +767,7 @@ function trackChip(r) {
   if (r.type === 'carry') return '<span class="chip c-info">' + T('chip_carry') + '</span>';
   return (r.paper ? '<span class="chip c-wait">' + T('chip_paper') + '</span> ' : '') + (r.hand ? '<span class="chip c-mute">' + T('chip_hand') + '</span>' : r.track === 'loan' ? '<span class="chip c-info">' + T('track_loan') + '</span>' : '<span class="chip c-mute">' + T('track_bill') + '</span>') + (trSum(r) ? ' <span class="chip c-wait">' + T('chip_transfer') + '</span>' : '') + (r.itemOver ? ' <span class="chip c-wait">เกินงบรายการ</span>' : '');
 }
-function reqNo(r) { return r.id + '/2570'; }
+function reqNo(r) { return r.dbNo ? String(r.dbNo) : t('no_wait') + ' · ' + r.id; }
 function holderView(r) { var c = r.status === 'active' && !pending(r) ? cur(r) : null; return c && c.online && c.role !== 'teacher' ? c.role : holderRole(r); }
 function holderRole(r) { if (r.status === 'done') return null; var last = r.custody[r.custody.length - 1]; return last ? last.to : 'teacher'; }
 function logText(l) { return l.k ? T(l.k, l.v) : ''; }
@@ -667,11 +917,11 @@ var SVC_KINDS = ['ค่าตอบแทนวิทยากร', 'ค่า�
 var TABS = {
   teacher: ['board', 'dash', 'mine', 'budget', 'new'], plan: ['queue', 'all', 'paper', 'recur', 'dash', 'register', 'overview'], supply: ['queue', 'all', 'dash', 'register', 'overview'], finance: ['queue', 'all', 'recur', 'loans', 'tax', 'dash', 'register', 'overview'], director: ['dash', 'overview', 'all', 'register']
 };
-var TABKEY = { tax: 'menu_tax', loans: 'menu_loans', recur: 'menu_recur', paper: 'menu_paper', users: 'menu_users', dash: 'menu_dash', board: 'menu_board', site: 'menu_site', mine: 'menu_mine', budget: 'menu_budget', new: 'menu_new', queue: 'menu_queue', all: 'menu_all', overview: 'menu_overview', register: 'menu_register' };
+var TABKEY = { imp: 'menu_imp', tax: 'menu_tax', loans: 'menu_loans', recur: 'menu_recur', paper: 'menu_paper', users: 'menu_users', dash: 'menu_dash', board: 'menu_board', site: 'menu_site', mine: 'menu_mine', budget: 'menu_budget', new: 'menu_new', queue: 'menu_queue', all: 'menu_all', overview: 'menu_overview', register: 'menu_register' };
 function fillWho() { $('who').innerHTML = '<option value="">' + esc(t('who_none')) + '</option>' + Object.keys(USERS).map(function (k) { return '<option value="' + k + '">' + esc(USERS[k].short) + '</option>'; }).join(''); $('who').value = S.u ? S.u.id : ''; }
 fillWho();
 $('who').onchange = function () { if (!this.value) return logout(); signIn(USERS[this.value], true); };
-function tabsFor(u) { return TABS[u.role].concat(u.admin ? ['users', 'site'] : []); }
+function tabsFor(u) { return TABS[u.role].concat(u.admin ? ['users', 'site', 'imp'] : []); }
 function signIn(u, quiet) {
   if (u.roles) u.role = S.lgGroup === 'teacher' && !quiet && u.roles.indexOf('teacher') >= 0 ? 'teacher' : u.roles[0];
   u.lastLogin = Date.now(); S.u = u; S.tab = null; S.open = null; S.doc = null; S.draft = null; S.view = 'home'; S.hmq = null; if (!u.admin) endEdit(); $('who').value = u.id;
@@ -722,7 +972,7 @@ function heroArt() {
 function slideHtml(src) { return src ? '<img src="' + src + '" alt="">' : heroArt(); }
 /* ตราโรงเรียน: ถ้ามีไฟล์ assets/logo.png บน GitHub จะใช้ไฟล์นั้นก่อน (ขึ้นทันที) ถ้าไม่มีค่อยใช้ตราที่ตั้งในระบบ แล้วจึงใช้ตราตัวอย่าง */
 function logoFb() { return SITE.logo ? '<img src="' + SITE.logo + '" alt="' + esc(t('school_name')) + '">' : crest(); }
-function logoHtml() { return '<img src="assets/logo.png" alt="' + esc(t('school_name')) + '" onerror="this.onerror=null;this.outerHTML=logoFb()">'; }
+window.logoFb = logoFb; function logoHtml() { return '<img src="assets/logo.png" alt="' + esc(t('school_name')) + '" onerror="this.onerror=null;this.outerHTML=logoFb()">'; }
 var HI = {
   mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>',
   phone: '<svg viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg>',
@@ -744,15 +994,15 @@ function siteHead() {
     (S.u.admin ? '<button type="button" class="hbtn" id="editToggle"' + (S.edit ? ' style="background:var(--bar-hold);border-color:var(--bar-hold);color:#1C1406;font-weight:600"' : '') + '>' + (S.edit ? 'ออกจากโหมดแก้ไข' : T('edit_btn')) + '</button>' : '') + '<button type="button" class="hbtn" data-prof>ข้อมูลของฉัน</button><button type="button" class="hbtn" data-chpin>เปลี่ยน PIN</button><button type="button" class="hbtn" data-logout>' + T('btn_logout') + '</button></div>' : '';
   $('siteRow').innerHTML = name + me;
 }
-function shrinkImg(file, max, cb) {
+function shrinkFile(file, max, cb) {
   var rd = new FileReader();
   rd.onload = function () { var im = new Image(); im.onload = function () { var k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); cb(max > 600 ? c.toDataURL('image/jpeg', 0.86) : c.toDataURL('image/png')); }; im.src = rd.result; };
   rd.readAsDataURL(file);
 }
 $('imgFile').onchange = function () {
   var f = this.files[0], tg = S.imgTarget; this.value = ''; if (!f || !tg) return;
-  shrinkImg(f, tg === 'logo' ? 360 : 1800, function (u) {
-    if (tg === 'logo') SITE.logo = u; else if (tg === 'loginbg') SITE.loginBg = u; else if (tg === 'slide:new') SITE.slides.push(u); else SITE.slides[+tg.split(':')[1]] = u;
+  shrinkFile(f, tg === 'logo' ? 360 : 1800, function (u) {
+    if (tg === 'logo') SITE.logo = u; else if (tg === 'loginbg') SITE.loginBg = u; else if (tg === 'slide:new') SITE.slides.push(u); else if (/^news:/.test(tg)) { var nx = SITE.news[+tg.split(':')[1]]; if (nx) { nx.img = u; nx.pm = 'img'; } } else SITE.slides[+tg.split(':')[1]] = u;
     var ok = saveSite(); render(); toast(ok ? 't_img' : 't_store_fail');
   });
 };
@@ -910,7 +1160,7 @@ function hmPage(pg) {
   var head = function (title, sub) { return '<div class="hmpghead"><div class="wrap"><div class="crumb"><button type="button" data-hm="home">' + T('hm_crumb') + '</button><span aria-hidden="true">›</span><span>' + title + '</span></div><h1>' + title + '</h1><p>' + sub + '</p></div></div>'; };
   if (pg === 'flow') return flowPage(head);
   if (pg === 'news') return '<section class="hmpg">' + head(T('hm_pg_news'), T('hm_pg_news_sub')) + '<div class="wrap hmpgbody"><div class="nlist2">' +
-    (SITE.news.length ? SITE.news.map(function (x, i) { return '<div class="it"><span class="dt">' + esc(x.date || '-') + '</span><span class="tt">' + esc(x.title) + (i === 0 ? '<span class="new">' + T('hm_new_badge') + '</span>' : '') + '</span></div>'; }).join('') : '<div class="empty">' + T('hm_no_news') + '</div>') + '</div></div></section>';
+    newsBody() + '</div></div></section>';
   var KC = { PDF: '#D93A2B', DOCX: '#2B63D9', XLSX: '#1F9254', LINK: '#7C5CF0', GEN: '#1F5FBF' };
   return '<section class="hmpg">' + head(T('hm_sub5'), T('hm_pg_forms_sub')) + '<div class="wrap hmpgbody"><div class="fgrid">' +
     (SITE.forms.length ? SITE.forms.map(function (f, i) { var k = fileKind(f); return '<div class="fcard"><div class="top"><span class="fi" style="--c:' + (KC[k] || '#5A6B8F') + '" aria-hidden="true">' + esc(k === 'GEN' ? 'A4' : k) + '</span><span style="min-width:0">' + (f.code ? '<span class="code">' + esc(f.code) + '</span>' : '') + '<b>' + esc(f.title) + '</b>' + (f.gen ? '<span class="code">' + T('fm_print') + '</span>' : '') + '</span></div>' + (f.gen ? '<div>' + docIcons('blank', f.gen, true) + '</div>' : '<button type="button" class="sm" data-form="' + i + '">' + T(k === 'LINK' ? 'hm_open' : 'hm_dl') + '</button>') + '</div>'; }).join('') : '<div class="empty">' + T('hm_no_forms') + '</div>') + '</div></div></section>';
@@ -1249,7 +1499,7 @@ function ltBind() {
     window.loaderSave(LTSEL).then(function () { b.disabled = false; m.textContent = '✓ บันทึกแล้ว ผู้ใช้จะเห็นธีมใหม่เมื่อเปิดเว็บครั้งถัดไป'; }, function (e) { b.disabled = false; m.textContent = 'บันทึกไม่สำเร็จ: ' + (e && e.message || e) + ' (ถ้าขึ้นว่าไม่รู้จักคำสั่ง ให้ Deploy Apps Script เป็นเวอร์ชันใหม่)'; });
   };
 }
-function vSite() { vSite0(); if (S.u && S.u.admin && $('view')) { $('view').insertAdjacentHTML('beforeend', finOwnCard()); bindFinOwn(); } }
+function vSite() { vSite0(); bindNews(); if (S.u && S.u.admin && $('view')) { $('view').insertAdjacentHTML('beforeend', finOwnCard()); bindFinOwn(); } }
 function vSite0() {
   var sl = SITE.slides;
   $('view').innerHTML = '<div class="row between"><div><h2>' + T('menu_site') + '</h2><div class="muted small" style="margin-top:4px">' + T('sa_sub') + '</div></div><div class="row"><button type="button" data-home>' + T('sa_view_home') + '</button><button type="button" id="saLogin">' + T('sa_view_login') + '</button></div></div>' +
@@ -1274,7 +1524,7 @@ function vSite0() {
     '<div class="row" style="margin-top:10px"><button type="button" class="primary" data-img="loginbg">' + T('sa_loginbg_up') + '</button>' + (SITE.loginBg ? '<button type="button" id="lbgReset">' + T('sa_loginbg_reset') + '</button>' : '') + '</div></section>' +
     '<section class="card"><h3>' + T('sa_logo') + '</h3><div class="row" style="margin-top:10px;gap:16px"><span class="logo" style="width:96px;height:96px;border:1px solid var(--line)">' + logoHtml() + '</span><div class="stack" style="gap:8px"><div class="small muted">' + T('sa_logo_hint') + '</div><div class="row"><button type="button" class="primary" data-img="logo">' + T('sa_logo_up') + '</button>' + (SITE.logo ? '<button type="button" id="logoReset">' + T('sa_logo_reset') + '</button>' : '') + '</div></div></div></section>' +
     '<section class="card"><h3>' + T('sa_news') + '</h3><div class="small muted" style="margin-top:4px">' + T('sa_news_hint') + '</div>' +
-    SITE.news.map(function (x, i) { return '<div class="newsrow"><input data-nd="' + i + '" value="' + esc(x.date) + '" aria-label="' + esc(t('sa_date')) + '" placeholder="' + esc(t('sa_date')) + '"><input data-nt="' + i + '" value="' + esc(x.title) + '" aria-label="' + esc(t('sa_news_title')) + '" placeholder="' + esc(t('sa_news_title')) + '"><button type="button" class="sm danger" data-ndel="' + i + '">' + T('sa_del') + '</button></div>'; }).join('') +
+    SITE.news.map(newsRowHtml).join('') +
     '<button type="button" class="sm" id="newsAdd" style="margin-top:10px">' + T('sa_news_add') + '</button></section></div></div>' +
     ltCard() +
     '<section class="card" style="margin-top:18px"><h3>' + T('sa_forms') + '</h3><div class="small muted" style="margin-top:4px">' + T('sa_forms_hint') + '</div>' +
@@ -1395,7 +1645,7 @@ function render() {
     return '<button type="button" data-tab="' + k + '" class="' + (S.tab === k && !S.open && !S.doc ? 'on' : '') + '">' + T(TABKEY[k]) + b + '</button>';
   }).join('') + '</span>';
   if (S.doc && S.doc.type !== 'project' && S.u && (restricted(req(S.doc.id), S.u) || lenderOnly(req(S.doc.id), S.u))) { S.open = S.doc.id; S.doc = null; }
-  if (S.doc) vDoc(); else if (S.open) { vDetail(req(S.open)); delBox(req(S.open)); } else ({ mine: vMine, budget: vBudget, new: vNew, queue: vQueue, all: vAll, overview: vOverview, loans: vLoans, tax: vTax, carryin: function () { return window.vCarryin && window.vCarryin(); }, register: vRegister, paper: vPaper, recur: vRecur, site: vSite, board: vBoard, dash: vDash, users: vUsers })[S.tab]();
+  if (S.doc) vDoc(); else if (S.open) { vDetail(req(S.open)); delBox(req(S.open)); } else ({ mine: vMine, budget: vBudget, new: vNew, queue: vQueue, all: vAll, overview: vOverview, loans: vLoans, tax: vTax, carryin: function () { return window.vCarryin && window.vCarryin(); }, register: vRegister, paper: vPaper, recur: vRecur, site: vSite, board: vBoard, dash: vDash, users: vUsers, imp: vImp })[S.tab]();
   $('chgCount').textContent = Object.keys(DEF).filter(function (k) { return L[k] !== DEF[k]; }).length;
 }
 document.addEventListener('click', function (e) {
@@ -1505,7 +1755,7 @@ function vBoard() {
     if (f === 'help' && !isHelper(r, u)) return false;
     if (f === 'late' && waitDays(r) < 7) return false;
     if (S.bp && act(r.act).project !== S.bp) return false;
-    if (q && (reqNo(r) + ' ' + r.title + ' ' + USERS[r.owner].name + ' ' + act(r.act).name).toLowerCase().indexOf(q) < 0) return false;
+    if (q && (reqNo(r) + ' ' + r.id + ' ' + r.title + ' ' + USERS[r.owner].name + ' ' + act(r.act).name).toLowerCase().indexOf(q) < 0) return false;
     return true;
   }).sort(function (a, b) { return (needsMe(b, u) - needsMe(a, u)) || (f === 'done' ? b.created - a.created : waitDays(b) - waitDays(a)); });
   $('view').innerHTML = '<div class="row between"><div><h2>' + T('bd_title') + '</h2><div class="muted small" style="margin-top:4px">' + T('bd_sub') + '</div></div><button class="primary" type="button" data-tab="new">' + T('menu_new') + '</button></div>' + todoCard() +
@@ -2022,7 +2272,7 @@ function vAll() {
     if (f === 'returned' && r.status !== 'returned' && r.status !== 'rejected') return false;
     if (f === 'done' && r.status !== 'done') return false;
     if (f === 'lost' && !pending(r)) return false;
-    if (q && (r.title + USERS[r.owner].name + reqNo(r)).indexOf(q) < 0) return false;
+    if (q && (r.title + USERS[r.owner].name + reqNo(r) + ' ' + r.id + ' ' + (r.docNo || '')).indexOf(q) < 0) return false;
     return true;
   }).sort(function (a, b) { return f === 'done' ? doneAt(b) - doneAt(a) : b.created - a.created; });
   var nPend = REQS.filter(pending).length;
@@ -2031,7 +2281,7 @@ function vAll() {
     (list.length ? '<div class="table"><table><thead><tr><th>' + T('no_label') + '</th><th>' + T('col_title') + '</th><th>' + T('role_teacher') + '</th><th class="n">' + T('col_amount') + '</th><th>' + T('col_step') + '</th><th>' + T('col_holder') + '</th><th>' + (f === 'done' ? 'เสร็จเมื่อ' : T('col_wait')) + '</th></tr></thead><tbody>' +
       list.map(function (r) {
         var p = pending(r), h = holderView(r);
-        return '<tr class="click" data-open="' + r.id + '"><td class="num">' + reqNo(r) + '</td><td>' + esc(r.title) + '<div>' + trackChip(r) + '</div></td><td class="small">' + esc(USERS[r.owner].name) + '</td><td class="n">' + baht(r.actual || r.amount) + '</td>' +
+        return '<tr class="click" data-open="' + r.id + '"><td class="num">' + noCell(r) + '</td><td>' + esc(r.title) + '<div>' + trackChip(r) + '</div></td><td class="small">' + esc(USERS[r.owner].name) + '</td><td class="n">' + baht(r.actual || r.amount) + '</td>' +
           '<td class="small" style="min-width:250px">' + (r.status === 'active' ? T('s_' + cur(r).s) : statusLine(r)) + miniHtml(r) + '</td>' +
           '<td class="small">' + (r.status === 'done' ? '<span class="muted">' + T('holder_closed') + '</span>' : p ? '<span style="color:var(--wait)">' + T('holder_moving', { to: t('role_' + p.to) }) + '</span>' : (h === 'teacher' ? esc(USERS[r.owner].name) : roleT(h))) + '</td><td>' + (r.status === 'done' ? '<span class="small">' + d8(doneAt(r)) + '</span>' : ageChip(r)) + '</td></tr>';
       }).join('') + '</tbody></table></div>' : '<div class="card empty">' + T('all_empty') + '</div>');
@@ -2415,7 +2665,7 @@ function actionPanel0(r, u) {
     return '<section class="card"><div class="muted small">' + T('wait_for') + '</div><div style="font-weight:600">' + (p2 ? T('wait_receive', { who: holderTxt(p2.to, r) }) : s.role === 'source' ? T('wait_consent', { names: Object.keys(r.consents).filter(function (o) { return r.consents[o] === null; }).map(function (o) { return USERS[o].name; }).join(', ') }) : (s.role === 'teacher' ? esc(USERS[r.owner].name) : roleT(s.role)) + ' · ' + T('s_' + s.s)) + '</div>' + (isTeam(r, u) ? '<div class="small muted" style="margin-top:4px">' + T(s.role === 'teacher' && isHelper(r, u) && !helperMay(r) ? 'hp_cannot' : 'wait_nothing') + '</div>' : (u.role === 'teacher' ? '<div class="note" style="margin:8px 0 0">' + T('view_only') + '</div>' : '')) + '</section>';
   }
   var k = cur(r).k, a = act(r.act), st = stats(a), title = 's_' + cur(r).s;
-  if (STAFFDOCS[k]) { var boxS = box; box = function (tk, body, tv) { return boxS(tk, (cur(r).role === 'finance' ? signBox(r, k) : '') + sdList(r, k) + numBlock(r, k) + (k === 'pay' ? payOpts(r) : '') + body, tv); }; }
+  if (STAFFDOCS[k]) { var boxS = box; box = function (tk, body, tv) { return boxS(tk, (cur(r).role === 'finance' ? signBox(r, k) + (k === 'pay' && r.track === 'loan' ? '<div style="margin:0 0 12px">' + finNoBox(r, 'paymemo') + '</div>' : k === 'rpay' ? '<div style="margin:0 0 12px">' + finNoBox(r, 'recurmemo') + '</div>' : '') : '') + sdList(r, k) + numBlock(r, k) + (k === 'pay' ? payOpts(r) : '') + body, tv); }; }
   if (cur(r).role === 'teacher' && r.owner !== u.id && !r.paper) { var box0 = box; box = function (tk, body, tv) { return box0(tk, '<div class="note" style="margin:6px 0 10px">' + T('hp_acting', { owner: USERS[r.owner].name }) + '</div>' + body, tv); }; }
   var sw = '<div class="small muted">' + T('track_switch_lbl') + '</div><div class="seg" style="margin:4px 0"><button type="button" data-a="track-bill" class="' + (r.track === 'bill' ? 'on' : '') + '">' + T('f_track_bill') + '</button><button type="button" data-a="track-loan" class="' + (r.track === 'loan' ? 'on' : '') + '">' + T('f_track_loan') + '</button></div><div class="small muted" style="margin-bottom:12px">' + T('track_switch_hint') + '</div>';
   if (r.type !== 'use' || r.hand) sw = '';
@@ -2423,7 +2673,7 @@ function actionPanel0(r, u) {
     btn('primary', 'consent-ok', 'btn_consent_ok') + '<label for="aNote">' + T('f_consent_note') + '</label><textarea id="aNote" rows="2"></textarea><div style="margin-top:8px">' + btn('danger', 'consent-no', 'btn_consent_no') + '</div>');
   if (k === 'apply') return box(title, txt('a_apply_text') + '<div class="table" style="margin:4px 0 12px"><table><tbody>' + r.transfers.map(function (x) { return '<tr><td>' + esc(srcLabel(x, 1)) + ' → ' + esc(pjCode(proj(a.project)) + ' ' + proj(a.project).name + (r.offPlan ? ' (' + r.offAct + ')' : ' (' + a.fund + ')')) + '</td><td class="n">' + baht(x.amount) + '</td></tr>'; }).join('') + '</tbody></table></div>' + btn('primary', 'ok', 'btn_apply'));
   if (k === 'carry_rec') return box(title, txt('a_carry_text', { amount: baht(r.amount), fund: a.fund, act: pjCode(proj(a.project)) + ' ' + proj(a.project).name }) + btn('primary', 'ok', 'btn_carry_rec'));
-  if (k === 'plan_check') return box(title, sw + txt('a_plan_check_text') + (r.type === 'use' ? '<label for="aSup">เจ้าหน้าที่พัสดุกลุ่มบริหาร (ลงนามใน ผง. 01)</label><select id="aSup" style="max-width:100%;width:320px;margin-bottom:10px"><option value="">เว้นว่างไว้ลงนามเอง</option>' + SUPPLY_LIST.map(function (nm) { return '<option value="' + esc(nm) + '"' + (pgSup(r) === nm ? ' selected' : '') + '>' + esc(supLabel(nm)) + '</option>'; }).join('') + '</select><label for="aSupTxt" style="font-weight:400">หรือพิมพ์ชื่อเจ้าหน้าที่พัสดุเอง (ถ้าไม่มีในรายการ)</label><input id="aSupTxt" value="' + esc(SUPPLY_LIST.indexOf(pgSup(r)) >= 0 ? '' : pgSup(r)) + '" placeholder="เช่น นางสาว… " style="max-width:100%;width:320px;margin-bottom:6px"><div style="margin-bottom:10px"><button type="button" class="sm" data-a="sup-add">' + T('btn_sup_add') + '</button></div>' + (SUPPLY_X.length ? '<div class="small muted" style="margin:0 0 10px">' + T('sup_added_lbl') + ' ' + SUPPLY_X.map(function (nm, i) { return '<span class="chip c-mute" style="margin:2px 4px 2px 0">' + esc(nm) + ' <button type="button" class="link" data-a="sup-del" data-n="' + i + '" aria-label="ลบ">×</button></span>'; }).join('') + '</div>' : '') : '') + (r.type === 'use' ? '<label for="aPgNo">เลขที่ ผง. 01 <span class="muted small" style="font-weight:400">· ใช้เลขเดียวกับบันทึกข้อความ แก้ไขได้</span></label><input id="aPgNo" value="' + esc(pgNo(r)) + '" style="max-width:100%;width:200px;margin-bottom:10px" inputmode="numeric">' : '') + (r.type === 'use' ? '<label for="aLane">' + T('lane_lbl') + '</label><select id="aLane" style="max-width:100%;width:320px;margin-bottom:10px"><option value="ok"' + (r.lane !== 'no' ? ' selected' : '') + '>' + t('lane_ok') + '</option><option value="no"' + (r.lane === 'no' ? ' selected' : '') + '>' + t('lane_no') + '</option></select>' : '') + (r.type === 'use' && r.kind !== 'svc' ? '<label style="font-weight:400;display:flex;gap:8px;align-items:flex-start;margin:0 0 10px"><input type="checkbox" id="aVat" style="width:auto;flex:none;margin-top:4px"' + (r.vat ? ' checked' : '') + '><span style="flex:1 1 auto;min-width:0">ร้านค้าคิดภาษีมูลค่าเพิ่ม 7% (แยกยอดก่อนภาษีและภาษีในรายละเอียดแนบท้าย)</span></label>' : '') + btn('primary', 'ok', 'btn_plan_ok') + '<label for="aNote">' + T('f_return_note') + '</label><textarea id="aNote" rows="2"></textarea><div style="margin-top:8px">' + btn('danger', 'back', 'btn_return') + '</div>');
+  if (k === 'plan_check') return box(title, sw + dbNoField(r) + txt('a_plan_check_text') + (r.type === 'use' ? '<label for="aSup">เจ้าหน้าที่พัสดุกลุ่มบริหาร (ลงนามใน ผง. 01)</label><select id="aSup" style="max-width:100%;width:320px;margin-bottom:10px"><option value="">เว้นว่างไว้ลงนามเอง</option>' + SUPPLY_LIST.map(function (nm) { return '<option value="' + esc(nm) + '"' + (pgSup(r) === nm ? ' selected' : '') + '>' + esc(supLabel(nm)) + '</option>'; }).join('') + '</select><label for="aSupTxt" style="font-weight:400">หรือพิมพ์ชื่อเจ้าหน้าที่พัสดุเอง (ถ้าไม่มีในรายการ)</label><input id="aSupTxt" value="' + esc(SUPPLY_LIST.indexOf(pgSup(r)) >= 0 ? '' : pgSup(r)) + '" placeholder="เช่น นางสาว… " style="max-width:100%;width:320px;margin-bottom:6px"><div style="margin-bottom:10px"><button type="button" class="sm" data-a="sup-add">' + T('btn_sup_add') + '</button></div>' + (SUPPLY_X.length ? '<div class="small muted" style="margin:0 0 10px">' + T('sup_added_lbl') + ' ' + SUPPLY_X.map(function (nm, i) { return '<span class="chip c-mute" style="margin:2px 4px 2px 0">' + esc(nm) + ' <button type="button" class="link" data-a="sup-del" data-n="' + i + '" aria-label="ลบ">×</button></span>'; }).join('') + '</div>' : '') : '') + (r.type === 'use' ? '<label for="aPgNo">เลขที่ ผง. 01 <span class="muted small" style="font-weight:400">· ใช้เลขเดียวกับบันทึกข้อความ แก้ไขได้</span></label><input id="aPgNo" value="' + esc(pgNo(r)) + '" style="max-width:100%;width:200px;margin-bottom:10px" inputmode="numeric">' : '') + (r.type === 'use' ? '<label for="aLane">' + T('lane_lbl') + '</label><select id="aLane" style="max-width:100%;width:320px;margin-bottom:10px"><option value="ok"' + (r.lane !== 'no' ? ' selected' : '') + '>' + t('lane_ok') + '</option><option value="no"' + (r.lane === 'no' ? ' selected' : '') + '>' + t('lane_no') + '</option></select>' : '') + (r.type === 'use' && r.kind !== 'svc' ? '<label style="font-weight:400;display:flex;gap:8px;align-items:flex-start;margin:0 0 10px"><input type="checkbox" id="aVat" style="width:auto;flex:none;margin-top:4px"' + (r.vat ? ' checked' : '') + '><span style="flex:1 1 auto;min-width:0">ร้านค้าคิดภาษีมูลค่าเพิ่ม 7% (แยกยอดก่อนภาษีและภาษีในรายละเอียดแนบท้าย)</span></label>' : '') + btn('primary', 'ok', 'btn_plan_ok') + '<label for="aNote">' + T('f_return_note') + '</label><textarea id="aNote" rows="2"></textarea><div style="margin-top:8px">' + btn('danger', 'back', 'btn_return') + '</div>');
   if (k === 'print') return box(title, txt('a_print_text') + '<div class="small" style="font-weight:600">' + T('a_print_list') + '</div><div class="stack small" style="gap:4px;margin:4px 0 12px">' +
     '<span><button type="button" class="link" data-doc="memo" data-id="' + r.id + '">' + T('dset_memo') + '</button>' + docIcons('memo', r.id) + '</span><span><button type="button" class="link" data-doc="project" data-id="' + bookId(a.project, a.id) + '">' + T('dset_project') + '</button>' + docIcons('project', bookId(a.project, a.id)) + '</span>' +
     (r.type === 'use' && r.track === 'loan' ? '<span><button type="button" class="link" data-doc="loan" data-id="' + r.id + '">' + T('dset_loan') + '</button>' + docIcons('loan', r.id) + '</span><span><button type="button" class="link" data-doc="contract" data-id="' + r.id + '">' + T('dset_contract') + '</button>' + docIcons('contract', r.id) + '</span>' : '') + '</div>' + btn('primary', 'ok', 'btn_print_sent') + '<div class="small muted" style="margin-top:8px">' + T('a_print_note') + '</div>');
@@ -2510,6 +2760,7 @@ function bindActions(r) {
           if (k === 'pay') taxFromReq(r);
           if ((k === 'pay' && r.track !== 'loan') || (k === 'rpay' && recurType(r) !== 'wage')) claimNo(r, 'vch');
           var label = t('s_' + cur(r).s);
+          if (k === 'plan_check' && $('aDbNo')) { var dv = dbNoNorm($('aDbNo').value); if (dv === false) return err('e_dbno_fmt'); if (dv && dbNoUsed(dv, r)) return err('e_dbno_dup', { no: dv }); if (dv) r.dbNoWant = dv; else delete r.dbNoWant; }
           if ($('aSigner')) (r.finSigns = r.finSigns || {})[k] = $('aSigner').value;
           complete(r, u.id, now, lk, lv);
           if (r.status === 'done' && r.hand && r.payer) return after('t_hand_sent', { name: USERS[r.payer].name });

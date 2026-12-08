@@ -541,9 +541,13 @@
   var DBBUSY = {};
   function addDb(r) {                         /* เพิ่มแถว DATABASE เบื้องหลัง (เซิร์ฟเวอร์กันซ้ำด้วยรหัสคำขอ จึงลองซ้ำได้) */
     if (!r.dbPend || r.dbNo || DBBUSY[r.id] || !TOKEN) return; DBBUSY[r.id] = 1;
-    call('dbAddRow', { reqId: r.id, row: dbRowOf(r, r.dbPend) }).then(function (d) {
-      delete DBBUSY[r.id]; r.dbNo = d.dbNo; r.pgNo = String(d.dbNo).split('/')[0]; delete r.dbPend; schedSave(); _render(); makeFiles(r);
-    }, function (e) { delete DBBUSY[r.id]; say('เพิ่มแถว DATABASE ไม่สำเร็จ ระบบจะลองใหม่: ' + failMsg(e), 8000); });
+    call('dbAddRow', { reqId: r.id, row: dbRowOf(r, r.dbPend), no: r.dbNoWant || '' }).then(function (d) {
+      delete DBBUSY[r.id]; r.dbNo = d.dbNo; r.pgNo = String(d.dbNo).split('/')[0]; delete r.dbPend; delete r.dbNoWant; schedSave(); _render(); makeFiles(r);
+    }, function (e) {
+      delete DBBUSY[r.id]; var m = failMsg(e);
+      if (r.dbNoWant && /มีอยู่ใน DATABASE แล้ว|รูปแบบ/.test(m)) { say('เลขที่ ' + r.dbNoWant + ' ใช้ไม่ได้ (' + m + ') ระบบจะออกเลขถัดไปให้แทน', 10000); delete r.dbNoWant; schedSave(); setTimeout(function () { addDb(r); }, 500); return; }
+      say('เพิ่มแถว DATABASE ไม่สำเร็จ ระบบจะลองใหม่: ' + m, 8000);
+    });
   }
   function toB64(blob) { return new Promise(function (ok, bad) { var f = new FileReader(); f.onload = function () { ok(String(f.result).split(',')[1]); }; f.onerror = bad; f.readAsDataURL(blob); }); }
   function makeFiles(r) {                     // ทำ PDF + Word ของ ผง.01 แล้วเก็บลง Drive ใส่คอลัมน์ P, Q
@@ -600,6 +604,17 @@
 
   /* ---------------------------------------------------------- เจ้าหน้าที่พัสดุที่เพิ่มเอง */
   saveSup = function () { callB('settingSave', { key: 'เจ้าหน้าที่พัสดุเพิ่มเติม', value: JSON.stringify(SUPPLY_X) }).catch(function (e) { say('บันทึกรายชื่อเจ้าหน้าที่พัสดุไม่สำเร็จ: ' + failMsg(e), 8000); }); };
+
+  /* ---------------------------------------------------------- นำเข้าข้อมูลจากชีตงานแผน (v31) */
+  IMP_API = {
+    counters: function () { var o = {}; ['สัญญายืมเงิน', 'ใบสำคัญจ่าย'].forEach(function (k, i) { var v = COUNTERS[k + '|' + FY]; if (v != null) o[i ? 'vch' : 'loan'] = v; }); return o; },
+    setCounters: function (o) { return callB('setCounters', o).then(function (d) { if (d.loan != null) COUNTERS['สัญญายืมเงิน|' + FY] = d.loan; if (d.vch != null) COUNTERS['ใบสำคัญจ่าย|' + FY] = d.vch; return d; }); },
+    dbImport: function (rows) { return callB('dbImport', { rows: rows }); },
+    dbPatch: function (j) { return call('dbPatch', j); },
+    ids: function (n) { return callB('newReqIds', { n: n }); },
+    wipe: function (c) { return callB('wipeTest', { confirm: c }).catch(function (e) { say('ล้างข้อมูลไม่สำเร็จ: ' + failMsg(e), 8000); throw e; }); },
+    save: function () { schedSave(); }
+  };
 
   /* ---------------------------------------------------------- ผู้ทำจ่ายตามแหล่งเงิน (แอดมินตั้งในหน้า ตั้งค่าหน้าเว็บ) */
   saveFinOwn = function (done) { callB('settingSave', { key: 'ผู้ทำจ่ายตามแหล่งเงิน', value: JSON.stringify(FIN_OWN) }).then(function () { if (done) done(true); }).catch(function (e) { say('บันทึกผู้ทำจ่ายตามแหล่งเงินไม่สำเร็จ: ' + failMsg(e), 8000); if (done) done(false); }); };
