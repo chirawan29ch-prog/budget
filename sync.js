@@ -407,7 +407,8 @@
     ps.forEach(function (u) { up = up.then(function () { return putAtt(u, r.id); }); });
     return up.then(function () {
       var js = ser(r); var copy = JSON.parse(js);
-      return call('saveRequest', { req: copy, baseVersion: VER[r.id] || 0 }).then(function (d) {
+      var rc = typeof reqCols === 'function' ? reqCols(r) : {};
+      return call('saveRequest', { req: copy, baseVersion: VER[r.id] || 0, pc: rc.pc || '', al: rc.al || '' }).then(function (d) {
         if (d.conflict) { takeServer(r, d); return; }
         VER[r.id] = d.version; SNAP[r.id] = js;
       }, function (e) { if (/ถูกลบ/.test(failMsg(e))) { dropReq(r.id); say('เรื่อง ' + r.id + ' ถูกลบโดยผู้ดูแลระบบแล้ว', 8000); _render(); return; } throw e; });
@@ -613,7 +614,22 @@
     dbPatch: function (j) { return call('dbPatch', j); },
     ids: function (n) { return callB('newReqIds', { n: n }); },
     wipe: function (c) { return callB('wipeTest', { confirm: c }).catch(function (e) { say('ล้างข้อมูลไม่สำเร็จ: ' + failMsg(e), 8000); throw e; }); },
-    save: function () { schedSave(); }
+    save: function () { schedSave(); },
+    saveBatch: function (list, prog) {        /* บันทึกคำขอที่นำเข้าเป็นชุด ๆ ละ 15 เรื่อง (ไม่รอทีละเรื่อง) */
+      list.forEach(function (r) { SNAP[r.id] = ser(r); });
+      var i = 0;
+      var chunk = function () {
+        if (i >= list.length) return Promise.resolve();
+        var part = list.slice(i, i + 15);
+        var cols = {}; part.forEach(function (r) { cols[r.id] = typeof reqCols === 'function' ? reqCols(r) : {}; });
+        return call('saveRequestsNew', { reqs: part.map(function (r) { return JSON.parse(ser(r)); }), cols: cols }).then(function (d) {
+          part.forEach(function (r) { VER[r.id] = (d.versions || {})[r.id] || VER[r.id] || 1; }); i += part.length; if (prog) prog(i, list.length); return chunk();
+        });
+      };
+      return chunk().catch(function (e) { list.slice(i).forEach(function (r) { delete SNAP[r.id]; }); schedSave(); throw e; });
+    },
+    pending: function () { return dirtyList().length; },
+    fillCols: function () { var cols = {}; REQS.forEach(function (r) { cols[r.id] = reqCols(r); }); return call('fillReqCols', { cols: cols }); }
   };
 
   /* ---------------------------------------------------------- ผู้ทำจ่ายตามแหล่งเงิน (แอดมินตั้งในหน้า ตั้งค่าหน้าเว็บ) */

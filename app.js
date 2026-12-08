@@ -45,7 +45,7 @@ var DEF = {
   imp_col_no: 'เลขที่', imp_col_pg: 'ผง.01', imp_col_title: 'เรื่อง', imp_col_owner: 'ผู้ขอ', imp_col_amt: 'ยอดขอ', imp_col_used: 'ใช้จริง', imp_col_st: 'สถานะในระบบ', imp_col_do: 'จะทำอะไร',
   imp_st_done: 'เสร็จสิ้น (การเงินจ่ายแล้ว)', imp_st_pay: 'รอการเงินเบิกจ่าย', imp_st_dir1: 'รอ ผอ. อนุมัติ', imp_st_buy: 'ครูกำลังจัดซื้อ/จัดจ้าง', imp_st_supply: 'พัสดุตรวจรับ/จัดทำเอกสาร', imp_st_cut: 'รองานแผนตัดยอดงบ', imp_st_cancel: 'ยกเลิก (ไม่หักงบ)',
   imp_noact: 'ไม่พบโครงการนี้ในระบบ — นำเข้าไม่ได้', imp_lane_guess: 'แหล่งเงินในไฟล์ไม่มีในเล่มแผนของระบบ — เลือกแหล่งเงินที่จะหักงบ:', imp_do_cut: 'ตัดยอด {amt} → เสร็จสิ้น', imp_do_amt: 'แก้ยอดขอ {a} → {b}', imp_do_new: 'เพิ่มใหม่',
-  imp_go: 'นำเข้า {n} รายการ', imp_cancel: 'ยกเลิก', imp_busy: 'กำลังนำเข้า… อย่าปิดหน้านี้', imp_done: 'นำเข้าเสร็จ: เพิ่ม {a} เรื่อง · อัปเดต {b} เรื่อง', imp_open_all: 'ไปที่ทะเบียนคำขอทั้งหมด', imp_nothing: 'ไม่มีอะไรต้องนำเข้า — ข้อมูลในระบบตรงกับไฟล์แล้ว',
+  imp_go: 'นำเข้า {n} รายการ', imp_cancel: 'ยกเลิก', imp_busy: 'กำลังนำเข้า… อย่าปิดหน้านี้', imp_saving: 'กำลังบันทึกลงชีต {n}/{t} เรื่อง — อย่าปิดหน้านี้', imp_saving2: 'กำลังบันทึกการเปลี่ยนแปลง (เหลือ {n} เรื่อง) — อย่าปิดหน้านี้', imp_done: 'นำเข้าเสร็จ: เพิ่ม {a} เรื่อง · อัปเดต {b} เรื่อง', imp_open_all: 'ไปที่ทะเบียนคำขอทั้งหมด', imp_nothing: 'ไม่มีอะไรต้องนำเข้า — ข้อมูลในระบบตรงกับไฟล์แล้ว',
   imp_offline: 'ต้องเชื่อมต่อเซิร์ฟเวอร์ก่อนนำเข้า', imp_fin_saved: 'บันทึกเลขการเงินแล้ว',
   wipe_title: 'ล้างข้อมูลทดสอบ (แอดมิน)', wipe_sub: 'ลบคำขอ ขั้นตอน ยืมเงิน เล่มคุมภาษี รายจ่ายประจำ เลขที่ที่ออก ตัวนับเลข และทุกแถวในแท็บ DATABASE ของชีตระบบ · ผู้ใช้และการตั้งค่าไม่ถูกลบ · กู้คืนไม่ได้ — ทำสำเนาชีตไว้ก่อน (ไฟล์ > ทำสำเนา)',
   wipe_type: 'พิมพ์คำว่า ล้างข้อมูล เพื่อยืนยัน', wipe_btn: 'ล้างข้อมูลทดสอบ', wipe_done: 'ล้างข้อมูลทดสอบแล้ว (คำขอ {req} · DATABASE {db} แถว) กำลังโหลดใหม่…', sa_poster: 'โปสเตอร์', sa_pm_none: 'ไม่มี', sa_pm_img: 'อัปโหลดภาพ', sa_pm_text: 'พิมพ์ข้อความ',
@@ -563,6 +563,8 @@ function dbNoField(r) {
   return '<label for="aDbNo">' + T('f_dbno') + '</label><input id="aDbNo" inputmode="numeric" value="' + esc(r.dbNoWant || '') + '" placeholder="' + esc(t('f_dbno_hint')) + '" style="max-width:420px"><div class="small muted" style="margin:2px 0 10px">' + T('f_dbno_hint') + '</div>';
 }
 var IMP_API = null;        /* sync.js ใส่ฟังก์ชันเรียกเซิร์ฟเวอร์ให้ */
+/* คอลัมน์ "โครงการที่" / "กิจกรรม" ในแท็บ ระบบ_คำขอ (ให้คนอ่านในชีตรู้เรื่อง) */
+function reqCols(r) { try { var a = act(r.act), pj = a ? proj(a.project) : null, ac = pj ? actOf(r) : null; return { pc: pj ? String(pj.code || '') : '', al: ac ? 'กิจกรรมที่ ' + ac.no + ' ' + ac.name : '' }; } catch (e) { return { pc: '', al: '' }; } }
 var TH_MON = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
 function thDate(s) {
   if (s instanceof Date) return s.getTime(); if (typeof s === 'number' && s > 20000 && s < 80000) return Math.round((s - 25569) * 864e5) - 7 * 36e5;
@@ -723,7 +725,10 @@ function impRun() {
   if (Object.keys(fin).length) p = p.then(function () { return IMP_API.setCounters(fin); });
   if (dbRows.length) p = p.then(function () { return IMP_API.dbImport(dbRows); });
   p.then(function () { return add.length ? IMP_API.ids(add.length) : []; }).then(function (ids) {
-    add.forEach(function (x, i) { var at = thDate(x.date) || Date.now(); var r = impBuild(x, String(ids[i]), by, at); REQS.push(r); });
+    var made = []; add.forEach(function (x, i) { var at = thDate(x.date) || Date.now(); var r = impBuild(x, String(ids[i]), by, at); REQS.push(r); made.push(r); });
+    var msg = function (tx) { var m = $('impMsg'); if (m) m.textContent = tx; };
+    return (made.length ? IMP_API.saveBatch(made, function (n, tot) { msg(t('imp_saving', { n: n, t: tot })); }) : Promise.resolve()).then(function () { return ids; });
+  }).then(function () {
     var jobs = [];
     chg.forEach(function (x) {
       var r = x.ex, what = [];
@@ -733,7 +738,8 @@ function impRun() {
     });
     var q2 = Promise.resolve(); jobs.forEach(function (j) { q2 = q2.then(function () { return IMP_API.dbPatch(j); }); });
     IMP_API.save();
-    return q2.then(function () { S.imp = { result: { a: add.length, b: chg.length } }; vImp(); });
+    var waitSaved = function (k) { return new Promise(function (ok) { var g = 0, tick = function () { if (!IMP_API.pending() || g++ > 90) return ok(); var m = $('impMsg'); if (m) m.textContent = t('imp_saving2', { n: IMP_API.pending() }); setTimeout(tick, 1000); }; tick(); }); };
+    return q2.then(waitSaved).then(function () { return IMP_API.fillCols ? IMP_API.fillCols().catch(function () {}) : null; }).then(function () { S.imp = { result: { a: add.length, b: chg.length } }; vImp(); });
   }).catch(function (e) { I.busy = false; vImp(); toast('imp_bad', { msg: (e && e.message) || e }); });
 }
 function trSum(r) { return (r.transfers || []).reduce(function (x, tr) { return x + tr.amount; }, 0); }
