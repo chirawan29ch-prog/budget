@@ -46,7 +46,7 @@ var DEF = {
   imp_st_done: 'เสร็จสิ้น (การเงินจ่ายแล้ว)', imp_st_pay: 'รอการเงินเบิกจ่าย', imp_st_dir1: 'รอ ผอ. อนุมัติ', imp_st_buy: 'ครูกำลังจัดซื้อ/จัดจ้าง', imp_st_supply: 'พัสดุตรวจรับ/จัดทำเอกสาร', imp_st_cut: 'รองานแผนตัดยอดงบ', imp_st_cancel: 'ยกเลิก (ไม่หักงบ)',
   imp_noact: 'ไม่พบโครงการนี้ในระบบ — นำเข้าไม่ได้', imp_lane_guess: 'แหล่งเงินในไฟล์ไม่มีในเล่มแผนของระบบ — เลือกแหล่งเงินที่จะหักงบ:', imp_do_cut: 'ตัดยอด {amt} → เสร็จสิ้น', imp_do_amt: 'แก้ยอดขอ {a} → {b}', imp_do_new: 'เพิ่มใหม่',
   imp_go: 'นำเข้า {n} รายการ', imp_cancel: 'ยกเลิก', imp_busy: 'กำลังนำเข้า… อย่าปิดหน้านี้', imp_saving: 'กำลังบันทึกลงชีต {n}/{t} เรื่อง — อย่าปิดหน้านี้', imp_saving2: 'กำลังบันทึกการเปลี่ยนแปลง (เหลือ {n} เรื่อง) — อย่าปิดหน้านี้', imp_done: 'นำเข้าเสร็จ: เพิ่ม {a} เรื่อง · อัปเดต {b} เรื่อง', imp_open_all: 'ไปที่ทะเบียนคำขอทั้งหมด', imp_nothing: 'ไม่มีอะไรต้องนำเข้า — ข้อมูลในระบบตรงกับไฟล์แล้ว',
-  imp_offline: 'ต้องเชื่อมต่อเซิร์ฟเวอร์ก่อนนำเข้า', imp_fin_saved: 'บันทึกเลขการเงินแล้ว',
+  imp_offline: 'ต้องเชื่อมต่อเซิร์ฟเวอร์ก่อนนำเข้า', imp_fail: 'นำเข้าไม่สำเร็จ ({msg}) — ยังไม่มีอะไรเสียหาย รอสักครู่ รีเฟรชหน้า แล้วเลือกไฟล์นำเข้าใหม่ได้', imp_fin_saved: 'บันทึกเลขการเงินแล้ว',
   wipe_title: 'ล้างข้อมูลทดสอบ (แอดมิน)', wipe_sub: 'ลบคำขอ ขั้นตอน ยืมเงิน เล่มคุมภาษี รายจ่ายประจำ เลขที่ที่ออก ตัวนับเลข และทุกแถวในแท็บ DATABASE ของชีตระบบ · ผู้ใช้และการตั้งค่าไม่ถูกลบ · กู้คืนไม่ได้ — ทำสำเนาชีตไว้ก่อน (ไฟล์ > ทำสำเนา)',
   wipe_type: 'พิมพ์คำว่า ล้างข้อมูล เพื่อยืนยัน', wipe_btn: 'ล้างข้อมูลทดสอบ', wipe_done: 'ล้างข้อมูลทดสอบแล้ว (คำขอ {req} · DATABASE {db} แถว) กำลังโหลดใหม่…', sa_poster: 'โปสเตอร์', sa_pm_none: 'ไม่มี', sa_pm_img: 'อัปโหลดภาพ', sa_pm_text: 'พิมพ์ข้อความ',
   sa_poster_up: 'เลือกภาพ', sa_poster_del: 'เอาภาพออก', sa_poster_link: 'ลิงก์เมื่อกดภาพ (ไม่บังคับ) เช่น Google Drive / เว็บโรงเรียน',
@@ -740,7 +740,7 @@ function impRun() {
     IMP_API.save();
     var waitSaved = function (k) { return new Promise(function (ok) { var g = 0, tick = function () { if (!IMP_API.pending() || g++ > 90) return ok(); var m = $('impMsg'); if (m) m.textContent = t('imp_saving2', { n: IMP_API.pending() }); setTimeout(tick, 1000); }; tick(); }); };
     return q2.then(waitSaved).then(function () { return IMP_API.fillCols ? IMP_API.fillCols().catch(function () {}) : null; }).then(function () { S.imp = { result: { a: add.length, b: chg.length } }; vImp(); });
-  }).catch(function (e) { I.busy = false; vImp(); toast('imp_bad', { msg: (e && e.message) || e }); });
+  }).catch(function (e) { I.busy = false; vImp(); toast('imp_fail', { msg: (e && e.message) || e }); });
 }
 function trSum(r) { return (r.transfers || []).reduce(function (x, tr) { return x + tr.amount; }, 0); }
 function needsConsent(r) { return (r.transfers || []).some(function (tr) { return srcOwner(tr) !== r.owner; }); }
@@ -1730,14 +1730,14 @@ function todoKey(r, u) {
   if (canAct(r, u)) { var k = cur(r).k; return 'todo_' + (k === 'pay' && r.track === 'loan' ? 'loan_clear' : k); }
   return '';
 }
-function reqItem(r, showOwner) {
+function reqItem(r, showOwner, noAge) {
   var a = act(r.act), tk = todoKey(r, S.u);
   return '<button type="button" class="item' + (tk ? ' act' : '') + '" data-open="' + r.id + '"><div class="row between" style="align-items:flex-start"><div style="min-width:0;flex:1">' +
     '<div><b>' + esc(r.title) + '</b> ' + trackChip(r) + (S.u.role === 'teacher' && r.owner === S.u.id && showOwner ? ' <span class="chip c-info">' + T('chip_mine') + '</span>' : '') + (isHelper(r, S.u) ? ' <span class="chip c-ok">' + T('chip_help') + '</span>' : '') + '</div>' +
     '<div class="muted small">' + T('no_label') + ' ' + reqNo(r) + (showOwner ? ' · ' + esc(USERS[r.owner].name) : '') + ' · ' + esc(pjCode(proj(a.project)) + ' · ' + a.name) + '</div>' +
     '<div style="margin-top:4px">' + statusLine(r) + '</div>' + miniHtml(r) +
     (tk ? '<div class="small" style="margin-top:6px;color:var(--wait);font-weight:600">' + T('todo_prefix') + ' ' + T(tk) + '</div>' : '') +
-    '</div><div style="text-align:right">' + (restricted(r, S.u) ? '' : '<b class="num">' + baht(r.actual || r.amount) + '</b><div class="muted small">' + T('baht') + '</div>') + '<div style="margin-top:4px">' + ageChip(r) + '</div></div></div></button>';
+    '</div><div style="text-align:right">' + (restricted(r, S.u) ? '' : '<b class="num">' + baht(r.actual || r.amount) + '</b><div class="muted small">' + T('baht') + '</div>') + '<div style="margin-top:4px">' + (noAge ? '' : ageChip(r)) + '</div></div></div></button>';
 }
 
 /* ===================== teacher views ===================== */
@@ -1763,14 +1763,14 @@ function vBoard() {
     if (S.bp && act(r.act).project !== S.bp) return false;
     if (q && (reqNo(r) + ' ' + r.id + ' ' + r.title + ' ' + USERS[r.owner].name + ' ' + act(r.act).name).toLowerCase().indexOf(q) < 0) return false;
     return true;
-  }).sort(function (a, b) { return (needsMe(b, u) - needsMe(a, u)) || (f === 'done' ? b.created - a.created : waitDays(b) - waitDays(a)); });
+  }).sort(function (a, b) { return (needsMe(b, u) - needsMe(a, u)) || (f === 'done' || u.role === 'teacher' ? b.created - a.created : waitDays(b) - waitDays(a)); });
   $('view').innerHTML = '<div class="row between"><div><h2>' + T('bd_title') + '</h2><div class="muted small" style="margin-top:4px">' + T('bd_sub') + '</div></div><button class="primary" type="button" data-tab="new">' + T('menu_new') + '</button></div>' + todoCard() +
     '<h3 style="margin:22px 0 2px">' + T('bd_list_h') + '</h3><div class="muted small" style="margin-bottom:12px">' + T('bd_list_s') + '</div>' +
     '<div class="row between" style="margin:0 0 10px;gap:10px"><div class="seg" role="radiogroup">' + opts.map(function (o) { return '<button type="button" role="radio" aria-checked="' + (f === o[0]) + '" data-bf="' + o[0] + '" class="' + (f === o[0] ? 'on' : '') + '">' + T(o[1]) + '</button>'; }).join('') + '</div>' +
     '<div class="row" style="gap:8px;flex:1 1 360px;justify-content:flex-end"><select id="bdP" style="max-width:220px" aria-label="' + esc(t('hm_proj')) + '"><option value="">' + esc(t('hm_all_proj')) + '</option>' + PROJECTS.map(function (p) { return '<option value="' + p.id + '"' + (S.bp === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select>' +
     '<input id="bdQ" type="search" style="max-width:260px" placeholder="' + esc(t('bd_search')) + '" aria-label="' + esc(t('bd_search')) + '" value="' + esc(S.bq || '') + '"></div></div>' +
     '<div class="small muted" style="margin-bottom:8px">' + T('bd_count', { n: list.length }) + '</div>' +
-    (list.length ? '<div class="list">' + list.map(function (r) { return reqItem(r, true); }).join('') + '</div>' : '<div class="card empty">' + T('bd_empty') + '</div>');
+    (list.length ? '<div class="list">' + list.map(function (r) { return reqItem(r, true, u.role === 'teacher'); }).join('') + '</div>' : '<div class="card empty">' + T('bd_empty') + '</div>');
   [].forEach.call(document.querySelectorAll('[data-bf]'), function (b) { b.onclick = function () { S.bf = b.dataset.bf; vBoard(); }; });
   $('bdP').onchange = function () { S.bp = this.value; vBoard(); };
   $('bdQ').oninput = function () { S.bq = this.value; var pos = this.selectionStart; vBoard(); var i = $('bdQ'); i.focus(); try { i.setSelectionRange(pos, pos); } catch (e) {} };

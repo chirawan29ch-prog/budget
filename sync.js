@@ -226,6 +226,10 @@
       /* ถ้าระหว่างโหลดผู้ใช้กดไปหน้าอื่นแล้ว (เช่น ติดตามสถานะ) ให้อยู่หน้านั้นต่อ ไม่เด้งกลับหน้าแรก */
       var keep = (S.view && S.view !== 'home') || S.open || S.tab || S.doc || S.draft ? { role: S.u && S.u.role, view: S.view, open: S.open, tab: S.tab, doc: S.doc, draft: S.draft, hmq: S.hmq } : null, aft = S.after;
       LOADING = false; window.SYNC_LOADING = false; startPoll();
+      try {   /* เติมคอลัมน์สรุปในแท็บ ระบบ_คำขอ (ผู้ยื่น/โครงการที่/กิจกรรม/ยอดมีลูกน้ำ) วันละครั้งต่อเครื่อง เมื่อเป็นแอดมิน/งานแผน */
+        var me0 = USERS[ME.id], dk = 'budget_fillcols', today = new Date().toDateString();
+        if (me0 && (me0.admin || (me0.roles || [me0.role]).indexOf('plan') >= 0) && REQS.length && localStorage.getItem(dk) !== today) { localStorage.setItem(dk, today); setTimeout(function () { IMP_API.fillCols().catch(function () { try { localStorage.removeItem(dk); } catch (e) {} }); }, 4000); }
+      } catch (e) {}
       var nu = USERS[ME.id], same = S.u && nu && S.u.id === nu.id && !!S.u.admin === !!nu.admin && (S.u.roles || []).length === (nu.roles || []).length;
       if (same && !keep && !aft && S.view === 'home' && !S.hmpage && !S.hmq && window.refreshHomeData) {
         /* ไม่สร้างหน้าแรกใหม่ทั้งหน้า (กันเด้งแวบ) — เก็บบทบาทที่เลือกไว้ แล้วเปลี่ยนเฉพาะตัวเลข */
