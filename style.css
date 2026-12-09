@@ -1038,6 +1038,11 @@ table.it td,table.it th{font-size:13.5px;padding:7px 8px;vertical-align:top}tabl
 tr.newr td{background:#eefbf2}tr.chg td{background:#fffbea}tr.bad td{background:#fdecec}
 .dz{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;background:var(--surface)}
 .wipe{border:1px solid #f1c0c0;background:#fff7f7}
+/* DEC8BFIX */
+.siteRow{gap:14px}
+@media (min-width:1400px){.siteRow .ssub{white-space:nowrap}.siteRow .me{margin-left:auto;margin-right:-14px;gap:8px}}
+@media (min-width:1000px) and (max-width:1399px){.siteRow .sname h1{font-size:20px}.siteRow .ssub{font-size:13.5px}}
+
 
 /* DEC5FIX */
 .hmbrand small{white-space:nowrap}

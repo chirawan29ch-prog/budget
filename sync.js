@@ -20,7 +20,7 @@
   }
   function handle(j) {
     if (!j || typeof j !== 'object') { var e0 = new Error('ตอบกลับไม่ถูกต้อง'); e0.code = 'BAD'; throw e0; }
-    if (!j.ok) { var e = new Error(j.error || 'ผิดพลาด'); e.code = j.error; if (j.error === 'SESSION') { onSession(); } throw e; }
+    if (!j.ok) { var e = new Error(j.error === 'SESSION' ? 'หมดเวลาเข้าสู่ระบบ' : (j.error || 'ผิดพลาด')); e.code = j.error; throw e; }
     netBar(false); return j.data;
   }
   var PENDING = 0, BUSY = 0;
@@ -71,17 +71,38 @@
     el.hidden = PENDING <= 0 || WATER > 0;
   }
   function call(method, args) {
-    if (method !== 'loginList' && method !== 'ping' && method !== 'login' && method !== 'loaderGet') { PENDING++; pill(); }
-    var done = function () { if (method !== 'loginList' && method !== 'ping' && method !== 'login' && method !== 'loaderGet') { PENDING--; pill(); } };
-    return call0(method, args).then(function (x) { done(); return x; }, function (e) { done(); throw e; });
+    var w = !QUIET[method];                       // DEC7: ป้าย "กำลังบันทึก…" เฉพาะคำสั่งที่บันทึกจริง (เดิมขึ้นทุก 30 วิ ตอนดึงข้อมูลใหม่ ดูเหมือนค้าง)
+    if (w) { PENDING++; pill(); }
+    var done = function () { if (w) { PENDING--; pill(); } };
+    return call0(method, args).then(null, function (e) {
+      if (!e || e.code !== 'SESSION' || method === 'login' || method === 'logout') throw e;
+      return relogin().then(function () { return call0(method, args); });     // DEC7: หมดเวลาเข้าสู่ระบบ → เข้าใหม่เงียบ ๆ แล้วทำคำสั่งเดิมซ้ำ
+    }).then(function (x) { done(); return x; }, function (e) { done(); if (e && e.code === 'SESSION') onSession(); throw e; });
   }
+  var QUIET = { fillReqCols: 1, loginList: 1, ping: 1, login: 1, loaderGet: 1, sync: 1, newReqId: 1, ver: 1, attGet: 1, siteGet: 1, loadAll: 1, counters: 1 };
+  var RELOG = null;
+  function relogin() {
+    if (!LASTPIN || !ME || !TOKEN) { var e = new Error('หมดเวลาเข้าสู่ระบบ'); e.code = 'SESSION'; return Promise.reject(e); }
+    if (!RELOG) RELOG = call0('login', { id: ME.id, pin: LASTPIN, light: 1 }).then(function (d) { TOKEN = d.token; try { sessionStorage.setItem(SESS, TOKEN); } catch (e2) {} RELOG = null; },
+      function (e) { RELOG = null; var x = new Error('หมดเวลาเข้าสู่ระบบ'); x.code = 'SESSION'; throw x; });
+    return RELOG;
+  }
+  /* DEC7: เวลารอสูงสุดต่อคำสั่ง (เดิมไม่มี: เน็ตหลุด/เครื่องพักหน้าจอ คำสั่งค้างตลอดไป → บันทึกค้าง หน้าไม่ดึงข้อมูลใหม่) */
+  var INFLIGHT = [];
+  var LONG_CALLS = { saveRequestsNew: 1, dbImport: 1, fillReqCols: 1, wipeTest: 1, dbPatch: 1, setCounters: 1 };
+  function waitMs(method) { return LONG_CALLS[method] ? 300000 : method === 'loadAll' || method === 'login' || method === 'putAtt' ? 90000 : 45000; }
   function callB(method, args) {              // ปุ่มที่ต้องรอเซิร์ฟเวอร์: ให้ปุ่มที่เพิ่งกดมีน้ำเติม
     var p = call(method, args); if (GATE && !GATE.def) GATE.p.push(p); try { if (window.SB && window.SB.track) window.SB.track(p); } catch (e) {} return p;
   }
   function call0(method, args) {
-    return fetch(CFG.API_URL, { method: 'POST', body: body(method, args), redirect: 'follow' })
-      .then(function (r) { return r.json(); }, function (e) { netBar(true, 'เชื่อมต่อระบบไม่ได้ กำลังลองใหม่…'); throw e; })
-      .then(handle);
+    var ac = window.AbortController ? new AbortController() : null, to = 0, timedOut = false, fl = { ac: ac, t: Date.now(), wake: false };
+    if (ac) { to = setTimeout(function () { timedOut = true; ac.abort(); }, waitMs(method)); if (!LONG_CALLS[method]) INFLIGHT.push(fl); }
+    var out = function () { var i = INFLIGHT.indexOf(fl); if (i >= 0) INFLIGHT.splice(i, 1); };
+    return fetch(CFG.API_URL, { method: 'POST', body: body(method, args), redirect: 'follow', signal: ac ? ac.signal : undefined })
+      .then(function (r) { return r.json(); }, function (e) {
+        clearTimeout(to); out(); if (!fl.wake) netBar(true, timedOut ? 'ระบบตอบช้า กำลังลองใหม่…' : 'เชื่อมต่อระบบไม่ได้ กำลังลองใหม่…');
+        var x = new Error(fl.wake ? 'เชื่อมต่อใหม่' : timedOut ? 'ระบบตอบช้าเกินไป ลองใหม่อีกครั้ง' : 'เชื่อมต่อระบบไม่ได้ ลองใหม่อีกครั้ง'); x.code = fl.wake ? 'WAKE' : timedOut ? 'TIMEOUT' : 'NET'; throw x; })
+      .then(function (j) { clearTimeout(to); out(); return handle(j); }, function (e) { clearTimeout(to); out(); throw e; });
   }
   function callSync(method, args) {            // ใช้เฉพาะตอนต้องได้เลขที่กลับมาทันที (ออกเลขที่ รหัสคำขอ DATABASE)
     var x = new XMLHttpRequest();
@@ -137,7 +158,8 @@
       call('loginList').then(function (list) { loginCacheSave(list); setUsers(list || []); S.view = 'login'; render(); },
         function (e) { say('เปิดรายชื่อไม่ได้: ' + failMsg(e), 20000); });
     };
-    if (saved) { TOKEN = saved; call('loadAll').then(function (d) { ME = d.me; ingest(d); signIn(USERS[ME.id], true); startPoll(); }, function () { TOKEN = null; try { sessionStorage.removeItem(SESS); } catch (e) {} showLogin(); }); }
+    if (saved) { TOKEN = saved; var ok0 = function (d) { ME = d.me; ingest(d); signIn(USERS[ME.id], true); startPoll(); prefetchId(); }, bad0 = function () { TOKEN = null; try { sessionStorage.removeItem(SESS); } catch (e) {} showLogin(); };
+      call0('loadAll').then(ok0, function (e) { if (e && e.code === 'SESSION') return bad0(); setTimeout(function () { call0('loadAll').then(ok0, bad0); }, 2500); }); }
     else showLogin();
   }
 
@@ -204,7 +226,7 @@
       e.preventDefault(); var a = $('p1').value, b = $('p2').value, ek = '';
       if (!/^\d{4}$/.test(a)) ek = 'e_sp_len'; else if (a === '2570' || a === '1234' || a === LASTPIN) ek = 'e_sp_same'; else if (weakPin(a)) ek = 'e_sp_weak'; else if (a !== b) ek = 'e_sp_match';
       if (ek) { $('sErr').innerHTML = T(ek); badPin(ek === 'e_sp_match' ? 'p2' : 'p1'); if (ek !== 'e_sp_match') { badPin('p2'); $('p1').focus(); } return; }
-      callB('changePin', { oldPin: LASTPIN, newPin: a }).then(function () { LASTPIN = ''; S.setPin = null; ME.must = false; afterLogin(true); say('ตั้ง PIN ใหม่เรียบร้อย'); },
+      callB('changePin', { oldPin: LASTPIN, newPin: a }).then(function () { LASTPIN = a; S.setPin = null; ME.must = false; afterLogin(true); say('ตั้ง PIN ใหม่เรียบร้อย'); },
         function (e2) { $('sErr').textContent = failMsg(e2); badPin('p1'); badPin('p2'); });
     };
     var c = $('spCancel'); if (c) c.onclick = function () { doLogout(true); };
@@ -244,7 +266,7 @@
       }
     }, function (e) { clearTimeout(SLOW_T); SLOW = false; if (e && e.code === 'SESSION') return; paintLoading('โหลดข้อมูลไม่ได้: ' + failMsg(e)); });
   }
-  var API_MIN = 20261119;
+  var API_MIN = 20261208;
   function verBar() {
     if (document.getElementById('verbar')) return;
     var el = document.createElement('div'); el.id = 'verbar';
@@ -265,7 +287,7 @@
     call('loadAll').then(go, function (e) { say('โหลดข้อมูลไม่ได้: ' + failMsg(e), 20000); });
   }
   function onSession() { if (!TOKEN) return; TOKEN = null; stopPoll(); try { sessionStorage.removeItem(SESS); } catch (e) {} wipe(); S.u = null; S.view = 'login'; call('loginList').then(function (l) { setUsers(l); render(); say('หมดเวลาใช้งาน กรุณาเข้าสู่ระบบใหม่'); }, function () { render(); }); }
-  function wipe() { REQS.length = 0; VER = {}; SNAP = {}; TAXB.rows = []; TAXB.open = 0; SRV_TAX = {}; OLDLOANS = []; SRV_OLD = {}; window.LEGACY = {}; }
+  function wipe() { WORDS_READY = false; REQS.length = 0; VER = {}; SNAP = {}; TAXB.rows = []; TAXB.open = 0; SRV_TAX = {}; OLDLOANS = []; SRV_OLD = {}; window.LEGACY = {}; }
   function doLogout(silent) {
     var t = TOKEN; TOKEN = null; stopPoll(); try { sessionStorage.removeItem(SESS); } catch (e) {}
     if (t) { try { fetch(CFG.API_URL, { method: 'POST', body: JSON.stringify({ token: t, method: 'logout', args: {} }) }); } catch (e) {} }
@@ -294,7 +316,8 @@
       return v;
     });
   }
-  function ingestReq(r) { VER[r.id] = r._v || 0; delete r._v; SNAP[r.id] = ser(r); return r; }
+  function ingestReq(r) { VER[r.id] = r._v || 0; delete r._v; if (r.type === 'use' && typeof sup === 'function') { try { sup(r); } catch (e) {} } var pu = planMe(); if (!pu && window.impFix) impFix(r); SNAP[r.id] = ser(r); if (pu && window.impFix) impFix(r); return r; }
+  function planMe() { var u = ME && USERS[ME.id]; return !!u && (!!u.admin || (u.roles || [u.role]).indexOf('plan') >= 0); }   // DEC7: เติมค่าตั้งต้นงานพัสดุก่อนจำสถานะ กันแค่เปิดดูแล้วกลายเป็นบันทึก
   function ingest(d) {
     FY = d.fy; COUNTERS = d.counters || {}; if (d.vendors) VENDORS = d.vendors; if (d.planItems && window.buildPlanItems) buildPlanItems(d.planItems);
     setUsers(d.users || []);
@@ -308,7 +331,7 @@
     SUPPLY_LIST.length = SUPPLY_BASE; SUPPLY_X.forEach(function (n) { if (SUPPLY_LIST.indexOf(n) < 0) SUPPLY_LIST.push(n); });
     buildLegacy(d.legacy || []);
     if (d.site && d.site.words) Object.keys(d.site.words).forEach(function (k) { if (typeof d.site.words[k] === 'string') L[k] = d.site.words[k]; });
-    WORDSIG = wordsSig();
+    WORDSIG = wordsSig(); WORDS_READY = true;
     if (d.site && d.site.site && typeof d.site.site === 'object') {
       var ss = d.site.site; ['logo', 'loginBg', 'email', 'phone', 'address'].forEach(function (k) { if (typeof ss[k] === 'string') SITE[k] = ss[k]; });
       if (Array.isArray(ss.slides) && ss.slides.length) SITE.slides = ss.slides.filter(function (x) { return typeof x === 'string'; }).slice(0, 6);
@@ -386,7 +409,7 @@
   }
   function holdForSave(g) {                     // น้ำเติมที่ปุ่มระหว่างบันทึก เสร็จแล้วค่อยเปลี่ยนหน้า
     var b = g.b, n0 = RENDERS; WATER++; pill(); window.SB.loading(b, 'กำลังบันทึก…');
-    var calls = Promise.all(g.p.map(function (q) { return q.then(function () { return true; }, function () { return false; }); }));
+    var calls = Promise.race([Promise.all(g.p.map(function (q) { return q.then(function () { return true; }, function () { return false; }); })), new Promise(function (ok) { setTimeout(function () { ok([false]); }, 30000); })]);
     calls.then(function (rs) { return saveWait(g.site).then(function (good) { return good && rs.every(Boolean); }); }).then(function (good) {
       var fin = function () { WATER--; pill(); if (RENDERS === n0) render(); };
       if (good && b.isConnected) { window.SB.done(b, 'สำเร็จ'); setTimeout(fin, 420); } else { if (b.isConnected) window.SB.reset(b); fin(); }
@@ -401,7 +424,7 @@
     var next = function (i) {
       if (i >= list.length) { SAVING = false; if (WANT) { WANT = false; schedSave(); } return Promise.resolve(); }
       return saveOne(list[i]).then(function () { return next(i + 1); }, function (e) {
-        SAVING = false; FAILS++; say('บันทึกไม่สำเร็จ: ' + failMsg(e) + ' (ระบบจะลองใหม่)', 8000); clearTimeout(SAVE_T); SAVE_T = setTimeout(saveAll, 10000);
+        SAVING = false; FAILS++; if (!e || e.code !== 'WAKE') say('บันทึกไม่สำเร็จ: ' + failMsg(e) + ' (ระบบจะลองใหม่)', 8000); clearTimeout(SAVE_T); SAVE_T = setTimeout(saveAll, e && e.code === 'WAKE' ? 600 : 8000);
       });
     };
     next(0);
@@ -413,7 +436,7 @@
       var js = ser(r); var copy = JSON.parse(js);
       var rc = typeof reqCols === 'function' ? reqCols(r) : {};
       return call('saveRequest', { req: copy, baseVersion: VER[r.id] || 0, pc: rc.pc || '', al: rc.al || '' }).then(function (d) {
-        if (d.conflict) { takeServer(r, d); return; }
+        if (d.conflict) { var sv = d.req ? JSON.parse(JSON.stringify(d.req)) : null; if (sv) delete sv._v; if (sv && JSON.stringify(sv) === js) { VER[r.id] = d.version; SNAP[r.id] = js; return; } takeServer(r, d); return; }
         VER[r.id] = d.version; SNAP[r.id] = js;
       }, function (e) { if (/ถูกลบ/.test(failMsg(e))) { dropReq(r.id); say('เรื่อง ' + r.id + ' ถูกลบโดยผู้ดูแลระบบแล้ว', 8000); _render(); return; } throw e; });
     });
@@ -436,6 +459,16 @@
 
   /* ---------------------------------------------------------- ดึงข้อมูลใหม่ทุก 30 วินาที */
   function startPoll() { stopPoll(); POLL_T = setInterval(poll, 30000); }
+  /* DEC7: กลับมาที่แท็บ/เครื่องตื่น/เน็ตกลับ → ส่งที่ค้าง ดึงของใหม่ เติมเลขสำรอง (เดิมรอรอบ 30 วินาที และถ้ามีคำสั่งค้างไว้ ทุกอย่างหยุด) */
+  var HID_AT = 0;
+  function wake(why) {
+    if (!TOKEN || LOADING) return;
+    var now = Date.now(); INFLIGHT.slice().forEach(function (f) { if (now - f.t > 8000) { f.wake = true; try { f.ac.abort(); } catch (e) {} } });   // คำสั่งที่ส่งไว้ก่อนเครื่องพัก มักค้าง: ยกเลิกแล้วส่งใหม่ทันที
+    setTimeout(function () { if (!SAVING && dirtyList().length) saveAll(); poll(); prefetchId(); }, 400);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { HID_AT = Date.now(); return; } if (HID_AT && Date.now() - HID_AT > 15000) wake('visible'); HID_AT = 0; });
+  window.addEventListener('online', function () { netBar(false); wake('online'); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) wake('bfcache'); });
   function stopPoll() { clearInterval(POLL_T); }
   function poll() {
     if (!TOKEN || SAVING || document.hidden) return;
@@ -470,9 +503,10 @@
   /* ---------------------------------------------------------- เลขที่ (ออกที่เซิร์ฟเวอร์ ไม่ซ้ำ) */
   var IDPOOL = [], IDBUSY = false;
   function prefetchId() {
-    if (!TOKEN || IDBUSY || IDPOOL.length >= 1) return; IDBUSY = true;
-    call('newReqId', {}).then(function (d) { IDPOOL.push(String(d)); IDBUSY = false; }, function () { IDBUSY = false; });
+    if (!TOKEN || IDBUSY || IDPOOL.length >= 2) return; IDBUSY = true;
+    call('newReqId', {}).then(function (d) { IDPOOL.push(String(d)); IDBUSY = false; if (IDPOOL.length < 2) setTimeout(prefetchId, 0); }, function () { IDBUSY = false; });
   }
+  if (typeof vNew === 'function') { var _vNew7 = vNew; vNew = function () { prefetchId(); return _vNew7.apply(this, arguments); }; }   // DEC7: เปิดฟอร์มคำขอ = เตรียมเลขไว้ก่อน (กันหน้าค้างตอนกดส่ง)
   window.newReqId = function () {
     if (IDPOOL.length) { var v = IDPOOL.shift(); setTimeout(prefetchId, 0); return v; }
     var d = callSync('newReqId', {}); setTimeout(prefetchId, 0); return String(d);
@@ -555,18 +589,29 @@
     });
   }
   function toB64(blob) { return new Promise(function (ok, bad) { var f = new FileReader(); f.onload = function () { ok(String(f.result).split(',')[1]); }; f.onerror = bad; f.readAsDataURL(blob); }); }
-  function makeFiles(r) {                     // ทำ PDF + Word ของ ผง.01 แล้วเก็บลง Drive ใส่คอลัมน์ P, Q
-    if (!r.dbNo || (r.pgFiles && r.pgFiles.pdf && r.pgFiles.word) || BUSY_FILES[r.id]) return; BUSY_FILES[r.id] = 1;
+  /* DEC7: เดิมทุก 2 นาที หน้าเว็บของงานแผน/แอดมินสั่งทำ PDF+Word ของทุกเรื่องที่ยังไม่มีไฟล์ "พร้อมกันทั้งหมด"
+     (หลังนำเข้า 41 เรื่อง = ทำ PDF 41 ไฟล์ซ้อนกัน หน้าค้างหลายนาทีจนแท็บล่ม) → ข้ามเรื่องที่ยกมา/นำเข้า, ทำทีละเรื่อง, รอให้หน้าว่างก่อน */
+  var FILEQ = [], FILE_RUN = false, FILE_FAILS = {};
+  function needFiles(r) { return !!r.dbNo && !r.legacy && !r.imported && r.status !== 'rejected' && !(r.pgFiles && r.pgFiles.pdf && r.pgFiles.word) && (FILE_FAILS[r.id] || 0) < 3; }
+  function makeFiles(r) { if (!needFiles(r) || BUSY_FILES[r.id] || FILEQ.indexOf(r) >= 0) return; FILEQ.push(r); fileTick(); }
+  function fileTick() {
+    if (FILE_RUN || !FILEQ.length || !TOKEN) return;
+    if (document.hidden || WATER > 0 || SAVING || S.doc) { setTimeout(fileTick, 4000); return; }      // รอให้ผู้ใช้ไม่ได้กดอะไรอยู่
+    FILE_RUN = true; var r = FILEQ.shift();
+    makeFiles0(r).then(function () { FILE_RUN = false; setTimeout(fileTick, 1500); });
+  }
+  function makeFiles0(r) {
+    if (!needFiles(r) || BUSY_FILES[r.id]) return Promise.resolve(); BUSY_FILES[r.id] = 1;
     var base = fileSafe(ofModel('pg01', r.id).name);
     var m1 = ofModel('pg01', r.id), m2 = ofModel('pg01', r.id), lh = measureLh(m2); if (lh && m2.st === 'ngp') m2.ln = lh; else if (lh) m2.lh = lh - 0.02;
     r.pgFiles = r.pgFiles || {};
-    ofPdf(m1).then(function (b) { return toB64(b); }).then(function (b64) { return call('saveFile', { name: base + '.pdf', mime: 'application/pdf', b64: b64, reqId: r.id }); })
+    return ofPdf(m1).then(function (b) { return toB64(b); }).then(function (b64) { return call('saveFile', { name: base + '.pdf', mime: 'application/pdf', b64: b64, reqId: r.id }); })
       .then(function (f) { r.pgFiles.pdf = f.url; return ofDocx(m2); }).then(function (b) { return toB64(b); })
       .then(function (b64) { return call('saveFile', { name: base + '.docx', mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', b64: b64, reqId: r.id }); })
       .then(function (f) { r.pgFiles.word = f.url; return call('dbSetFiles', { dbNo: r.dbNo, pdf: r.pgFiles.pdf, word: r.pgFiles.word }); })
-      .then(function () { delete BUSY_FILES[r.id]; schedSave(); }, function (e) { delete BUSY_FILES[r.id]; say('บันทึกไฟล์ลง Drive ไม่สำเร็จ ระบบจะลองใหม่: ' + failMsg(e), 8000); });
+      .then(function () { delete BUSY_FILES[r.id]; schedSave(); }, function (e) { delete BUSY_FILES[r.id]; FILE_FAILS[r.id] = (FILE_FAILS[r.id] || 0) + 1; if (FILE_FAILS[r.id] >= 3) say('บันทึกไฟล์ ผง.01 ของเรื่อง ' + reqNo(r) + ' ลง Drive ไม่สำเร็จ: ' + failMsg(e), 8000); });
   }
-  function retryFiles() { if (!ME || !(USERS[ME.id].roles || [USERS[ME.id].role]).concat(USERS[ME.id].admin ? ['plan'] : []).some(function (x) { return x === 'plan'; })) return; REQS.forEach(function (r) { if (r.dbNo && !(r.pgFiles && r.pgFiles.pdf && r.pgFiles.word)) makeFiles(r); }); }
+  function retryFiles() { if (!ME || !(USERS[ME.id].roles || [USERS[ME.id].role]).concat(USERS[ME.id].admin ? ['plan'] : []).some(function (x) { return x === 'plan'; })) return; REQS.forEach(function (r) { if (needFiles(r)) makeFiles(r); }); }
   setInterval(function () { if (TOKEN) { retryFiles(); REQS.forEach(addDb); } }, 120000);
   /* จำที่อยู่/เบอร์โทร/เลขภาษีของผู้รับเงินลงชีท ระบบ_ผู้รับเงิน (ครั้งหน้าไม่ต้องกรอกซ้ำ) */
   document.addEventListener('change', function (e) {
@@ -643,8 +688,8 @@
   var WORDSIG = '';
   function wordsObj() { var o = {}; Object.keys(DEF).forEach(function (k) { if (L[k] !== DEF[k]) o[k] = L[k]; }); return o; }
   function wordsSig() { return JSON.stringify(wordsObj()); }
-  var WORDS_T = 0;
-  function schedWords() { if (!TOKEN || !ME || !USERS[ME.id] || !USERS[ME.id].admin) return; clearTimeout(WORDS_T); WORDS_T = setTimeout(function () { var s = wordsSig(); if (s === WORDSIG) return; call('siteSave', { words: wordsObj() }).then(function () { WORDSIG = s; }, function (e) { say('บันทึกข้อความไม่สำเร็จ: ' + failMsg(e), 6000); }); }, 1500); }
+  var WORDS_T = 0, WORDS_READY = false;
+  function schedWords() { if (!TOKEN || !ME || !USERS[ME.id] || !USERS[ME.id].admin || LOADING || !WORDS_READY) return;   /* DEC7: ห้ามส่งก่อนโหลดข้อความจากชีตเสร็จ (เดิมส่ง {} ทับข้อความที่แอดมินแก้ไว้ เมื่อเซิร์ฟเวอร์ตอบช้า) */ clearTimeout(WORDS_T); WORDS_T = setTimeout(function () { var s = wordsSig(); if (s === WORDSIG) return; call('siteSave', { words: wordsObj() }).then(function () { WORDSIG = s; }, function (e) { say('บันทึกข้อความไม่สำเร็จ: ' + failMsg(e), 6000); }); }, 1500); }
   var LTP = null;
   window.loaderGet = function () {                            // ถามธีมหน้าโหลดจากเซิร์ฟเวอร์ (ใช้ร่วมกับสคริปต์หน้าโหลดใน index.html) คืนชื่อธีม หรือ null ถ้าถามไม่ได้
     if (!LTP && window.SBLP) LTP = window.SBLP;
@@ -656,7 +701,7 @@
   function siteSig() { return JSON.stringify(SITE, function (k, v) { return typeof v === 'string' && v.length > 3000 && v.slice(0, 5) === 'data:' ? (ATT.get(v) || '@@P') : v; }); }
   saveSite = function () { clearTimeout(SITE_T); SITE_T = setTimeout(pushSite, 1200); return true; };
   function pushSite() {
-    if (!TOKEN || !ME || !USERS[ME.id] || !USERS[ME.id].admin || SITEBUSY) return;
+    if (!TOKEN || !ME || !USERS[ME.id] || !USERS[ME.id].admin || SITEBUSY || !WORDS_READY) return;
     SITEBUSY = 1;
     var ps = pending(SITE), up = Promise.resolve(); ps.forEach(function (u) { up = up.then(function () { return putAtt(u, 'site'); }); });
     up.then(function () {
