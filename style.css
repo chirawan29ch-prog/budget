@@ -1038,6 +1038,7 @@ table.it td,table.it th{font-size:13.5px;padding:7px 8px;vertical-align:top}tabl
 tr.newr td{background:#eefbf2}tr.chg td{background:#fffbea}tr.bad td{background:#fdecec}
 .dz{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;background:var(--surface)}
 .wipe{border:1px solid #f1c0c0;background:#fff7f7}
+/* DEC10FIX */ ul.dl li.qatt{background:#e9f8f5;border-left:5px solid #0f9d8a}ul.dl li.qatt .dno{background:#0f9d8a;color:#fff;font-size:14px}ul.dl li.qatt .down{background:#d3f2ec;color:#0b6b5e}ul.dl li.qatt .dnm>button.link,ul.dl li.qatt .dnm>span{color:#0b6b5e}.qtab td{padding:4px 4px;border-top:1px solid var(--line)}.qtab input{padding:6px 8px}
 /* DEC8BFIX */
 .siteRow{gap:14px}
 @media (min-width:1400px){.siteRow .ssub{white-space:nowrap}.siteRow .me{margin-left:auto;margin-right:-14px;gap:8px}}

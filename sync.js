@@ -429,7 +429,13 @@
     };
     next(0);
   }
+  function qVendorRemember(r) {   /* DEC10: ผู้เสนอราคาที่ครูพิมพ์ใหม่ → จำลงทะเบียนผู้ขาย (ครั้งหน้าเลือกได้) */
+    var f = r.qform; if (!f || f.kind !== 'quote' || !f.vn || (window.vendorOf && vendorOf(f.vn))) return;
+    VENDORS[f.vn] = { payAddr: f.va || '', payTel: f.vp || '', payTax: f.vt || '' };
+    call('vendorSave', { name: f.vn, payAddr: f.va || '', payTel: f.vp || '', payTax: f.vt || '' }).catch(function () {});
+  }
   function saveOne(r) {
+    try { qVendorRemember(r); } catch (e) {}
     var ps = pending(r), up = Promise.resolve();
     ps.forEach(function (u) { up = up.then(function () { return putAtt(u, r.id); }); });
     return up.then(function () {
