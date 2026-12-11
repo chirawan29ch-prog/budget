@@ -1,6 +1,6 @@
 
 /* ===================== wording (admin-editable) ===================== */
-var DEF = {
+var DEF = { d_printbtn: 'พิมพ์ (คมชัด)', d_printbtn_tip: 'พิมพ์ตัวหนังสือจริง คมที่สุด (เลือก "บันทึกเป็น PDF" ในหน้าต่างพิมพ์ได้)',
   app_title: 'ระบบบริหารงบประมาณ', app_year: 'ปีงบประมาณ 2570', school_name: 'โรงเรียนสุวรรณพลับพลาพิทยาคม', school_sub: 'สังกัดสำนักงานเขตพื้นที่การศึกษามัธยมศึกษากรุงเทพมหานคร เขต 1', view_as: 'สลับผู้ใช้ (เฉพาะพรีวิว)',
   demo_txt: 'พรีวิวด้วยข้อมูลสมมติ ทุกปุ่มใช้ได้จริง รีเฟรชหน้าเพื่อเริ่มใหม่', who_none: '— ยังไม่เข้าสู่ระบบ —', role_admin: 'ผู้ดูแลระบบ', btn_logout: 'ออกจากระบบ',
   lg_badge: 'สำหรับบุคลากรของโรงเรียน', lg_title: 'ยินดีต้อนรับสู่ระบบบริหารงบประมาณ', lg_sub: 'เข้าสู่ระบบเพื่อขออนุมัติใช้งบประมาณ ติดตามสถานะ และดูงบคงเหลือของโครงการ ข้อมูลทั้งหมดเป็นข้อมูลภายในโรงเรียน',
@@ -3063,18 +3063,18 @@ function nRuns(runs) { return runs.map(function (u) { var cls = (u.b ? ' ob' : '
 var NGPH = {
   nmh: function (b) {
     return '<div class="ntt"><img alt="" src="' + KRUT + '">บันทึกข้อความ</div>' +
-      '<div class="nl"><b>ส่วนราชการ</b>  ' + (b.org ? esc(b.org) : school()) + '</div>' +
-      '<div class="nl"><b>ที่</b>  ' + escI(b.no) + '<span class="ndt" style="left:' + b.dx + 'pt"><b>วันที่</b>  ' + escI(b.date) + '</span></div>' +
-      '<div class="nl nsub"><b>เรื่อง</b><span>' + esc(b.subj) + '</span></div><div class="nhr"><i></i></div>';
+      '<div class="nl"><b>ส่วนราชการ</b>  ' + (b.org ? '<span' + DB(b, 'org') + '>' + esc(b.org) + '</span>' : school()) + '</div>' +
+      '<div class="nl"><b>ที่</b>  <span' + DB(b, 'no') + '>' + escI(b.no) + '</span><span class="ndt" style="left:' + b.dx + 'pt"><b>วันที่</b>  <span' + DB(b, 'date') + '>' + escI(b.date) + '</span></span></div>' +
+      '<div class="nl nsub"><b>เรื่อง</b><span' + DB(b, 'subj') + '>' + esc(b.subj) + '</span></div><div class="nhr"><i></i></div>';
   },
   /* finance memo header, as the finance office's own file: no rule under the header, title 35 pt, labels 20 pt, date at 7.75 cm */
   fmh: function (b) {
     return '<div class="ftt"><img alt="" src="' + KRUT + '">บันทึกข้อความ</div>' +
       '<div class="fl"><b>ส่วนราชการ</b> ' + school() + '</div>' +
-      '<div class="fl"><b>ที่</b>  ' + esc(b.no) + '<span class="fdt"><b>วันที่</b>    ' + esc(b.date) + '</span></div>' +
-      '<div class="fl fsub"><b>เรื่อง</b><span>' + esc(b.subj) + '</span></div><div class="fto">เรียน ผู้อำนวยการ' + school() + '</div>';
+      '<div class="fl"><b>ที่</b>  <span' + DB(b, 'no') + '>' + esc(b.no) + '</span><span class="fdt"><b>วันที่</b>    <span' + DB(b, 'date') + '>' + esc(b.date) + '</span></span></div>' +
+      '<div class="fl fsub"><b>เรื่อง</b><span' + DB(b, 'subj') + '>' + esc(b.subj) + '</span></div><div class="fto">เรียน ผู้อำนวยการ' + school() + '</div>';
   },
-  fsign: function (b) { return '<div class="fsg"><div class="fsn">( ' + esc(b.name) + ' )</div><div class="fsp">' + esc(b.pos) + '</div></div>'; },
+  fsign: function (b) { return '<div class="fsg"><div class="fsn">( <span' + DB(b, 'name') + '>' + esc(b.name) + '</span> )</div><div class="fsp"' + DB(b, 'pos') + '>' + esc(b.pos) + '</div></div>'; },
   nto: function () { return '<div class="nl nto"><b>เรียน</b><span>ผู้อำนวยการ' + school() + '</span></div>'; },
   np: function (b) {
     var st = (b.sp ? 'margin-top:' + b.sp + 'pt;' : '') + (b.ind ? 'text-indent:' + b.ind + 'pt;' : '') + (b.left ? 'margin-left:' + b.left + 'pt;' : '') + (b.j ? 'text-align:justify;' : '') + (b.lh ? 'line-height:' + b.lh + 'pt;' : '') + (b.al ? 'text-align:' + ({ c: 'center', r: 'right' }[b.al]) + ';' : '');
@@ -3084,20 +3084,20 @@ var NGPH = {
     var note = '<td rowspan="3" class="nnote"><div>1. น้อยกว่า 5,000 บาท ใช้ผู้ตรวจรับ 1 คน</div><div>2. ตั้งแต่ 5,000 บาท ขึ้นไป ใช้ผู้ตรวจรับ 3 คน</div><div>3. ให้ผู้ที่เกี่ยวข้องกับการดำเนินงานเป็นผู้ตรวจรับ</div></td>';
     return '<table class="ntb"><colgroup><col style="width:17.85pt"><col style="width:' + inspW(b.names)[0] + 'pt"><col style="width:' + inspW(b.names)[1] + 'pt"><col style="width:208.9pt"></colgroup>' +
       '<tr><th>ที่</th><th>ชื่อ - สกุล</th><th>ลายมือชื่อ</th><th>หมายเหตุ</th></tr>' +
-      b.names.map(function (n, i) { return '<tr style="height:26pt"><td>' + (i + 1) + '</td><td>' + esc(n) + '</td><td></td>' + (i ? '' : note) + '</tr>'; }).join('') + '</table>';
+      b.names.map(function (n, i) { return '<tr style="height:26pt"><td>' + (i + 1) + '</td><td' + DB(b, 'n' + i) + '>' + esc(n) + '</td><td></td>' + (i ? '' : note) + '</tr>'; }).join('') + '</table>';
   },
   money: function (b) {
-    var ln = function (x) { return '<div class="nml">' + esc(x[0]) + (x.length > 1 ? '<span class="na">' + esc(x[1]) + ' บาท</span>' : '') + '</div>'; };
+    var ln = function (x, s) { return '<div class="nml"><span' + (s ? DB(b, s + '_0') : '') + '>' + esc(x[0]) + '</span>' + (x.length > 1 ? '<span class="na"><span' + (s ? DB(b, s + '_1') : '') + '>' + esc(x[1]) + '</span> บาท</span>' : '') + '</div>'; };
     var R = b.R.concat([['']]);
     return '<table class="ntb nmo"><colgroup><col style="width:233.75pt"><col style="width:233.75pt"></colgroup>' +
       '<tr><td colspan="2" class="nok">การดำเนินงานดังกล่าว ' + (b.ok === true ? '☑' : '☐') + ' ได้รับอนุมัติงบประมาณ/ ' + (b.ok === false ? '☑' : '☐') + ' ไม่ได้รับอนุมัติงบประมาณ ในแผนปฏิบัติการ</td></tr>' +
-      '<tr><td class="nmL">' + b.L.map(ln).join('') + '</td><td class="nmR">' + R.slice(0, 4).map(ln).join('') + '</td></tr></table>';
+      '<tr><td class="nmL">' + b.L.map(function (x, i) { return ln(x, 'L' + i); }).join('') + '</td><td class="nmR">' + R.slice(0, 4).map(function (x, i) { return ln(x, i < b.R.length ? 'R' + i : ''); }).join('') + '</td></tr></table>';
   },
-  nsign: function (b) { return '<div class="nsg"><div>' + esc(b.lines[0]) + '</div>' + b.lines.slice(1).map(function (l) { return '<div class="nsg2">' + esc(l) + '</div>'; }).join('') + '</div>'; },
+  nsign: function (b) { return '<div class="nsg"><div' + DB(b, 'l0') + '>' + esc(b.lines[0]) + '</div>' + b.lines.slice(1).map(function (l, i) { return '<div class="nsg2"' + DB(b, 'l' + (i + 1)) + '>' + esc(l) + '</div>'; }).join('') + '</div>'; },
   cmt: function (b) {
-    var cell = function (c, span) { return '<td' + (span ? ' colspan="2"' : '') + '><div class="ob">' + esc(c.h) + '</div>' + (c.body || []).map(function (l) { var o = typeof l === 'object' ? l : { x: l }; return '<div style="text-align:left' + (o.left ? ';padding-left:' + o.left + 'pt' : '') + (c.sz ? ';font-size:' + c.sz + 'pt' : '') + '">' + esc(o.x) + '</div>'; }).join('') + (c.dots ? '<div>' + NDOTS + '</div>' : '') + c.lines.map(function (l) { return '<div' + (span ? ' class="nc2"' : ' class="nc"') + '>' + esc(l) + '</div>'; }).join('') + '</td>'; };
+    var cell = function (c, span, p) { return '<td' + (span ? ' colspan="2"' : '') + '><div class="ob"' + DB(b, 'h' + p) + '>' + esc(c.h) + '</div>' + (c.body || []).map(function (l, li) { var o = typeof l === 'object' ? l : { x: l }; return '<div style="text-align:left' + (o.left ? ';padding-left:' + o.left + 'pt' : '') + (c.sz ? ';font-size:' + c.sz + 'pt' : '') + '"' + DB(b, 'b' + p + '_' + li) + '>' + esc(o.x) + '</div>'; }).join('') + (c.dots ? '<div>' + NDOTS + '</div>' : '') + c.lines.map(function (l, li) { return '<div' + (span ? ' class="nc2"' : ' class="nc"') + DB(b, 'l' + p + '_' + li) + '>' + esc(l) + '</div>'; }).join('') + '</td>'; };
     return '<table class="ntb ncm" style="' + (b.sp ? 'margin-top:' + b.sp + 'pt' : '') + '"><colgroup><col style="width:233.75pt"><col style="width:233.75pt"></colgroup>' +
-      b.rows.map(function (row) { return '<tr>' + (row.length === 1 ? cell(row[0], 1) : cell(row[0]) + cell(row[1])) + '</tr>'; }).join('') + '</table>';
+      b.rows.map(function (row, ri) { return '<tr>' + (row.length === 1 ? cell(row[0], 1, ri + '_0') : cell(row[0], 0, ri + '_0') + cell(row[1], 0, ri + '_1')) + '</tr>'; }).join('') + '</table>';
   }
 };
 
@@ -3859,7 +3859,7 @@ function pgAttGrid(r) {
     row([{ x0: cA, x1: cE, x: 'ภาษีมูลค่าเพิ่ม', al: 'r', bx: 1, pr: 1 }, { x0: cE, x1: X(68), x: vat ? '7' : '0', blue: 1, al: 'r', bx: 1, pr: 1 }, { x0: X(68), x1: cF, x: '%', al: 'c', bx: 1 }, { x0: cF, x1: cH, x: vat ? bahtD(Math.round((sum - pre) * 100) / 100) : '-', blue: 1, al: 'r', bx: 1, pr: 1 }]),
     row([{ x0: cA, x1: cE, x: bahtText(sum), blue: 1, al: 'c', bx: 1 }, { x0: cE, x1: cF, x: 'รวมทั้งสิ้น', b: 1, al: 'r', bx: 1, pr: 1 }, { x0: cF, x1: cH, x: bahtD(sum), b: 1, blue: 1, al: 'r', bx: 1, pr: 1 }]),
     row([{ x0: 0, x1: cEnd, x: '' }]),
-    row([{ x0: cB, x1: X(59), x: 'โดยเสนอรายชื่อกรรมการตรวจรับ ดังนี้' }, { x0: X(59), x1: cF, x: 'ลงชื่อ', al: 'r' }, { x0: cF, x1: cEnd, x: '', ul: 1 }]),
+    row([{ x0: cB, x1: X(59), x: 'โดยเสนอรายชื่อกรรมการตรวจรับ ดังนี้' }, { x0: X(59), x1: X(66), x: 'ลงชื่อ', al: 'r' }, { x0: X(66), x1: X(95), x: '', ul: 1 }]),   /* DEC13FIX: เส้นลงชื่อกึ่งกลางตรงชื่อ/ตำแหน่ง/วันที่ */
     row([{ x0: cA, x1: cB, x: 'ประธาน' }, { x0: cB, x1: X(46), x: ins[0] || '', blue: 1, ul: 1 }, { x0: X(59), x1: cEnd, x: '( ' + USERS.su.name + ' )', blue: 1, al: 'c' }]),
     row([{ x0: cA, x1: cB, x: 'กรรมการ' }, { x0: cB, x1: X(46), x: ins[1] || '', blue: 1, ul: 1 }, { x0: X(59), x1: cEnd, x: 'หัวหน้าเจ้าหน้าที่พัสดุ', al: 'c' }]),
     row([{ x0: cA, x1: cB, x: 'กรรมการ' }, { x0: cB, x1: X(46), x: ins[2] || '', blue: 1, ul: 1 }, { x0: X(64), x1: X(97), x: '/                    /', ul: 1, al: 'c' }]));
@@ -3932,7 +3932,7 @@ function gridHtml(b) {
       return '<tr style="height:' + rw.h + 'cm">' + gridRow(rw, xs).map(function (c) {
         var st = 'text-align:' + ({ c: 'center', r: 'right' }[c.al] || 'left') + ';' + (c.b ? 'font-weight:700;' : '') + (c.sz ? 'font-size:' + c.sz + 'pt;' : '') + (c.blue ? 'color:#0070C0!important;' : '') +
           (c.ul ? 'border-bottom:.9pt dotted #000;' : '') + (c.line ? 'border-bottom:.75pt solid #000;' : '') + (c.bx ? 'border:.75pt solid #000;' : '') + (c.pl ? 'padding-left:4pt;' : '') + (c.pr ? 'padding-right:4pt;' : '');
-        return '<td' + (c.span > 1 ? ' colspan="' + c.span + '"' : '') + ' style="' + st + '">' + esc(c.x || '') + '</td>';
+        return '<td' + (c.eid ? ' data-bi="' + c.eid + '"' : '') + (c.span > 1 ? ' colspan="' + c.span + '"' : '') + ' style="' + st + '">' + esc(c.x || '') + '</td>';
       }).join('') + '</tr>';
     }).join('') + '</table>';
 }
@@ -4354,14 +4354,35 @@ function loanStyle(m) {
   m.st = 'loan'; m.mg = [1, 1.75, 1.25, 3];
   return m;
 }
+/* DEC15FIX: ข้อความที่แก้บนกระดาษ (DOCEDITS) ใช้กับทุกชนิดบล็อก — ทั้งหน้าจอ/PDF และ Word อ่านจากโมเดลเดียวกัน */
+function DB(b, s, ml) { return b && b.bi ? ' data-bi="' + b.bi + '.' + s + '"' + (ml ? ' data-ml="1"' : '') : ''; }
+function edApply(b, ed) {
+  var k = b.bi, pre = k + '.', any = Object.keys(ed).some(function (x) { return x.indexOf(pre) === 0; });
+  if (b.k === 'grid') { b.rows.forEach(function (rw, ri) { rw.items.forEach(function (it, ii) { it.eid = k + '.' + ri + '.' + ii; if (ed[it.eid] != null) it.x = ed[it.eid]; }); }); return; }
+  if (!any) return;
+  var c0 = JSON.parse(JSON.stringify(b)); Object.keys(c0).forEach(function (x) { b[x] = c0[x]; });
+  var g = function (s) { return ed[pre + s]; }, set = function (o, key, s) { var v = g(s); if (v != null && o) o[key] = v; };
+  if (b.k === 'mh' || b.k === 'nmh' || b.k === 'fmh') { set(b, 'no', 'no'); set(b, 'date', 'date'); set(b, 'subj', 'subj'); if (b.org) set(b, 'org', 'org'); }
+  else if (b.k === 'title' || b.k === 'code') set(b, 'x', 't');
+  else if (b.k === 'tbl') { (b.head || []).forEach(function (h, i) { set(b.head, i, 'h' + i); }); b.rows.forEach(function (row, ri) { var cs = row.c || row; cs.forEach(function (c, ci) { var v = g('c' + ri + '_' + ci); if (v == null) return; if (c && typeof c === 'object') { if (!c.ps) c.x = v; } else cs[ci] = v; });
+    cs.forEach(function (c, ci) { if (c && c.ps) c.ps.forEach(function (p, pi) { var v = g('c' + ri + '_' + ci + '_p' + pi); if (v == null) return; if (p.runs) p.runs = [{ x: v, b: p.runs[0] && p.runs[0].b, sz: p.runs[0] && p.runs[0].sz }]; else p.x = v; }); }); }); }   /* DEC15B */
+  else if (b.k === 'sign' || b.k === 'nsign') b.lines.forEach(function (l, i) { set(b.lines, i, 'l' + i); });
+  else if (b.k === 'sigs') b.items.forEach(function (it, j) { it.forEach(function (l, i) { set(it, i, 'l' + j + '_' + i); }); });
+  else if (b.k === 'fsign') { set(b, 'name', 'name'); set(b, 'pos', 'pos'); }
+  else if (b.k === 'insp') b.names.forEach(function (n, i) { set(b.names, i, 'n' + i); });
+  else if (b.k === 'money') { b.L.forEach(function (x, i) { set(x, 0, 'L' + i + '_0'); if (x.length > 1) set(x, 1, 'L' + i + '_1'); }); b.R.forEach(function (x, i) { set(x, 0, 'R' + i + '_0'); if (x.length > 1) set(x, 1, 'R' + i + '_1'); }); }
+  else if (b.k === 'cmt') b.rows.forEach(function (row, ri) { row.forEach(function (c, ci) { var p = ri + '_' + ci; set(c, 'h', 'h' + p); (c.body || []).forEach(function (l, li) { var v = g('b' + p + '_' + li); if (v == null) return; if (l && typeof l === 'object') l.x = v; else c.body[li] = v; }); (c.lines || []).forEach(function (l, li) { set(c.lines, li, 'l' + p + '_' + li); }); }); });
+}
 function ofModel(type, id) {
   var r = type === 'project' || type === 'blank' || type === 'taxmemo' ? null : req(id); FIN_CUR = { r: r, ty: type };
   var m = type === 'blank' ? (id === 'contract' ? ofContract(null) : id === 'loanret' ? ofLoanRetBlank() : id === 'ngp01' ? ofUseBlank('01') : id === 'ngp02' ? ofUseBlank('02') : id === 'ngp03' ? ofCarryBlank() : ofLoanBlank()) : type === 'contract' ? ofContract(r) : type === 'project' ? ofProject(proj(id)) : type === 'loan' ? ofLoan(r) : type === 'loanret' ? ofLoanRet(r) : type === 'taxmemo' ? ofTaxMemo(id) : SD_BUILD[type] ? SD_BUILD[type](r) : r.type === 'carry' ? ofCarry(r) : r.type === 'change' ? ofChange(r) : ofUse(r);
   if (type === 'loan' || type === 'loanret' || (type === 'blank' && (id === 'loanmemo' || id === 'loanret'))) loanStyle(m);
   var ed = DOCEDITS[type + ':' + id] || {};
-  m.pages.forEach(function (pg, pi) { pg.forEach(function (b, bi) { b.bi = pi + '.' + bi; if (ed[b.bi] != null && (b.k === 'p' || b.k === 'np')) b.runs = [{ x: ed[b.bi] }]; }); });
+  m.pages.forEach(function (pg, pi) { pg.forEach(function (b, bi) { b.bi = pi + '.' + bi; if (ed[b.bi] != null && (b.k === 'p' || b.k === 'np')) b.runs = [{ x: ed[b.bi] }];
+    /* DEC14FIX: แก้ข้อความในช่องของแบบฟอร์มตาราง (ผง.01 หน้า 1–2) ได้ทีละช่อง */
+    edApply(b, ed); }); });
   /* signature grids go row by row, so a page that runs long moves only the last row to the next page */
-  m.pages = m.pages.map(function (pg) { var out = []; pg.forEach(function (b) { if (b.k !== 'sigs' || b.items.length <= 2) return out.push(b); for (var i = 0; i < b.items.length; i += 2) out.push({ k: 'sigs', sp: i ? 4 : b.sp, items: b.items.slice(i, i + 2) }); }); return out; });
+  m.pages = m.pages.map(function (pg) { var out = []; pg.forEach(function (b) { if (b.k !== 'sigs' || b.items.length <= 2) return out.push(b); for (var i = 0; i < b.items.length; i += 2) out.push({ k: 'sigs', sp: i ? 4 : b.sp, items: b.items.slice(i, i + 2), bi: b.bi, io: i }); }); return out; });
   return m;
 }
 /* blocks that do not fit on an A4 page move to a continuation page (same as Word would push them over) */
@@ -4552,29 +4573,29 @@ function paginate(root) {
 }
 /* ---- on screen / PDF (same HTML) ---- */
 function ofRuns(runs) { return runs.map(function (u) { var st = (u.b ? 'font-weight:700;' : '') + (u.sz ? 'font-size:' + u.sz + 'pt;' : ''); return st ? '<span style="' + st + '">' + escI(u.x) + '</span>' : escI(u.x); }).join(''); }
-function ofPara(p) { var st = 'text-align:' + ({ c: 'center', r: 'right' }[p.al] || 'left') + ';' + (p.sp ? 'margin-top:' + p.sp + 'pt;' : '') + (p.ind ? 'text-indent:' + p.ind + 'cm;' : '') + (p.left ? 'margin-left:' + p.left + 'cm;' : '');
-  return '<div style="' + st + '">' + ofRuns(p.runs || [{ x: p.x, b: p.b, sz: p.sz }]) + '</div>'; }
-function ofCell(c, al, tag) {
+function ofPara(p, ex) { var st = 'text-align:' + ({ c: 'center', r: 'right' }[p.al] || 'left') + ';' + (p.sp ? 'margin-top:' + p.sp + 'pt;' : '') + (p.ind ? 'text-indent:' + p.ind + 'cm;' : '') + (p.left ? 'margin-left:' + p.left + 'cm;' : '');
+  return '<div' + (ex || '') + ' style="' + st + '">' + ofRuns(p.runs || [{ x: p.x, b: p.b, sz: p.sz }]) + '</div>'; }
+function ofCell(c, al, tag, ex) {
   c = typeof c === 'object' && c ? c : { x: c };
-  if (c.ps) return '<' + tag + (c.rs ? ' rowspan="' + c.rs + '"' : '') + (c.cs ? ' colspan="' + c.cs + '"' : '') + ' class="ops">' + c.ps.map(ofPara).join('') + '</' + tag + '>';
+  if (c.ps) return '<' + tag + (c.rs ? ' rowspan="' + c.rs + '"' : '') + (c.cs ? ' colspan="' + c.cs + '"' : '') + ' class="ops">' + c.ps.map(function (p, pi) { return ofPara(p, ex ? ex.replace(/ data-ml="1"/, '').replace(/data-bi="([^"]*)"/, 'data-bi="$1_p' + pi + '"') : ''); }).join('') + '</' + tag + '>';
   var st = 'text-align:' + ({ l: 'left', c: 'center', r: 'right' }[c.al || al || 'l']) + ';' + (c.va === 'c' ? 'vertical-align:middle;' : '') + (c.b ? 'font-weight:700;' : '') + (c.sz ? 'font-size:' + c.sz + 'pt;' : '');
-  return '<' + tag + (c.rs ? ' rowspan="' + c.rs + '"' : '') + (c.cs ? ' colspan="' + c.cs + '"' : '') + ' style="' + st + '">' + escI(c.x).replace(/\n/g, '<br>') + '</' + tag + '>';
+  return '<' + tag + (ex || '') + (c.rs ? ' rowspan="' + c.rs + '"' : '') + (c.cs ? ' colspan="' + c.cs + '"' : '') + ' style="' + st + '">' + escI(c.x).replace(/\n/g, '<br>') + '</' + tag + '>';
 }
 function ofBlock(b) {
   if (NGPH[b.k]) return NGPH[b.k](b);
   var sp = b.sp ? 'margin-top:' + b.sp + 'pt;' : '';
-  if (b.k === 'code') return b.plain ? '<div class="ocode ocp' + (b.red ? ' ored' : '') + '">' + esc(b.x) + '</div>' : '<div class="ocode"><b>' + esc(b.x) + '</b></div>';
+  if (b.k === 'code') return b.plain ? '<div class="ocode ocp' + (b.red ? ' ored' : '') + '"' + DB(b, 't') + '>' + esc(b.x) + '</div>' : '<div class="ocode"><b' + DB(b, 't') + '>' + esc(b.x) + '</b></div>';
   if (b.k === 'mh') return '<div class="omh"><img class="okrut" alt="" src="' + KRUT + '"><span class="ott">บันทึกข้อความ</span></div>' +
-    '<div class="ol"><b class="l20">ส่วนราชการ</b>  ' + school() + '</div><div class="ol"><span class="ohalf"><b class="l20">ที่</b>  ' + esc(b.no) + '</span><b class="l20">วันที่</b>  ' + esc(b.date) + '</div><div class="ol osb"><b class="l20">เรื่อง</b><span>' + esc(b.subj) + '</span></div>';
+    '<div class="ol"><b class="l20">ส่วนราชการ</b>  ' + school() + '</div><div class="ol"><span class="ohalf"><b class="l20">ที่</b>  <span' + DB(b, 'no') + '>' + esc(b.no) + '</span></span><b class="l20">วันที่</b>  <span' + DB(b, 'date') + '>' + esc(b.date) + '</span></div><div class="ol osb"><b class="l20">เรื่อง</b><span' + DB(b, 'subj') + '>' + esc(b.subj) + '</span></div>';
   if (b.k === 'grid') return gridHtml(b);
-  if (b.k === 'title') return '<div class="otitle" style="' + (b.sz ? 'font-size:' + b.sz + 'pt;' : '') + '">' + esc(b.x) + '</div>';
+  if (b.k === 'title') return '<div class="otitle"' + DB(b, 't') + ' style="' + (b.sz ? 'font-size:' + b.sz + 'pt;' : '') + '">' + esc(b.x) + '</div>';
   if (b.k === 'gap') return '<div style="height:8pt"></div>';
   if (b.k === 'p') return '<p style="' + sp + (b.ind ? 'text-indent:2.5cm;' : '') + (b.left ? 'margin-left:' + b.left + 'cm;' : '') + (b.al ? 'text-align:' + ({ c: 'center', r: 'right' }[b.al] || 'left') + ';' : '') + '">' + ofRuns(b.runs) + '</p>';
   if (b.k === 'tbl') return '<table class="' + (b.box ? 'obox' : 'otbl') + (b.form ? ' oform' : '') + (b.nb ? ' onb' : '') + '" style="' + sp + 'width:' + b.w.reduce(function (x, y) { return x + y; }, 0) + 'cm"><colgroup>' + b.w.map(function (w) { return '<col style="width:' + w + 'cm">'; }).join('') + '</colgroup>' +
-    (b.head ? '<thead><tr>' + b.head.map(function (h) { return ofCell({ x: h, b: 1, al: 'c' }, 'c', 'th'); }).join('') + '</tr></thead>' : '') +
-    '<tbody>' + b.rows.map(function (row) { var cs = row.c || row; return '<tr' + (row.h ? ' style="height:' + row.h + 'cm"' : '') + '>' + cs.map(function (c, i) { return ofCell(c, b.al && b.al[i], 'td'); }).join('') + '</tr>'; }).join('') + '</tbody></table>';
-  if (b.k === 'sign') return '<div class="osign" style="' + sp + (b.c ? 'margin-left:0;' : '') + '">' + b.lines.map(function (l, i) { return '<div' + sigPad(b.lines, i) + '>' + esc(l) + '</div>'; }).join('') + '</div>';
-  if (b.k === 'sigs') return '<div class="osigs" style="' + sp + '">' + b.items.map(function (it) { return '<div>' + it.map(function (l, i) { return '<div' + sigPad(it, i) + '>' + esc(l) + '</div>'; }).join('') + '</div>'; }).join('') + '</div>';
+    (b.head ? '<thead><tr>' + b.head.map(function (h, hi) { return ofCell({ x: h, b: 1, al: 'c' }, 'c', 'th', DB(b, 'h' + hi, 1)); }).join('') + '</tr></thead>' : '') +
+    '<tbody>' + b.rows.map(function (row, ri) { var cs = row.c || row; return '<tr' + (row.h ? ' style="height:' + row.h + 'cm"' : '') + '>' + cs.map(function (c, i) { return ofCell(c, b.al && b.al[i], 'td', DB(b, 'c' + ri + '_' + i, 1)); }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  if (b.k === 'sign') return '<div class="osign" style="' + sp + (b.c ? 'margin-left:0;' : '') + '">' + b.lines.map(function (l, i) { return '<div' + sigPad(b.lines, i) + DB(b, 'l' + i) + '>' + esc(l) + '</div>'; }).join('') + '</div>';
+  if (b.k === 'sigs') return '<div class="osigs" style="' + sp + '">' + b.items.map(function (it, j) { return '<div>' + it.map(function (l, i) { return '<div' + sigPad(it, i) + DB(b, 'l' + ((b.io || 0) + j) + '_' + i) + '>' + esc(l) + '</div>'; }).join('') + '</div>'; }).join('') + '</div>';
   return '';
 }
 function cbHtml(h) { return h.replace(/☑/g, '<span class="cb on">☑</span>').replace(/☐/g, '<span class="cb">☐</span>'); }
@@ -4882,17 +4903,24 @@ function vDoc() {
   var m = ofModel(ty, S.doc.id), ek = docKey(), ed = DOCEDITS[ek], nEd = ed ? Object.keys(ed).length : 0, can = canEditDoc(), editing = can && S.docEdit === ek;
   var draft = !!SD_BUILD[ty] && !SD_REAL[ty]; if (!editing && S.docEdit === ek) S.docEdit = null;
   $('view').innerHTML = '<div class="row between" style="gap:10px;align-items:center;margin-bottom:12px"><button type="button" class="back sm" data-back>' + T('btn_back') + '</button><span class="row" style="gap:8px;align-items:center">' +
-    (can ? '<button type="button" class="sm' + (editing ? ' primary' : '') + '" id="docEdit">' + (editing ? '✓ เสร็จสิ้นการแก้ไข' : '✎ แก้ไขข้อความ') + '</button>' : '') + docIcons(ty, S.doc.id, true) + '</span></div>' + docNoBar(ty) +
+    (can ? '<button type="button" class="sm' + (editing ? ' primary' : '') + '" id="docEdit">' + (editing ? '✓ เสร็จสิ้นการแก้ไข' : '✎ แก้ไขข้อความ') + '</button>' : '') + '<button type="button" class="sm" id="docPrint" title="' + esc(L.d_printbtn_tip || DEF.d_printbtn_tip) + '">' + T('d_printbtn') + '</button>' /* DEC16FIX */ + docIcons(ty, S.doc.id, true) + '</span></div>' + docNoBar(ty) +
     (draft ? '<div class="note" style="border-color:#E5A23A;background:#FFF6E6">ร่างเอกสารของ' + SD_OFFICE[ty] + ' ระบบเติมข้อมูลจากคำขอให้ รูปแบบและถ้อยคำจะปรับให้ตรงแบบฟอร์มจริงเมื่อได้ไฟล์จาก' + SD_OFFICE[ty] + '</div>' : '<div class="note">' + (SD_REAL[ty] ? 'แบบตามไฟล์จริงของ' + SD_OFFICE[ty] + ' ระบบเติมข้อมูลจากคำขอให้ ตรวจและแก้ข้อความได้ก่อนพิมพ์' + (/memo/.test(ty) ? ' เลขที่ งป เว้นไว้ให้เขียนเอง' : '') : T(ty === 'project' ? 'note_project' : 'note_memo_real')) + '</div>') +
     (editing ? '<div class="note" style="margin-top:8px">คลิกที่ย่อหน้าบนกระดาษเพื่อแก้ข้อความได้ทันที ไฟล์ PDF และ Word จะใช้ข้อความที่แก้</div>' : '') +
     (nEd ? '<div class="note row between" style="margin-top:8px;gap:8px"><span>แก้ไขข้อความแล้ว ' + nEd + ' ย่อหน้า ไฟล์ที่พิมพ์จะใช้ข้อความที่แก้</span><button type="button" class="sm" id="docReset">คืนข้อความเดิม</button></div>' : '') +
     '<div class="paperwrap ofit' + (editing ? ' editing' : '') + '"><div class="ofin" id="ofin">' + ofHtml(m) + '</div></div>';
   if ($('docNoIn')) $('docNoIn').onchange = function () { var d0 = docNoDef(ty, req(S.doc.id)); if (d0) { d0.set(this.value.trim()); try { if (window.SYNC && SYNC.flush) SYNC.flush(); } catch (e) { /* saved on next sync */ } vDoc(); } };
   if ($('docEdit')) $('docEdit').onclick = function () { S.docEdit = editing ? null : ek; vDoc(); };
+  if ($('docPrint')) $('docPrint').onclick = function () {   /* DEC16FIX */
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    var t0 = document.title, b = document.body, done = function () { b.classList.remove('docprint'); document.title = t0; window.removeEventListener('afterprint', done); };
+    document.title = fileSafe(ofModel(ty, S.doc.id).name); b.classList.add('docprint'); window.addEventListener('afterprint', done);
+    var go = function () { try { window.print(); } catch (e) { done(); } };
+    if (!document.fonts || document.fonts.status === 'loaded') go(); else document.fonts.ready.then(go);
+  };
   if ($('docReset')) $('docReset').onclick = function () { delete DOCEDITS[ek]; S.docEdit = null; vDoc(); toast('t_doc_reset'); };
-  var arm = function () { if (!editing) return; [].forEach.call(document.querySelectorAll('#ofin [data-bi]'), function (el) { el.contentEditable = 'true'; el.spellcheck = false; el.oninput = function () { (DOCEDITS[ek] = DOCEDITS[ek] || {})[el.dataset.bi] = el.innerText.replace(/\s*\n\s*/g, ' ').trim(); }; }); };
+  var arm = function () { if (!editing) return; [].forEach.call(document.querySelectorAll('#ofin [data-bi]'), function (el) { el.contentEditable = 'true'; el.spellcheck = false; el.oninput = function () { (DOCEDITS[ek] = DOCEDITS[ek] || {})[el.dataset.bi] = el.dataset.ml ? el.innerText.replace(/[ \t]*\n[ \t]*/g, '\n').trim() : el.innerText.replace(/\s*\n\s*/g, ' ').trim(); }; }); };
   var lay = function () { var el = $('ofin'); if (!el) return; el.style.zoom = 1; paginate(el); fitPapers(); arm(); };
-  lay(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if ($('ofin') && !$('ofin').dataset.done) { $('ofin').dataset.done = 1; $('ofin').innerHTML = ofHtml(m); lay(); } });
+  var of0 = $('ofin'); lay(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (of0 && $('ofin') === of0 && !of0.dataset.done) { $('ofin').dataset.done = 1; $('ofin').innerHTML = ofHtml(m); lay(); } });
 }
 
 render();

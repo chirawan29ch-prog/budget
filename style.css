@@ -1130,3 +1130,8 @@ input[type=date],input[type=datetime-local]{max-width:100%;min-width:0;box-sizin
 .hmact{row-gap:12px}.dunit{font-size:.42em;font-weight:600;margin-left:8px;color:#D5E2FA;letter-spacing:0;white-space:nowrap}
 
 [hidden]{display:none!important}
+
+/* DEC15FIX */ .editing td[data-bi],.editing th[data-bi]{outline-offset:-2px}.editing [data-bi]:empty{display:inline-block;min-width:2.5em;min-height:1em}
+
+/* DEC16FIX พิมพ์เอกสาร (ปุ่ม 🖨 พิมพ์) */
+@media print{ @page{size:A4;margin:0} html,body{background:#fff!important;margin:0!important;padding:0!important} body.docprint{zoom:1!important} body.docprint>*:not(#mainBox){display:none!important} body.docprint #mainBox{display:block!important;margin:0!important;padding:0!important;max-width:none!important} body.docprint #mainBox>*:not(#view){display:none!important} body.docprint #view{margin:0!important;padding:0!important;max-width:none!important} body.docprint #view>*:not(.paperwrap){display:none!important} body.docprint .paperwrap{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;overflow:visible!important;zoom:1!important;height:auto!important} body.docprint #ofin{zoom:1!important;transform:none!important;margin:0!important} body.docprint #ofin .a4{margin:0!important;box-shadow:none!important;border:0!important;break-after:page;page-break-after:always} body.docprint #ofin .a4:last-child{break-after:auto;page-break-after:auto} body.docprint [data-bi]{outline:0!important;background:none!important} } 
