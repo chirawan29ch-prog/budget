@@ -1,6 +1,6 @@
 
 /* ===================== wording (admin-editable) ===================== */
-var DEF = { d_printbtn: 'พิมพ์ (คมชัด)', d_printbtn_tip: 'พิมพ์ตัวหนังสือจริง คมที่สุด (เลือก "บันทึกเป็น PDF" ในหน้าต่างพิมพ์ได้)',
+var DEF = { rt_type_h: '⌨️ พิมพ์ข้อความบอก', rt_type_hint: 'พิมพ์อย่างเดียวก็ส่งได้เหมือนเดิม', rt_img_h: '✍️ เขียนบนเอกสาร / แนบภาพ', rt_draw: '✍️ เขียนบนเอกสารของเรื่องนี้', rt_draw_hint: 'เปิดหน้าเอกสาร แล้วเขียนด้วย Apple Pencil หรือนิ้วบนไอแพดได้เลย', rt_up: '🖼 อัปโหลดภาพที่เขียนไว้', rt_up_hint: 'เช่น เขียนในแอป Notes/GoodNotes แล้วบันทึกเป็นภาพ หรือถ่ายรูปกระดาษ (เลือกได้หลายภาพ) · แคปจอแล้วกด Ctrl+V วางได้', rt_need: 'ต้องมีข้อความหรือภาพอย่างน้อย 1 อย่าง', rt_edit: '✏️ เขียนต่อ', rt_view: '🔍 กดดูภาพใหญ่', rt_see_img: 'ดูจุดที่ต้องแก้ไขในภาพแนบ', e_note_or_img: 'พิมพ์รายการที่ต้องแก้ไข หรือแนบภาพอย่างน้อย 1 ภาพ', rt_max: 'แนบภาพได้สูงสุด {n} ภาพ', rt_pasted: 'วางภาพแล้ว', rt_added: 'แนบภาพแล้ว {n} ภาพ', rt_pick: 'เลือกเอกสารที่จะเขียน', rt_loading: 'กำลังเตรียมหน้าเอกสาร…', rt_nothing: 'ยังไม่ได้เขียนอะไรบนเอกสาร', rt_done: 'แนบไปกับการส่งคืน', rt_cancel: 'ยกเลิก', rt_discard: 'ทิ้งที่เขียน? กดอีกครั้ง', rt_t_pen: 'ปากกา', rt_t_hl: 'ไฮไลต์', rt_t_ell: 'วง', rt_t_txt: 'พิมพ์', rt_t_era: 'ยางลบ', rt_t_undo: 'ย้อนกลับ', rt_fg_draw: 'นิ้วเขียนได้', rt_fg_scroll: 'นิ้วเลื่อนหน้า', rt_foot: 'เขียนได้ทุกหน้า · ใช้ Apple Pencil แล้วนิ้วจะเปลี่ยนเป็นเลื่อนหน้าให้เอง (กดปุ่ม ✋ เพื่อสลับ) · กด ✓ แล้วระบบเก็บหน้าที่เขียนเป็นภาพ หน้าละ 1 ภาพ', rt_n_imgs: '📎 {n} ภาพ', dl_print: 'พิมพ์ (คมชัด)', t_printing: 'กำลังเตรียมพิมพ์…', rdel_btn: 'ลบคำขอ', rdel_sure: 'ยืนยันลบ?', rdel_busy: 'กำลังลบ…', rdel_done: 'ลบคำขอ {n} แล้ว', rdel_fail: 'ลบไม่สำเร็จ: {e}', d_printbtn: 'พิมพ์ (คมชัด)', d_printbtn_tip: 'พิมพ์ตัวหนังสือจริง คมที่สุด (เลือก "บันทึกเป็น PDF" ในหน้าต่างพิมพ์ได้)',
   app_title: 'ระบบบริหารงบประมาณ', app_year: 'ปีงบประมาณ 2570', school_name: 'โรงเรียนสุวรรณพลับพลาพิทยาคม', school_sub: 'สังกัดสำนักงานเขตพื้นที่การศึกษามัธยมศึกษากรุงเทพมหานคร เขต 1', view_as: 'สลับผู้ใช้ (เฉพาะพรีวิว)',
   demo_txt: 'พรีวิวด้วยข้อมูลสมมติ ทุกปุ่มใช้ได้จริง รีเฟรชหน้าเพื่อเริ่มใหม่', who_none: '— ยังไม่เข้าสู่ระบบ —', role_admin: 'ผู้ดูแลระบบ', btn_logout: 'ออกจากระบบ',
   lg_badge: 'สำหรับบุคลากรของโรงเรียน', lg_title: 'ยินดีต้อนรับสู่ระบบบริหารงบประมาณ', lg_sub: 'เข้าสู่ระบบเพื่อขออนุมัติใช้งบประมาณ ติดตามสถานะ และดูงบคงเหลือของโครงการ ข้อมูลทั้งหมดเป็นข้อมูลภายในโรงเรียน',
@@ -396,6 +396,17 @@ function docNoBar(ty) {
   var r = req(S.doc.id), d = docNoDef(ty, r); if (!d) return '';
   return '<div class="note row" style="gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px"><label for="docNoIn" style="margin:0">' + d.lab + ' <span class="muted" style="font-weight:400">(ไม่บังคับ)</span></label><div class="pfx" style="max-width:300px;flex:1 1 220px"><span>' + esc(d.pre) + '</span><input id="docNoIn" value="' + esc(d.get) + '" placeholder="ว่าง = เว้นให้เขียนเอง" aria-label="' + esc(d.lab) + '"><span>' + esc(d.suf) + '</span></div><span class="small muted">พิมพ์แล้วกด Enter เลขจะขึ้นในเอกสารทันที</span></div>';
 }
+/* DEC17FIX: ปุ่มลบท้ายแถว — กด 1 ครั้งขึ้น "ยืนยันลบ?" กดซ้ำภายใน 5 วินาทีจึงลบ (ลบแถว DATABASE และสัญญายืมเงินของเรื่องนั้นด้วย) */
+document.addEventListener('click', function (e) {
+  var b = e.target && e.target.closest ? e.target.closest('[data-rdel]') : null; if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  var r = req(b.dataset.rdel); if (!r || !S.u || !S.u.admin || !window.REQ_DELETE || b.disabled) return;
+  if (!b.dataset.armed) { b.dataset.armed = 1; b.textContent = L.rdel_sure; b.classList.add('armed'); setTimeout(function () { if (b.isConnected && !b.disabled) { delete b.dataset.armed; b.textContent = L.rdel_btn; b.classList.remove('armed'); } }, 5000); return; }
+  b.disabled = true; b.textContent = L.rdel_busy;
+  var nm = reqNo(r) + ' ' + r.title;
+  window.REQ_DELETE(r.id, { db: !!r.dbNo, loan: r.track === 'loan' || !!r.loan }).then(function () { render(); toast('rdel_done', { n: nm }); },
+    function (er) { b.disabled = false; delete b.dataset.armed; b.classList.remove('armed'); b.textContent = L.rdel_btn; toast('rdel_fail', { e: (er && er.message) || er }); });
+}, true);
 function delBox(r) {
   if (!r || !S.u || !S.u.admin || !window.REQ_DELETE || !$('view')) return;
   var loan = r.track === 'loan' || !!r.loan;
@@ -908,7 +919,7 @@ function complete(r, by, at, lk, lv) {
 function paperHand(r, by, at, fromTeacher) { var c = pending(r); if (!c) return; c.how = 'paper'; c.recBy = by; c.missing = []; c.byAt = at; if (fromTeacher) { c.from = r.owner; c.by = by; } else { c.by = r.owner; } }
 function paperRole(r) { var nx = steps(r).slice(r.step + 1).filter(function (x) { return x.role !== 'teacher'; })[0]; return nx ? nx.role : 'plan'; }
 function confirmSet(r, by, at, how, missing) { var p = pending(r); if (p) { p.by = by; p.byAt = at; p.how = how || 'manual'; p.missing = missing || []; } }
-function sendBack(r, by, at, note) { r.log.push({ step: r.step, at: at, by: by, k: 'lg_return', v: { note: note }, back: true }); r.status = 'returned'; r.note = note; if (!cur(r).online) { r.custody.push({ at: at, from: by, to: 'teacher', by: null, step: r.step }); if (r.paper) paperHand(r, by, at, false); } }
+function sendBack(r, by, at, note, imgs) { r.log.push({ step: r.step, at: at, by: by, k: 'lg_return', v: imgs && imgs.length ? { note: note, imgs: imgs } : { note: note }, back: true }); r.status = 'returned'; r.note = note; if (!cur(r).online) { r.custody.push({ at: at, from: by, to: 'teacher', by: null, step: r.step }); if (r.paper) paperHand(r, by, at, false); } }
 function resubmit(r, by, at) { r.log.push({ step: 0, at: at, by: by, k: 'lg_resubmit', v: {} }); r.status = 'active'; r.note = ''; r.step = 1; }
 function reject(r, by, at, note) { r.log.push({ step: r.step, at: at, by: by, k: 'lg_reject', v: { note: note }, back: true }); r.status = 'rejected'; r.note = note; r.custody.push({ at: at, from: by, to: 'teacher', by: null, step: r.step }); if (r.paper) paperHand(r, by, at, false); }
 function docsInSet(r) {
@@ -1765,7 +1776,7 @@ function render() {
     return '<button type="button" data-tab="' + k + '" class="' + (S.tab === k && !S.open && !S.doc ? 'on' : '') + '">' + T(TABKEY[k]) + b + '</button>';
   }).join('') + '</span>';
   if (S.doc && S.doc.type !== 'project' && S.u && (restricted(req(S.doc.id), S.u) || lenderOnly(req(S.doc.id), S.u))) { S.open = S.doc.id; S.doc = null; }
-  if (S.doc) vDoc(); else if (S.open) { vDetail(req(S.open)); delBox(req(S.open)); } else ({ mine: vMine, budget: vBudget, new: vNew, queue: vQueue, all: vAll, overview: vOverview, loans: vLoans, tax: vTax, carryin: function () { return window.vCarryin && window.vCarryin(); }, register: vRegister, paper: vPaper, recur: vRecur, site: vSite, board: vBoard, dash: vDash, users: vUsers, imp: vImp })[S.tab]();
+  if (S.doc) vDoc(); else if (S.open) { vDetail(req(S.open)); } else ({ mine: vMine, budget: vBudget, new: vNew, queue: vQueue, all: vAll, overview: vOverview, loans: vLoans, tax: vTax, carryin: function () { return window.vCarryin && window.vCarryin(); }, register: vRegister, paper: vPaper, recur: vRecur, site: vSite, board: vBoard, dash: vDash, users: vUsers, imp: vImp })[S.tab]();
   $('chgCount').textContent = Object.keys(DEF).filter(function (k) { return L[k] !== DEF[k]; }).length;
 }
 document.addEventListener('click', function (e) {
@@ -1833,7 +1844,7 @@ function statusLine(r) {
   if (r.status === 'done' && r.hand) return '<span class="chip c-ok">' + T('st_closed_hand') + '</span>' + (r.payer && USERS[r.payer] ? ' <span class="small">' + T('st_hand_note', { name: USERS[r.payer].name }) + '</span>' : '');
   if (r.status === 'done') return '<span class="chip c-ok">' + T(r.type === 'change' ? 'st_closed_change' : r.type === 'carry' ? 'st_closed_carry' : r.track === 'loan' ? 'st_closed_loan' : 'st_closed_bill') + '</span>';
   if (r.status === 'rejected') return '<span class="chip c-bad">' + T('st_rejected') + '</span> <span class="muted small">' + esc(r.note) + '</span>';
-  if (r.status === 'returned') return '<span class="chip c-bad">' + T('st_returned') + '</span> <span class="muted small">' + esc(r.note) + '</span>';
+  if (r.status === 'returned') return '<span class="chip c-bad">' + T('st_returned') + '</span> <span class="muted small">' + esc(r.note) + (lastRetImgs(r).length ? ' ' + T('rt_n_imgs', { n: lastRetImgs(r).length }) : '') + '</span>';
   var p = pending(r);
   if (p) return '<span class="chip c-wait">' + T('st_handoff') + '</span> <span class="muted small">' + T('st_handoff_to', { to: holderTxt(p.to, r) }) + '</span>';
   return '<span class="chip c-info">' + T('st_step', { i: r.step + 1, n: steps(r).length }) + '</span> <span class="small">' + T('s_' + cur(r).s) + '</span>';
@@ -2185,7 +2196,7 @@ function vNew0() {
     '<div class="small" style="margin-top:8px" id="trSum">' + trSumHtml(d) + '</div></div>';
   var head = (d.editId ? '<button type="button" class="back sm" data-open="' + d.editId + '">' + T('btn_back') + '</button>' : '') +
     '<h2>' + T(d.editId ? 'edit_title' : 'menu_new') + (d.editId ? ' ' + reqNo(req(d.editId)) : '') + '</h2><div class="muted small" style="margin-top:4px">' + T(d.editId ? 'edit_sub' : 'new_sub') + '</div>' +
-    (d.editId ? '<div class="note" style="margin-top:10px">' + T('a_resubmit_text', { note: req(d.editId).note }) + '</div>' : '');
+    (d.editId ? '<div class="note" style="margin-top:10px">' + T('a_resubmit_text', { note: req(d.editId).note }) + rimgThumbs(lastRetImgs(req(d.editId)), false) + '</div>' : '');
   if (d.forUser) head = '<h2>' + T('pp_title') + '</h2><div class="muted small" style="margin-top:4px">' + T('pp_sub') + '</div><div class="note row between" style="margin-top:10px;gap:8px"><b>' + T('pp_for', { name: USERS[d.forUser].name }) + '</b><button type="button" class="sm" id="ppChange">' + T('pp_change') + '</button></div>';
   var scanBox = !d.forUser ? '' : '<label for="ppScan">' + T('pp_scan') + '</label><input id="ppScan" type="file" accept="image/*,application/pdf"><div class="small muted" style="margin-top:4px">' + (d.scanName ? '<b style="color:var(--ok)">' + T('pp_scan_ok', { name: esc(d.scanName) }) + '</b>' : T('pp_scan_hint')) + '</div>';
   /* big option cards, so every choice clearly looks pressable */
@@ -2410,12 +2421,12 @@ function vAll() {
   var nPend = REQS.filter(pending).length;
   $('view').innerHTML = '<div class="row between"><h2>' + T('menu_all') + '</h2><input id="q" placeholder="ค้นหาเรื่อง ชื่อ หรือเลขที่" value="' + esc(S.q) + '" style="max-width:280px" aria-label="ค้นหา"></div>' + '<div class="muted small">ทุกเรื่องของโรงเรียน · เจ้าหน้าที่ทุกงานและผู้บริหารเห็นทั้งหมด</div>' + sumRowHtml() +
     '<div class="seg" style="margin:12px 0">' + [['active', 'fl_active'], ['lost', 'fl_lost'], ['returned', 'fl_returned'], ['done', 'fl_done'], ['all', 'fl_all']].map(function (x) { return '<button type="button" data-filter="' + x[0] + '" class="' + (f === x[0] ? 'on' : '') + '">' + T(x[1]) + (x[0] === 'lost' ? ' (' + nPend + ')' : '') + '</button>'; }).join('') + '</div>' +
-    (list.length ? '<div class="table"><table><thead><tr><th>' + T('no_label') + '</th><th>' + T('col_title') + '</th><th>' + T('role_teacher') + '</th><th class="n">' + T('col_amount') + '</th><th>' + T('col_step') + '</th><th>' + T('col_holder') + '</th><th>' + (f === 'done' ? 'เสร็จเมื่อ' : T('col_wait')) + '</th></tr></thead><tbody>' +
+    (list.length ? '<div class="table"><table><thead><tr><th>' + T('no_label') + '</th><th>' + T('col_title') + '</th><th>' + T('role_teacher') + '</th><th class="n">' + T('col_amount') + '</th><th>' + T('col_step') + '</th><th>' + T('col_holder') + '</th><th>' + (f === 'done' ? 'เสร็จเมื่อ' : T('col_wait')) + '</th>' + (S.u.admin && window.REQ_DELETE ? '<th></th>' : '') /* DEC17FIX */ + '</tr></thead><tbody>' +
       list.map(function (r) {
         var p = pending(r), h = holderView(r);
         return '<tr class="click" data-open="' + r.id + '"><td class="num">' + noCell(r) + '</td><td>' + esc(r.title) + '<div>' + trackChip(r) + '</div></td><td class="small">' + esc(USERS[r.owner].name) + '</td><td class="n">' + baht(r.actual || r.amount) + '</td>' +
           '<td class="small" style="min-width:250px">' + (r.status === 'active' ? T('s_' + cur(r).s) : statusLine(r)) + miniHtml(r) + '</td>' +
-          '<td class="small">' + (r.status === 'done' ? '<span class="muted">' + T('holder_closed') + '</span>' : p ? '<span style="color:var(--wait)">' + T('holder_moving', { to: t('role_' + p.to) }) + '</span>' : (h === 'teacher' ? esc(USERS[r.owner].name) : roleT(h))) + '</td><td>' + (r.status === 'done' ? '<span class="small">' + d8(doneAt(r)) + '</span>' : ageChip(r)) + '</td></tr>';
+          '<td class="small">' + (r.status === 'done' ? '<span class="muted">' + T('holder_closed') + '</span>' : p ? '<span style="color:var(--wait)">' + T('holder_moving', { to: t('role_' + p.to) }) + '</span>' : (h === 'teacher' ? esc(USERS[r.owner].name) : roleT(h))) + '</td><td>' + (r.status === 'done' ? '<span class="small">' + d8(doneAt(r)) + '</span>' : ageChip(r)) + '</td>' + (S.u.admin && window.REQ_DELETE ? '<td class="rdelc"><button type="button" class="sm danger rdel" data-sb="off" data-rdel="' + r.id + '">' + esc(L.rdel_btn) + '</button></td>' : '') + '</tr>';
       }).join('') + '</tbody></table></div>' : '<div class="card empty">' + T('all_empty') + '</div>');
   $('q').oninput = function () { S.q = this.value; var pos = this.selectionStart; (S.tab === 'queue' ? vQueue : vAll)(); $('q').focus(); $('q').setSelectionRange(pos, pos); };
 }
@@ -2791,7 +2802,7 @@ function actionPanel0(r, u) {
       '<div id="missBox" hidden style="margin-top:10px"><div class="small" style="font-weight:600">' + T('recv_missing_lbl') + '</div>' + ds.map(function (k) { return '<label style="font-weight:400;display:flex;gap:8px;align-items:center;margin:4px 0"><input type="checkbox" class="miss" value="' + k + '" style="width:auto"> ' + esc(t(k)) + '</label>'; }).join('') +
       '<div style="margin-top:8px">' + btn('danger', 'missing-ok', 'btn_recv_missing_ok') + '</div></div>');
   }
-  if (canResubmit(r, u)) return box('a_resubmit_title', txt('a_resubmit_text', { note: r.note }) + btn('primary', 'resubmit', 'btn_resubmit'));
+  if (canResubmit(r, u)) return box('a_resubmit_title', txt('a_resubmit_text', { note: r.note }) + rimgThumbs(lastRetImgs(r), false) /* DEC19FIX */ + btn('primary', 'resubmit', 'btn_resubmit'));
   if (!canAct(r, u)) {
     if (r.status !== 'active') return '';
     var s = cur(r), p2 = pending(r);
@@ -2806,7 +2817,7 @@ function actionPanel0(r, u) {
     btn('primary', 'consent-ok', 'btn_consent_ok') + '<label for="aNote">' + T('f_consent_note') + '</label><textarea id="aNote" rows="2"></textarea><div style="margin-top:8px">' + btn('danger', 'consent-no', 'btn_consent_no') + '</div>');
   if (k === 'apply') return box(title, txt('a_apply_text') + '<div class="table" style="margin:4px 0 12px"><table><tbody>' + r.transfers.map(function (x) { return '<tr><td>' + esc(srcLabel(x, 1)) + ' → ' + esc(pjCode(proj(a.project)) + ' ' + proj(a.project).name + (r.offPlan ? ' (' + r.offAct + ')' : ' (' + a.fund + ')')) + '</td><td class="n">' + baht(x.amount) + '</td></tr>'; }).join('') + '</tbody></table></div>' + btn('primary', 'ok', 'btn_apply'));
   if (k === 'carry_rec') return box(title, txt('a_carry_text', { amount: baht(r.amount), fund: a.fund, act: pjCode(proj(a.project)) + ' ' + proj(a.project).name }) + btn('primary', 'ok', 'btn_carry_rec'));
-  if (k === 'plan_check') return box(title, sw + dbNoField(r) + txt('a_plan_check_text') + (r.type === 'use' ? '<label for="aSup">เจ้าหน้าที่พัสดุกลุ่มบริหาร (ลงนามใน ผง. 01)</label><select id="aSup" style="max-width:100%;width:320px;margin-bottom:10px"><option value="">เว้นว่างไว้ลงนามเอง</option>' + SUPPLY_LIST.map(function (nm) { return '<option value="' + esc(nm) + '"' + (pgSup(r) === nm ? ' selected' : '') + '>' + esc(supLabel(nm)) + '</option>'; }).join('') + '</select><label for="aSupTxt" style="font-weight:400">หรือพิมพ์ชื่อเจ้าหน้าที่พัสดุเอง (ถ้าไม่มีในรายการ)</label><input id="aSupTxt" value="' + esc(SUPPLY_LIST.indexOf(pgSup(r)) >= 0 ? '' : pgSup(r)) + '" placeholder="เช่น นางสาว… " style="max-width:100%;width:320px;margin-bottom:6px"><div style="margin-bottom:10px"><button type="button" class="sm" data-a="sup-add">' + T('btn_sup_add') + '</button></div>' + (SUPPLY_X.length ? '<div class="small muted" style="margin:0 0 10px">' + T('sup_added_lbl') + ' ' + SUPPLY_X.map(function (nm, i) { return '<span class="chip c-mute" style="margin:2px 4px 2px 0">' + esc(nm) + ' <button type="button" class="link" data-a="sup-del" data-n="' + i + '" aria-label="ลบ">×</button></span>'; }).join('') + '</div>' : '') : '') + (r.type === 'use' ? '<label for="aPgNo">เลขที่ ผง. 01 <span class="muted small" style="font-weight:400">· ใช้เลขเดียวกับบันทึกข้อความ แก้ไขได้</span></label><input id="aPgNo" value="' + esc(pgNo(r)) + '" style="max-width:100%;width:200px;margin-bottom:10px" inputmode="numeric">' : '') + (r.type === 'use' ? '<label for="aLane">' + T('lane_lbl') + '</label><select id="aLane" style="max-width:100%;width:320px;margin-bottom:10px"><option value="ok"' + (r.lane !== 'no' ? ' selected' : '') + '>' + t('lane_ok') + '</option><option value="no"' + (r.lane === 'no' ? ' selected' : '') + '>' + t('lane_no') + '</option></select>' : '') + (r.type === 'use' && r.kind !== 'svc' ? '<label style="font-weight:400;display:flex;gap:8px;align-items:flex-start;margin:0 0 10px"><input type="checkbox" id="aVat" style="width:auto;flex:none;margin-top:4px"' + (r.vat ? ' checked' : '') + '><span style="flex:1 1 auto;min-width:0">ร้านค้าคิดภาษีมูลค่าเพิ่ม 7% (แยกยอดก่อนภาษีและภาษีในรายละเอียดแนบท้าย)</span></label>' : '') + btn('primary', 'ok', 'btn_plan_ok') + '<label for="aNote">' + T('f_return_note') + '</label><textarea id="aNote" rows="2"></textarea><div style="margin-top:8px">' + btn('danger', 'back', 'btn_return') + '</div>');
+  if (k === 'plan_check') return box(title, sw + dbNoField(r) + txt('a_plan_check_text') + (r.type === 'use' ? '<label for="aSup">เจ้าหน้าที่พัสดุกลุ่มบริหาร (ลงนามใน ผง. 01)</label><select id="aSup" style="max-width:100%;width:320px;margin-bottom:10px"><option value="">เว้นว่างไว้ลงนามเอง</option>' + SUPPLY_LIST.map(function (nm) { return '<option value="' + esc(nm) + '"' + (pgSup(r) === nm ? ' selected' : '') + '>' + esc(supLabel(nm)) + '</option>'; }).join('') + '</select><label for="aSupTxt" style="font-weight:400">หรือพิมพ์ชื่อเจ้าหน้าที่พัสดุเอง (ถ้าไม่มีในรายการ)</label><input id="aSupTxt" value="' + esc(SUPPLY_LIST.indexOf(pgSup(r)) >= 0 ? '' : pgSup(r)) + '" placeholder="เช่น นางสาว… " style="max-width:100%;width:320px;margin-bottom:6px"><div style="margin-bottom:10px"><button type="button" class="sm" data-a="sup-add">' + T('btn_sup_add') + '</button></div>' + (SUPPLY_X.length ? '<div class="small muted" style="margin:0 0 10px">' + T('sup_added_lbl') + ' ' + SUPPLY_X.map(function (nm, i) { return '<span class="chip c-mute" style="margin:2px 4px 2px 0">' + esc(nm) + ' <button type="button" class="link" data-a="sup-del" data-n="' + i + '" aria-label="ลบ">×</button></span>'; }).join('') + '</div>' : '') : '') + (r.type === 'use' ? '<label for="aPgNo">เลขที่ ผง. 01 <span class="muted small" style="font-weight:400">· ใช้เลขเดียวกับบันทึกข้อความ แก้ไขได้</span></label><input id="aPgNo" value="' + esc(pgNo(r)) + '" style="max-width:100%;width:200px;margin-bottom:10px" inputmode="numeric">' : '') + (r.type === 'use' ? '<label for="aLane">' + T('lane_lbl') + '</label><select id="aLane" style="max-width:100%;width:320px;margin-bottom:10px"><option value="ok"' + (r.lane !== 'no' ? ' selected' : '') + '>' + t('lane_ok') + '</option><option value="no"' + (r.lane === 'no' ? ' selected' : '') + '>' + t('lane_no') + '</option></select>' : '') + (r.type === 'use' && r.kind !== 'svc' ? '<label style="font-weight:400;display:flex;gap:8px;align-items:flex-start;margin:0 0 10px"><input type="checkbox" id="aVat" style="width:auto;flex:none;margin-top:4px"' + (r.vat ? ' checked' : '') + '><span style="flex:1 1 auto;min-width:0">ร้านค้าคิดภาษีมูลค่าเพิ่ม 7% (แยกยอดก่อนภาษีและภาษีในรายละเอียดแนบท้าย)</span></label>' : '') + btn('primary', 'ok', 'btn_plan_ok') + '<label for="aNote">' + T('f_return_note') + '</label>' + retBox(r) /* DEC19FIX */ + '<div style="margin-top:8px">' + btn('danger', 'back', 'btn_return') + '</div>');
   if (k === 'print') return box(title, txt('a_print_text') + '<div class="small" style="font-weight:600">' + T('a_print_list') + '</div><div class="stack small" style="gap:4px;margin:4px 0 12px">' +
     '<span><button type="button" class="link" data-doc="memo" data-id="' + r.id + '">' + T('dset_memo') + '</button>' + docIcons('memo', r.id) + '</span><span><button type="button" class="link" data-doc="project" data-id="' + bookId(a.project, a.id) + '">' + T('dset_project') + '</button>' + docIcons('project', bookId(a.project, a.id)) + '</span>' +
     (r.type === 'use' && r.track === 'loan' ? '<span><button type="button" class="link" data-doc="loan" data-id="' + r.id + '">' + T('dset_loan') + '</button>' + docIcons('loan', r.id) + '</span><span><button type="button" class="link" data-doc="contract" data-id="' + r.id + '">' + T('dset_contract') + '</button>' + docIcons('contract', r.id) + '</span>' : '') + '</div>' + btn('primary', 'ok', 'btn_print_sent') + '<div class="small muted" style="margin-top:8px">' + T('a_print_note') + '</div>');
@@ -2838,6 +2849,173 @@ function insBox(r) {
     (supIsHire(r) ? '<label for="aHd">วันที่ในใบส่งมอบงาน (ผู้รับจ้างลงนามแล้วจึงกรอก · เว้นว่างได้ จะพิมพ์เป็นเส้นประให้เขียนมือ)</label><input id="aHd" type="date" style="max-width:200px" value="' + esc(r.handDate || '') + '">' : '') + '</div>';
 }
 function showIprev() { var p = $('aIprev'); if (p) p.innerHTML = phThumbs(tmpIns, 'i'); }
+/* DEC19FIX: ส่งคืนเพื่อแก้ไขพร้อมภาพ — พิมพ์ข้อความ และ/หรือ เขียนบนเอกสาร (Apple Pencil/นิ้ว) หรืออัปโหลดภาพ · ครูเห็นภาพในกล่องขอให้แก้ไข */
+var RET_TMP = {}, RET_MAX = 6, RIMG_REG = [];
+function retImgs(r) { return RET_TMP[r.id] || (RET_TMP[r.id] = []); }
+function lastRetImgs(r) { for (var i = (r.log || []).length - 1; i >= 0; i--) { var l = r.log[i]; if (l.k === 'lg_return') return (l.v && l.v.imgs) || []; } return []; }
+function rimgThumbs(imgs, edit) {
+  if (!imgs || !imgs.length) return '';
+  var k = RIMG_REG.push(imgs.slice()) - 1;
+  return '<div class="rthumbs">' + imgs.map(function (src, i) {
+    return '<div class="rth"><button type="button" class="rthi" data-rview="' + k + '" data-ri="' + i + '" aria-label="ดูภาพ"><img src="' + esc(src) + '" alt=""></button>' +
+      (edit ? '<div class="rthb"><button type="button" class="link" data-ra="edit" data-n="' + i + '">' + esc(L.rt_edit) + '</button><button type="button" class="link rdel2" data-ra="del" data-n="' + i + '" aria-label="ลบภาพ">✕</button></div>' : '<div class="rthb"><span>' + esc(L.rt_view) + '</span></div>') + '</div>';
+  }).join('') + '</div>';
+}
+function retBox(r) {
+  return '<div class="rgrid"><div class="rcol"><div class="rh">' + T('rt_type_h') + '</div><textarea id="aNote" rows="4"></textarea><div class="small muted">' + T('rt_type_hint') + '</div></div>' +
+    '<div class="rcol" id="rimgBox" data-rid="' + r.id + '"><div class="rh">' + T('rt_img_h') + '</div>' +
+    '<button type="button" class="rbig" data-ra="draw"><b class="rb1">' + T('rt_draw') + '</b><span class="rb2">' + T('rt_draw_hint') + '</span></button>' +
+    '<button type="button" class="rbig" data-ra="up"><b class="rb1">' + T('rt_up') + '</b><span class="rb2">' + T('rt_up_hint') + '</span></button><input type="file" id="rimgFile" accept="image/*" multiple hidden>' +
+    '<div id="rimgList">' + rimgThumbs(retImgs(r), true) + '</div></div></div><div class="small muted" style="margin:6px 0 0">' + T('rt_need') + '</div>';
+}
+function rimgRefresh(r) { var el = $('rimgList'); if (el) el.innerHTML = rimgThumbs(retImgs(r), true); }
+function rimgAdd(r, d) { var a = retImgs(r); if (a.length >= RET_MAX) { toast('rt_max', { n: RET_MAX }); return false; } a.push(d); rimgRefresh(r); return true; }
+document.addEventListener('click', function (e) {
+  var v = e.target.closest && e.target.closest('[data-rview]');
+  if (v) { e.preventDefault(); var imgs = RIMG_REG[+v.dataset.rview] || [], src = imgs[+v.dataset.ri]; if (!src) return; var d = document.createElement('div'); d.className = 'plb'; d.innerHTML = '<img src="' + esc(src) + '" alt="">'; document.body.appendChild(d); return; }
+  var b = e.target.closest && e.target.closest('[data-ra]'); if (!b) return;
+  var box = $('rimgBox'), r = box && req(box.dataset.rid); if (!r) return; e.preventDefault();
+  var a = b.dataset.ra, n = +b.dataset.n;
+  if (a === 'up') return $('rimgFile').click();
+  if (a === 'del') { retImgs(r).splice(n, 1); return rimgRefresh(r); }
+  if (a === 'edit') { var src = retImgs(r)[n]; if (!src) return; return rdOpen({ title: L.rt_edit, load: function () { return rdLoadImg(src).then(function (im) { return [im]; }); }, single: true, done: function (out) { if (out[0]) { retImgs(r)[n] = out[0]; rimgRefresh(r); } } }); }
+  if (a === 'draw') return rdPick(r);
+});
+document.addEventListener('change', function (e) {
+  if (!e.target || e.target.id !== 'rimgFile') return; var box = $('rimgBox'), r = box && req(box.dataset.rid); if (!r) return;
+  [].forEach.call(e.target.files, function (f) { if (/^image\//.test(f.type)) shrinkFile(f, 1800, function (d) { rimgAdd(r, d); }); }); e.target.value = '';
+});
+document.addEventListener('paste', function (e) {
+  var box = $('rimgBox'), r = box && req(box.dataset.rid); if (!r || $('rdraw') || !e.clipboardData) return;
+  var fs = [].filter.call(e.clipboardData.items || [], function (it) { return it.kind === 'file' && /^image\//.test(it.type); }); if (!fs.length) return;
+  e.preventDefault(); fs.forEach(function (it) { var f = it.getAsFile(); if (f) shrinkFile(f, 1800, function (d) { if (rimgAdd(r, d)) toast('rt_pasted'); }); });
+});
+/* ---- เลือกเอกสาร แล้วเขียน ---- */
+function rdDocs(r) {
+  var l = [{ lab: t('dset_memo'), type: 'memo' }];
+  if (r.qform) l.push({ lab: 'ใบเสนอราคา/ใบประมาณการ (ที่ระบบทำ)', type: 'quotef' });
+  (r.quotes && r.quotes.length ? r.quotes : r.quote ? [{ d: r.quote, n: r.quoteName }] : []).forEach(function (q, i) { if (q && q.d && /^data:image\/|^https?:/.test(q.d) && !/^data:application\/pdf/.test(q.d)) l.push({ lab: 'ไฟล์แนบ: ' + (q.n || ('ใบเสนอราคา ' + (i + 1))), img: q.d }); });
+  if (r.type === 'use' && r.track === 'loan') { l.push({ lab: t('dset_loan'), type: 'loan' }); l.push({ lab: t('dset_contract'), type: 'contract' }); }
+  if (r.paperScan && /^data:image\//.test(r.paperScan)) l.push({ lab: 'ใบคำขอกระดาษ (สแกน)', img: r.paperScan });
+  return l;
+}
+function rdPick(r) {
+  var docs = rdDocs(r);
+  var ov = document.createElement('div'); ov.id = 'rdraw'; ov.className = 'rdraw';
+  ov.innerHTML = '<div class="rdpick"><h3>' + esc(L.rt_pick) + '</h3>' + docs.map(function (d, i) { return '<button type="button" class="rdpk" data-i="' + i + '">' + esc(d.lab) + '</button>'; }).join('') + '<button type="button" class="rdpk rdx">' + esc(L.rt_cancel) + '</button></div>';
+  document.body.appendChild(ov);
+  ov.onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return; ov.remove(); if (b.classList.contains('rdx')) return;
+    var d = docs[+b.dataset.i];
+    rdOpen({ title: d.lab, load: function () { return d.img ? rdLoadImg(d.img).then(function (im) { return [im]; }) : rdDocPages(d.type, r.id); }, done: function (out) { out.forEach(function (x) { rimgAdd(r, x); }); } });
+  };
+}
+function rdLoadImg(src) { return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { no(new Error('img')); }; im.src = src; }); }
+function rdDocPages(type, id) {
+  return loadLib('lib/html2canvas.min.js').then(function () {
+    var m = ofModel(type, id), host = document.createElement('div'); host.className = 'ofin'; host.style.cssText = 'position:absolute;left:-30000px;top:0;width:21cm;background:#fff'; document.body.appendChild(host);
+    return Promise.all(['21px THSarabunPSKDoc', 'bold 21px THSarabunPSKDoc'].map(function (f) { return document.fonts && document.fonts.load ? document.fonts.load(f).catch(function () {}) : null; })).then(function () {
+      host.innerHTML = ofHtml(m); paginate(host);
+      var pages = [].slice.call(host.querySelectorAll('.a4')), out = [], p = Promise.resolve();
+      pages.forEach(function (pg) { p = p.then(function () { return window.html2canvas(pg, { scale: 1.6, backgroundColor: '#FFFFFF', logging: false, onclone: pdfCollapse }).then(function (c) { out.push(c); }); }); });
+      return p.then(function () { host.remove(); return out; }, function (e) { host.remove(); throw e; });
+    });
+  });
+}
+/* ---- หน้าต่างเขียน: ปากกา ไฮไลต์ วง พิมพ์ สี ขนาดเส้น ยางลบ ย้อนกลับ · Apple Pencil เขียน นิ้วเลื่อนหน้า (สลับได้) ---- */
+function rdOpen(o) {
+  var ov = document.createElement('div'); ov.id = 'rdraw'; ov.className = 'rdraw';
+  var C = ['#E11D48', '#2563EB', '#111111'];
+  ov.innerHTML = '<div class="rdtb">' +
+    '<button type="button" data-t="pen" class="on">✏️ ' + esc(L.rt_t_pen) + '</button><button type="button" data-t="hl">🖍 ' + esc(L.rt_t_hl) + '</button><button type="button" data-t="ell">⬭ ' + esc(L.rt_t_ell) + '</button><button type="button" data-t="txt">T ' + esc(L.rt_t_txt) + '</button><button type="button" data-t="era">🧽 ' + esc(L.rt_t_era) + '</button>' +
+    '<span class="rdsep"></span>' + C.map(function (c, i) { return '<button type="button" class="rdc' + (i ? '' : ' on') + '" data-c="' + c + '" style="--c:' + c + '" aria-label="สี"></button>'; }).join('') +
+    '<button type="button" data-w="1" class="rdw on" aria-label="เส้นเล็ก"><i style="width:6px;height:6px"></i></button><button type="button" data-w="2" class="rdw" aria-label="เส้นใหญ่"><i style="width:12px;height:12px"></i></button>' +
+    '<span class="rdsep"></span><button type="button" data-x="undo">↶ ' + esc(L.rt_t_undo) + '</button><button type="button" data-x="finger" class="rdfg"></button>' +
+    '<span class="rdsp"></span><span class="rdpn"></span><button type="button" data-x="cancel">' + esc(L.rt_cancel) + '</button><button type="button" data-x="ok" class="rdok">✓ ' + esc(L.rt_done) + '</button></div>' +
+    '<div class="rdsc" id="rdsc"><div class="rdld">' + esc(L.rt_loading) + '</div></div><div class="rdft">' + esc(L.rt_foot) + '</div>';
+  document.body.appendChild(ov); document.documentElement.classList.add('rdlock');
+  var sc = ov.querySelector('#rdsc'), P = window.__RDP = [], hist = [], tool = 'pen', col = C[0], wid = 1, finger = true, penSeen = false;
+  var fgBtn = ov.querySelector('.rdfg'), setFg = function () { fgBtn.textContent = finger ? '✋ ' + L.rt_fg_draw : '✋ ' + L.rt_fg_scroll; fgBtn.classList.toggle('on', finger); };
+  setFg();
+  var close = function () { ov.remove(); document.documentElement.classList.remove('rdlock'); };
+  var draw = function (pg, tmp) {
+    var cx = pg.cv.getContext('2d'), k = pg.cv.width / 1000; cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1; cx.drawImage(pg.bg, 0, 0, pg.cv.width, pg.cv.height);
+    pg.s.concat(tmp ? [tmp] : []).forEach(function (s) {
+      cx.save(); cx.lineCap = 'round'; cx.lineJoin = 'round';
+      if (s.t === 'hl') { cx.globalCompositeOperation = 'multiply'; cx.strokeStyle = 'rgba(250,204,21,.55)'; cx.lineWidth = 22 * k * s.w; }
+      else { cx.strokeStyle = s.c; cx.fillStyle = s.c; cx.lineWidth = 3.2 * k * s.w; }
+      if (s.t === 'pen' || s.t === 'hl') { var p = s.p; cx.beginPath(); cx.moveTo(p[0][0], p[0][1]); if (p.length < 3) { cx.lineTo(p[p.length - 1][0] + 0.1, p[p.length - 1][1]); } else { for (var i = 1; i < p.length - 1; i++) { var mx = (p[i][0] + p[i + 1][0]) / 2, my = (p[i][1] + p[i + 1][1]) / 2; cx.quadraticCurveTo(p[i][0], p[i][1], mx, my); } cx.lineTo(p[p.length - 1][0], p[p.length - 1][1]); } cx.stroke(); }
+      else if (s.t === 'ell') { cx.beginPath(); cx.ellipse((s.a[0] + s.b[0]) / 2, (s.a[1] + s.b[1]) / 2, Math.abs(s.b[0] - s.a[0]) / 2 + 1, Math.abs(s.b[1] - s.a[1]) / 2 + 1, 0, 0, Math.PI * 2); cx.stroke(); }
+      else if (s.t === 'txt') { cx.font = '600 ' + Math.round(30 * k * (s.w > 1 ? 1.35 : 1)) + 'px THSarabunPSKDoc, "TH SarabunPSK", sans-serif'; cx.textBaseline = 'top'; String(s.s).split('\n').forEach(function (ln, i) { cx.fillText(ln, s.a[0], s.a[1] + i * 32 * k * (s.w > 1 ? 1.35 : 1)); }); }
+      cx.restore();
+    });
+  };
+  var pt = function (pg, e) { var rc = pg.cv.getBoundingClientRect(); return [(e.clientX - rc.left) * pg.cv.width / rc.width, (e.clientY - rc.top) * pg.cv.height / rc.height]; };
+  var hit = function (pg, q) {
+    var k = pg.cv.width / 1000, R = 16 * k, idx = -1;
+    pg.s.forEach(function (s, i) {
+      if (s.t === 'pen' || s.t === 'hl') { var RR = s.t === 'hl' ? R + 11 * k * s.w : R; for (var j = 0; j < s.p.length; j++) { var p1 = s.p[j], p2 = s.p[Math.min(j + 1, s.p.length - 1)], dx = p2[0] - p1[0], dy = p2[1] - p1[1], L2 = dx * dx + dy * dy, tt = L2 ? Math.max(0, Math.min(1, ((q[0] - p1[0]) * dx + (q[1] - p1[1]) * dy) / L2)) : 0, ex = p1[0] + tt * dx - q[0], ey = p1[1] + tt * dy - q[1]; if (ex * ex + ey * ey < RR * RR) { idx = i; break; } } }
+      else if (s.t === 'ell') { var cxx = (s.a[0] + s.b[0]) / 2, cyy = (s.a[1] + s.b[1]) / 2, rx = Math.abs(s.b[0] - s.a[0]) / 2 + 1, ry = Math.abs(s.b[1] - s.a[1]) / 2 + 1, d = Math.sqrt(Math.pow((q[0] - cxx) / rx, 2) + Math.pow((q[1] - cyy) / ry, 2)); if (Math.abs(d - 1) * Math.min(rx, ry) < R) idx = i; }
+      else if (s.t === 'txt') { var fs = 30 * k * (s.w > 1 ? 1.35 : 1), wdt = pg.cv.getContext('2d').measureText ? String(s.s).length * fs * 0.45 : 200; if (q[0] > s.a[0] - R && q[0] < s.a[0] + wdt + R && q[1] > s.a[1] - R && q[1] < s.a[1] + fs * String(s.s).split('\n').length + R) idx = i; }
+    });
+    return idx;
+  };
+  var bindPg = function (pg, pi) {
+    var cur = null, last = null;
+    pg.cv.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'pen' && !penSeen) { penSeen = true; finger = false; setFg(); }
+      if (e.pointerType === 'touch' && !finger) { last = [e.clientX, e.clientY]; pg.cv.setPointerCapture(e.pointerId); return; }
+      e.preventDefault(); pg.cv.setPointerCapture(e.pointerId); var q = pt(pg, e);
+      if (tool === 'era') { var i = hit(pg, q); if (i >= 0) { hist.push({ pi: pi, op: 'del', s: pg.s[i], at: i }); pg.s.splice(i, 1); draw(pg); } cur = { era: 1 }; return; }
+      if (tool === 'txt') { cur = null; return rdText(pg, pi, q, e); }
+      cur = tool === 'ell' ? { t: 'ell', a: q, b: q, c: col, w: wid } : { t: tool, p: [q], c: col, w: wid };
+    });
+    pg.cv.addEventListener('pointermove', function (e) {
+      if (last) { sc.scrollTop -= e.clientY - last[1]; sc.scrollLeft -= e.clientX - last[0]; last = [e.clientX, e.clientY]; return; }
+      if (!cur) return; e.preventDefault(); var q = pt(pg, e);
+      if (cur.era) { var i = hit(pg, q); if (i >= 0) { hist.push({ pi: pi, op: 'del', s: pg.s[i], at: i }); pg.s.splice(i, 1); draw(pg); } return; }
+      if (cur.t === 'ell') cur.b = q; else cur.p.push(q);
+      if (!pg.raf) pg.raf = requestAnimationFrame(function () { pg.raf = 0; if (cur) draw(pg, cur.era ? null : cur); });
+    });
+    var up = function () { last = null; if (cur && !cur.era) { pg.s.push(cur); hist.push({ pi: pi, op: 'add' }); draw(pg); } cur = null; };
+    pg.cv.addEventListener('pointerup', up); pg.cv.addEventListener('pointercancel', up);
+  };
+  var rdText = function (pg, pi, q, e) {
+    var rc = pg.cv.getBoundingClientRect(), wr = pg.cv.parentNode, wrc = wr.getBoundingClientRect(), ta = document.createElement('textarea');
+    ta.className = 'rdti'; ta.rows = 1; ta.style.left = (e.clientX - wrc.left) + 'px'; ta.style.top = (e.clientY - wrc.top) + 'px'; ta.style.color = col; ta.style.fontSize = Math.round(30 * (rc.width / 1000) * (wid > 1 ? 1.35 : 1)) + 'px';
+    wr.appendChild(ta); setTimeout(function () { ta.focus(); }, 0);
+    var fin = function () { if (ta.dataset.done) return; ta.dataset.done = 1; var v = ta.value.trim(); ta.onblur = null; if (ta.isConnected) ta.remove(); if (v) { pg.s.push({ t: 'txt', a: q, s: v, c: col, w: wid }); hist.push({ pi: pi, op: 'add' }); draw(pg); } };
+    ta.onblur = fin; ta.onkeydown = function (ev) { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); fin(); } if (ev.key === 'Escape') { ta.value = ''; fin(); } };
+  };
+  var pnUpd = function () { var el = ov.querySelector('.rdpn'); if (!el || P.length < 2) { if (el) el.textContent = ''; return; } var top = sc.scrollTop + 40, i = 0; P.forEach(function (pg, j) { if (pg.wr.offsetTop <= top) i = j; }); el.textContent = 'หน้า ' + (i + 1) + '/' + P.length; };
+  sc.addEventListener('scroll', pnUpd);
+  ov.querySelector('.rdtb').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.t) { tool = b.dataset.t; [].forEach.call(ov.querySelectorAll('[data-t]'), function (x) { x.classList.toggle('on', x === b); }); return; }
+    if (b.dataset.c) { col = b.dataset.c; [].forEach.call(ov.querySelectorAll('[data-c]'), function (x) { x.classList.toggle('on', x === b); }); if (tool === 'era' || tool === 'hl') { tool = 'pen'; [].forEach.call(ov.querySelectorAll('[data-t]'), function (x) { x.classList.toggle('on', x.dataset.t === 'pen'); }); } return; }
+    if (b.dataset.w) { wid = +b.dataset.w; [].forEach.call(ov.querySelectorAll('[data-w]'), function (x) { x.classList.toggle('on', x === b); }); return; }
+    var x = b.dataset.x;
+    if (x === 'undo') { var h = hist.pop(); if (!h) return; var pg = P[h.pi]; if (h.op === 'add') pg.s.pop(); else pg.s.splice(h.at, 0, h.s); draw(pg); return; }
+    if (x === 'finger') { finger = !finger; setFg(); return; }
+    if (x === 'cancel') { if (hist.length && !confirmIn(b)) return; return close(); }
+    if (x === 'ok') {
+      var act = document.activeElement; if (act && act.classList && act.classList.contains('rdti')) act.blur();
+      var out = P.filter(function (pg) { return o.single || pg.s.length; }).map(function (pg) { draw(pg); return pg.cv.toDataURL('image/jpeg', 0.82); });
+      if (!out.length || (o.single && !hist.length)) { if (o.single && !hist.length) return close(); return toast('rt_nothing'); }
+      close(); o.done(out); toast('rt_added', { n: out.length });
+    }
+  });
+  var confirmIn = function (b) { if (b.dataset.armed) return true; b.dataset.armed = 1; var t0 = b.textContent; b.textContent = L.rt_discard; setTimeout(function () { if (b.isConnected) { delete b.dataset.armed; b.textContent = t0; } }, 4000); return false; };
+  o.load().then(function (imgs) {
+    sc.innerHTML = '';
+    imgs.forEach(function (im, i) {
+      var wr = document.createElement('div'); wr.className = 'rdpg'; var cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; wr.appendChild(cv); sc.appendChild(wr);
+      var pg = { cv: cv, bg: im, s: [], wr: wr }; P.push(pg); draw(pg); bindPg(pg, i);
+    });
+    pnUpd();
+  }, function () { close(); toast('t_make_fail'); });
+}
+
 function bindActions(r) {
   tmpPhotos = []; tmpIns = (r.insPhotos || []).slice(); setTimeout(showIprev, 0);
   var ip = $('aIp'); if (ip) ip.onchange = function () { [].forEach.call(ip.files, function (f) { var rd = new FileReader(); rd.onload = function () { shrinkImg(rd.result, 1600, function (d) { tmpIns.push(d); showIprev(); }); }; rd.readAsDataURL(f); }); };
@@ -2871,7 +3049,7 @@ function bindActions(r) {
           return after('t_track', { track: tn });
         case 'sample': tmpPhotos.push(samplePhoto(r.title.slice(0, 18), 200 + tmpPhotos.length * 40)); return showPrev();
         case 'samplei': shrinkImg(samplePhoto(r.title.slice(0, 18), 300 + tmpIns.length * 45), 1200, function (d) { tmpIns.push(d); showIprev(); }); return;
-        case 'back': if (!note) { $('aNote').focus(); return err('e_note_return'); } sendBack(r, u.id, now, note); return after('t_returned');
+        case 'back': var rims = RET_TMP[r.id] || []; if (!note && !rims.length) { $('aNote').focus(); return err('e_note_or_img'); } sendBack(r, u.id, now, note || t('rt_see_img'), rims.slice()); delete RET_TMP[r.id]; return after('t_returned');
         case 'consent-ok':
           r.consents[u.id] = true; var mine = r.transfers.filter(function (x) { return srcOwner(x) === u.id; }).reduce(function (s2, x) { return s2 + x.amount; }, 0);
           r.log.push({ step: r.step, at: now, by: u.id, k: 'lg_consent', v: { name: u.name, amount: baht(mine) } });
@@ -4884,12 +5062,26 @@ function ofSave(kind, type, id) {
 }
 var FI_PDF = '<svg viewBox="0 0 32 38" aria-hidden="true"><path d="M3 2h18l8 8v24a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#E5402F"/><path d="M21 2v6a2 2 0 0 0 2 2h6z" fill="#F7A398"/><text x="15" y="29" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">PDF</text></svg>';
 var FI_DOC = '<svg viewBox="0 0 32 38" aria-hidden="true"><path d="M3 2h18l8 8v24a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#2B5DD1"/><path d="M21 2v6a2 2 0 0 0 2 2h6z" fill="#9DB8F2"/><text x="15" y="29" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">W</text></svg>';
+var FI_PRN = '<svg viewBox="0 0 32 38" aria-hidden="true"><rect x="8" y="4" width="16" height="10" rx="1.5" fill="#fff" stroke="#475569" stroke-width="2"/><rect x="2" y="12" width="28" height="15" rx="3.5" fill="#475569"/><circle cx="25" cy="17" r="1.6" fill="#86EFAC"/><rect x="8" y="22" width="16" height="12" rx="1.5" fill="#fff" stroke="#475569" stroke-width="2"/><path d="M11 27h10M11 30.5h7" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/></svg>';
+/* DEC18FIX: พิมพ์เอกสารโดยไม่ต้องเปิดหน้าเอกสาร — วางหน้ากระดาษไว้นอกจอ แล้วใช้หน้าต่างพิมพ์ของเบราว์เซอร์ (ตัวหนังสือจริง คมชัด / บันทึกเป็น PDF ได้) */
+function printDoc(type, id) {
+  var m; try { m = ofModel(type, id); } catch (e) { toast('t_make_fail'); return; }
+  var old = document.getElementById('prhost'); if (old) old.remove();
+  var host = document.createElement('div'); host.id = 'prhost'; host.className = 'ofin'; host.setAttribute('aria-hidden', 'true');
+  host.style.cssText = 'position:absolute;left:-30000px;top:0;width:21cm'; host.innerHTML = ofHtml(m); document.body.appendChild(host);
+  var t0 = document.title, b = document.body;
+  var done = function () { b.classList.remove('prhost'); document.title = t0; window.removeEventListener('afterprint', done); var h = document.getElementById('prhost'); if (h) h.remove(); };
+  var go = function () { try { host.innerHTML = ofHtml(m); paginate(host); } catch (e) { /* ใช้ตามที่วางไว้ */ } document.title = fileSafe(m.name); b.classList.add('prhost'); window.addEventListener('afterprint', done); try { window.print(); } catch (e) { done(); } };
+  toast('t_printing');
+  if (!document.fonts || !document.fonts.load) return go();
+  Promise.all(['21px THSarabunPSKDoc', 'bold 21px THSarabunPSKDoc'].map(function (f) { return document.fonts.load(f).catch(function () {}); })).then(function () { return document.fonts.ready; }).then(go, go);
+}
 function docIcons(type, id, big) {
   if (type === 'project') return '<span class="dlset' + (big ? ' big' : '') + '"><button type="button" class="dlb" data-dl="book" data-dt="project" data-di="' + id + '" title="' + esc(t('dl_pdf')) + '" aria-label="' + esc(t('dl_pdf')) + '">' + FI_PDF + (big ? '<span>' + T('dl_pdf') + '</span>' : '') + '</button></span>';
-  return '<span class="dlset' + (big ? ' big' : '') + '"><button type="button" class="dlb" data-dl="pdf" data-dt="' + type + '" data-di="' + id + '" title="' + esc(t('dl_pdf')) + '" aria-label="' + esc(t('dl_pdf')) + '">' + FI_PDF + (big ? '<span>' + T('dl_pdf') + '</span>' : '') + '</button>' +
+  return '<span class="dlset' + (big ? ' big' : '') + '">' + (big ? '' : '<button type="button" class="dlb dlp" data-dl="print" data-dt="' + type + '" data-di="' + id + '" title="' + esc(t('dl_print')) + '" aria-label="' + esc(t('dl_print')) + '">' + FI_PRN + '</button>') /* DEC18FIX */ + '<button type="button" class="dlb" data-dl="pdf" data-dt="' + type + '" data-di="' + id + '" title="' + esc(t('dl_pdf')) + '" aria-label="' + esc(t('dl_pdf')) + '">' + FI_PDF + (big ? '<span>' + T('dl_pdf') + '</span>' : '') + '</button>' +
     '<button type="button" class="dlb" data-dl="docx" data-dt="' + type + '" data-di="' + id + '" title="' + esc(t('dl_doc')) + '" aria-label="' + esc(t('dl_doc')) + '">' + FI_DOC + (big ? '<span>' + T('dl_doc') + '</span>' : '') + '</button></span>';
 }
-document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-dl]'); if (!b) return; e.preventDefault(); if (b.dataset.dl === 'book') return bookPdf(b.dataset.di); ofSave(b.dataset.dl, b.dataset.dt, b.dataset.di); });
+document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-dl]'); if (!b) return; e.preventDefault(); if (b.dataset.dl === 'book') return bookPdf(b.dataset.di); if (b.dataset.dl === 'print') return printDoc(b.dataset.dt, b.dataset.di); ofSave(b.dataset.dl, b.dataset.dt, b.dataset.di); });
 function vDoc() {
   var ty = S.doc.type;
   if (ty === 'project') {
