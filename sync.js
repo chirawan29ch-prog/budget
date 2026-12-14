@@ -124,7 +124,7 @@
       short: role === 'director' ? 'ผอ.' + p.name.replace(TITLE, '').split(' ')[0] : p.name.replace(TITLE, 'ครู'), pin: p.must ? null : 'set', disabled: p.status === 'ปิดใช้งาน' };
     if (roles.length > 1) u.roles = roles.slice();
     if (role !== 'teacher' && role !== 'director') u.fdept = p.dept || '';
-    u.duty = p.duty || '';
+    u.duty = p.duty || ''; u.sduty = p.sduty || '';   /* DEC27FIX */
     if (p.must) u.tempPin = roles.length === 1 && roles[0] === 'teacher' ? '2570' : '••••';
     return u;
   }
@@ -749,24 +749,33 @@
   /* ข้อมูลของฉัน: ตำแหน่ง + หน้าที่ (ต่อท้ายชื่อในบันทึกข้อความ) */
   window.PROFILE_SAVE = function (o) {
     var me = USERS[S.u.id] || S.u;
-    return callB('profileSave', { pos: o.pos != null ? o.pos : me.pos, duty: o.duty != null ? o.duty : (me.duty || '') }).then(function (res) {
-      [me, S.u].forEach(function (u) { if (u) { u.pos = res.pos || u.pos; u.duty = res.duty; } }); return res;
+    var sd = o.sduty != null ? o.sduty : (me.sduty || '');   /* DEC27FIX */
+    return callB('profileSave', { pos: o.pos != null ? o.pos : me.pos, duty: o.duty != null ? o.duty : (me.duty || ''), sduty: sd }).then(function (res) {
+      [me, S.u].forEach(function (u) { if (u) { u.pos = res.pos || u.pos; u.duty = res.duty; u.sduty = res.sduty != null ? res.sduty : sd; } });
+      if (res.sduty == null && o.sduty != null) say('ช่อง "เมื่อฉันทำงานของงานการเงิน" ยังไม่ขึ้นชีต (ใช้ได้ในเครื่องนี้) — ต้องวาง Api.gs ใหม่แล้ว Deploy', 9000);
+      return res;
     }, function (e) { say('บันทึกหน้าที่ไม่สำเร็จ: ' + failMsg(e), 7000); throw e; });
   };
   function profOpen() {
-    var me = USERS[S.u.id] || S.u, pl = ['ครู', 'ครูผู้ช่วย', 'รองผู้อำนวยการโรงเรียน', 'ผู้อำนวยการโรงเรียน', 'ครูอัตราจ้าง', 'เจ้าหน้าที่'], other = pl.indexOf(me.pos) < 0;
+    var me = USERS[S.u.id] || S.u, fin = (me.roles || [me.role]).indexOf('finance') >= 0 || S.u.role === 'finance', pl = ['ครู', 'ครูผู้ช่วย', 'รองผู้อำนวยการโรงเรียน', 'ผู้อำนวยการโรงเรียน', 'ครูอัตราจ้าง', 'เจ้าหน้าที่'], other = pl.indexOf(me.pos) < 0;
     var d = document.createElement('div'); d.id = 'profM';
     d.style.cssText = 'position:fixed;inset:0;background:rgba(15,20,50,.45);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px';
-    d.innerHTML = '<section class="card" role="dialog" aria-modal="true" aria-labelledby="profH" style="max-width:440px;width:100%;margin:0;max-height:92vh;overflow:auto"><h3 id="profH" style="margin:0 0 4px">ข้อมูลของฉัน</h3><div class="small muted" style="margin-bottom:10px">ใช้พิมพ์ต่อท้ายชื่อในบันทึกข้อความทุกฉบับ กรอกครั้งเดียว ระบบจำไว้</div>' +
+    d.innerHTML = '<style>#profM .pfcard{border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;background:#fff}#profM .pfcard h4{margin:0 0 2px;font-size:16px;color:#312e81}#profM .pfcard input{margin-top:6px}#profM .pfex{background:#f8fafc;border-radius:8px;padding:8px 10px;font-size:13.5px;color:#334155;margin-top:8px;line-height:1.5}#profM .pfex b{color:#1d4ed8}#profM .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style><section class="card" role="dialog" aria-modal="true" aria-labelledby="profH" style="max-width:520px;width:100%;margin:0;max-height:92vh;overflow:auto"><h3 id="profH" style="margin:0 0 4px">ข้อมูลของฉัน</h3><div class="small muted" style="margin-bottom:10px">ใช้พิมพ์ต่อท้ายชื่อในบันทึกข้อความทุกฉบับ กรอกครั้งเดียว ระบบจำไว้</div>' +
       '<label>ชื่อ - สกุล</label><input value="' + esc(me.name) + '" disabled>' +
       '<label for="pfPos">ตำแหน่ง</label><select id="pfPos">' + pl.map(function (x) { return '<option' + (x === me.pos ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '<option value="__o"' + (other ? ' selected' : '') + '>อื่น ๆ (พิมพ์เอง)</option></select>' +
       '<input id="pfPosO" value="' + esc(other ? me.pos : '') + '" placeholder="พิมพ์ตำแหน่ง" style="margin-top:6px"' + (other ? '' : ' hidden') + '>' +
-      '<label for="pfDuty">หน้าที่ / งานที่รับผิดชอบ</label><input id="pfDuty" value="' + esc(me.duty || '') + '" placeholder="เช่น หัวหน้างานยานพาหนะ กลุ่มบริหารงบประมาณ">' +
-      '<div class="small muted" style="margin-top:4px" id="pfEx"></div><div class="err" id="pfErr" style="margin-top:6px"></div>' +
+      '<div class="pfcard"><h4>📄 เมื่อฉันขออนุมัติใช้งบ (เจ้าของเรื่อง / โครงการ)</h4><div class="small muted">ใช้ในบันทึกขออนุมัติใช้งบ งป.01/02/03, ใบประมาณการ, ขอยืมเงิน</div>' +
+      '<label for="pfDuty" class="sr">หน้าที่เมื่อขออนุมัติใช้งบ</label><input id="pfDuty" value="' + esc(me.duty || '') + '" placeholder="เช่น หัวหน้างานยานพาหนะ กลุ่มบริหารงบประมาณ">' +
+      '<div class="pfex" id="pfEx"></div></div>' +
+      (fin ? '<div class="pfcard"><h4>💰 เมื่อฉันทำงานของงานการเงิน</h4><div class="small muted">ใช้ในบันทึกที่การเงินออก: ขออนุมัติเขียนเช็คและจ่ายเช็ค, จ่ายเงินยืม, รายจ่ายประจำ, จ่ายภาษีหัก ณ ที่จ่าย, บันทึกข้อความการเงิน</div>' +
+        '<label for="pfSduty" class="sr">หน้าที่เมื่อทำงานของงานการเงิน</label><input id="pfSduty" value="' + esc(me.sduty || '') + '" placeholder="ว่าง = ' + esc(window.SDUTY_DEF || 'เจ้าหน้าที่การเงิน กลุ่มบริหารงบประมาณ') + '">' +
+        '<div class="pfex" id="pfEx2"></div></div>' : '') +
+      '<div class="err" id="pfErr" style="margin-top:6px"></div>' +
       '<div class="row" style="margin-top:14px;gap:8px;justify-content:flex-end"><button type="button" id="pfCancel">ยกเลิก</button><button type="button" class="primary" id="pfSave">บันทึก</button></div></section>';
     document.body.appendChild(d);
-    var ex = function () { $('pfEx').textContent = 'ตัวอย่างในบันทึก: ข้าพเจ้า ' + me.name + ($('pfDuty').value.trim() ? ' ' + $('pfDuty').value.trim() : '') + ' ได้เสนอโครงการ …'; };
-    ex(); $('pfDuty').oninput = ex;
+    var ex = function () { $('pfEx').innerHTML = 'ตัวอย่าง: ข้าพเจ้า ' + esc(me.name) + ($('pfDuty').value.trim() ? ' <b>' + esc($('pfDuty').value.trim()) + '</b>' : '') + ' ได้เสนอโครงการ …'; };
+    var ex2 = function () { if (!$('pfEx2')) return; var v = $('pfSduty').value.trim() || (window.SDUTY_DEF || 'เจ้าหน้าที่การเงิน กลุ่มบริหารงบประมาณ'); $('pfEx2').innerHTML = 'ตัวอย่าง: ข้าพเจ้า ' + esc(me.name) + ' ตำแหน่ง ' + esc(me.pos || '') + ' <b>' + esc(/กลุ่ม/.test(v) ? v : v + ' กลุ่มบริหารงบประมาณ') + '</b> …<br>ลงท้าย: ( ' + esc(me.name) + ' ) <b>' + esc(v.replace(/\s*กลุ่ม.*$/, '')) + '</b>'; };
+    ex(); ex2(); $('pfDuty').oninput = ex; if ($('pfSduty')) $('pfSduty').oninput = ex2;   /* DEC27FIX */
     $('pfPos').onchange = function () { $('pfPosO').hidden = this.value !== '__o'; if (!$('pfPosO').hidden) $('pfPosO').focus(); };
     var close = function () { d.remove(); };
     $('pfCancel').onclick = close; d.onclick = function (e) { if (e.target === d) close(); };
@@ -774,7 +783,8 @@
       var pos = $('pfPos').value === '__o' ? $('pfPosO').value.trim() : $('pfPos').value, duty = $('pfDuty').value.trim();
       if (!pos) { $('pfErr').textContent = 'กรุณาระบุตำแหน่ง'; return; }
       $('pfSave').disabled = true;
-      window.PROFILE_SAVE({ pos: pos, duty: duty }).then(function () { close(); say('บันทึกข้อมูลของฉันแล้ว'); try { render(); } catch (e) {} }, function (e) { $('pfSave').disabled = false; $('pfErr').textContent = failMsg(e); });
+      var po = { pos: pos, duty: duty }; if ($('pfSduty')) po.sduty = $('pfSduty').value.trim();   /* DEC27FIX */
+      window.PROFILE_SAVE(po).then(function () { close(); say('บันทึกข้อมูลของฉันแล้ว'); try { render(); } catch (e) {} }, function (e) { $('pfSave').disabled = false; $('pfErr').textContent = failMsg(e); });
     };
   }
   document.addEventListener('click', function (e) {

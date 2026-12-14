@@ -317,6 +317,9 @@ function dutyOf(r) { var o = USERS[r.owner]; return String((r && r.duty) || (o &
 function nameDuty(r) { var d = dutyOf(r); return USERS[r.owner].name + (d ? ' ' + d : ''); }
 function dutyFull(d) { d = String(d || '').trim(); return /กลุ่ม/.test(d) ? d : d + ' กลุ่มบริหารงบประมาณ'; }
 function dutyShort(d) { return String(d || '').replace(/\s*กลุ่ม.*$/, '').trim(); }
+/* DEC27FIX: หน้าที่ตอนทำงานของงานการเงิน (ช่องล่างใน "ข้อมูลของฉัน") · ว่าง: ใช้ช่องบนถ้าเป็นงานการเงินอยู่แล้ว ไม่งั้นค่าเริ่มต้น */
+var SDUTY_DEF = 'เจ้าหน้าที่การเงิน กลุ่มบริหารงบประมาณ';
+function sdutyOf(u) { u = u || {}; var s = String(u.sduty || '').trim(); if (s) return s; var d = String(u.duty || '').trim(); return /การเงิน/.test(d) ? d : SDUTY_DEF; }
 /* เงินกันเหลื่อมปีที่ยกมา = คำขอกันเงินที่เสร็จแล้ว; ใช้ไปแล้วเท่าไร */
 function carryUsed(id, except, before) { return REQS.filter(function (r) { return r.type === 'use' && r.carrySrc === id && r.status !== 'rejected' && r.id !== except && (!before || r.created < before); }).reduce(function (s, r) { return s + (cutDone(r) ? r.cutAmount : (r.actual || r.amount)); }, 0); }
 function carryLeft(id, except) { var cs = req(id); return cs ? rr2(cs.amount - carryUsed(id, except)) : 0; }
@@ -3129,7 +3132,7 @@ function fmForm() {
       : o.sel ? '<select id="fm_' + k + '">' + o.sel.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (String(m[k]) === String(x[0]) ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select>'
       : '<input id="fm_' + k + '"' + (o.type ? ' type="' + o.type + '"' : '') + (o.im ? ' inputmode="' + o.im + '"' : '') + (o.list ? ' list="' + o.list + '"' : '') + ' value="' + esv(k) + '"' + (o.ph ? ' placeholder="' + esc(t(o.ph)) + '"' : '') + ' autocomplete="off">') + '</div>'; };
   var row = function () { return '<div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end">' + [].slice.call(arguments).join('') + '</div>'; };
-  var signers = Object.keys(USERS).filter(isFinUser).map(function (k) { var x = USERS[k]; return [k, x.name + (x.duty ? ' · ' + dutyShort(x.duty) : '')]; });
+  var signers = Object.keys(USERS).filter(isFinUser).map(function (k) { var x = USERS[k]; return [k, x.name + ' · ' + dutyShort(sdutyOf(x))]; });
   if (m.signer && !USERS[m.signer]) signers.unshift([m.signer, m.signer]);
   var lr = m.req ? req(m.req) : null, ed = DOCEDITS['fmemo:' + m.id], nEd = ed ? Object.keys(ed).length : 0;
   var seg = ['chqnew', 'chqcancel', 'free'].map(function (k) { return '<button type="button" data-fty="' + k + '" class="' + (m.ty === k ? 'on' : '') + '" style="flex:1 1 auto">' + T('fm_ty_' + k) + '</button>'; }).join('');
@@ -3894,9 +3897,9 @@ function finAcct(a) { return /^เงินอุดหนุน/.test(a.fund) ?
 function finMe(r) {
   if (r) { var fk = finStepOf(r), sg = r.finSigns && r.finSigns[fk]; if (sg && USERS[sg]) return USERS[sg]; if (r.status === 'active' && cur(r) && cur(r).k === fk && S.u && S.u.role === 'finance') return USERS[finSignDef(r)] || S.u; }
   return (r && r.finBy && USERS[r.finBy]) || (S.u && S.u.role === 'finance' ? S.u : USERS.fi); }
-function finI(u) { return 'ข้าพเจ้า ' + u.name + ' ตำแหน่ง ' + u.pos + ' ' + (u.duty ? dutyFull(u.duty) : (u.fdept || u.dept) + ' กลุ่มบริหารงบประมาณ'); }
+function finI(u) { return 'ข้าพเจ้า ' + u.name + ' ตำแหน่ง ' + u.pos + ' ' + dutyFull(sdutyOf(u)); }
 function finTop(subj) { var fr = FIN_CUR && FIN_CUR.r, fno = fr ? fr.finNo && fr.finNo[FIN_CUR.ty] : FIN_CUR && FIN_CUR.ty === 'taxmemo' && TAXB.memo ? TAXB.memo[FIN_CUR.id] : ''; return [{ k: 'code', x: '', plain: 1 }, { k: 'fmh', no: fno ? 'งป ' + fno + '/' + beYear(NOW) : 'งป       /' + beYear(NOW), date: dlong(NOW).replace(/ /g, '  '), subj: subj }]; }
-function finSign(u) { return { k: 'fsign', name: u.name.replace(' ', '  '), pos: u.duty ? dutyShort(u.duty) : (u.fdept || u.dept) }; }
+function finSign(u) { return { k: 'fsign', name: String(u.name || '').replace(' ', '  '), pos: dutyShort(sdutyOf(u)) }; }
 function finEnd(p, u) { var f0 = p.filter(function (b) { return b.k === 'np'; })[0]; if (f0 && !f0.sp) f0.sp = 7.8; p.push(NP('จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ', { left: 72, sp: 7.8 }), finSign(u)); return p; }
 function mtext(x) { return bahtD(x) + ' บาท (' + bahtText(x) + ')'; }
 function dots(v, n) { return v ? v : new Array((n || 20) + 1).join('.'); }
