@@ -1,6 +1,6 @@
 
 /* ===================== wording (admin-editable) ===================== */
-var DEF = { rt_type_h: '⌨️ พิมพ์ข้อความบอก', rt_type_hint: 'พิมพ์อย่างเดียวก็ส่งได้เหมือนเดิม', rt_img_h: '✍️ เขียนบนเอกสาร / แนบภาพ', rt_draw: '✍️ เขียนบนเอกสารของเรื่องนี้', rt_draw_hint: 'เปิดหน้าเอกสาร แล้วเขียนด้วย Apple Pencil หรือนิ้วบนไอแพดได้เลย', rt_up: '🖼 อัปโหลดภาพที่เขียนไว้', rt_up_hint: 'เช่น เขียนในแอป Notes/GoodNotes แล้วบันทึกเป็นภาพ หรือถ่ายรูปกระดาษ (เลือกได้หลายภาพ) · แคปจอแล้วกด Ctrl+V วางได้', rt_need: 'ต้องมีข้อความหรือภาพอย่างน้อย 1 อย่าง', rt_edit: '✏️ เขียนต่อ', rt_view: '🔍 กดดูภาพใหญ่', rt_see_img: 'ดูจุดที่ต้องแก้ไขในภาพแนบ', e_note_or_img: 'พิมพ์รายการที่ต้องแก้ไข หรือแนบภาพอย่างน้อย 1 ภาพ', rt_max: 'แนบภาพได้สูงสุด {n} ภาพ', rt_pasted: 'วางภาพแล้ว', rt_added: 'แนบภาพแล้ว {n} ภาพ', rt_pick: 'เลือกเอกสารที่จะเขียน', rt_loading: 'กำลังเตรียมหน้าเอกสาร…', rt_nothing: 'ยังไม่ได้เขียนอะไรบนเอกสาร', rt_done: 'แนบไปกับการส่งคืน', rt_cancel: 'ยกเลิก', rt_discard: 'ทิ้งที่เขียน? กดอีกครั้ง', rt_t_pen: 'ปากกา', rt_t_hl: 'ไฮไลต์', rt_t_ell: 'วง', rt_t_txt: 'พิมพ์', rt_t_era: 'ยางลบ', rt_t_undo: 'ย้อนกลับ', rt_fg_draw: 'นิ้วเขียนได้', rt_fg_scroll: 'นิ้วเลื่อนหน้า', rt_foot: 'เขียนได้ทุกหน้า · ใช้ Apple Pencil แล้วนิ้วจะเปลี่ยนเป็นเลื่อนหน้าให้เอง (กดปุ่ม ✋ เพื่อสลับ) · กด ✓ แล้วระบบเก็บหน้าที่เขียนเป็นภาพ หน้าละ 1 ภาพ', rt_n_imgs: '📎 {n} ภาพ', dl_print: 'พิมพ์ (คมชัด)', t_printing: 'กำลังเตรียมพิมพ์…', rdel_btn: 'ลบคำขอ', rdel_sure: 'ยืนยันลบ?', rdel_busy: 'กำลังลบ…', rdel_done: 'ลบคำขอ {n} แล้ว', rdel_fail: 'ลบไม่สำเร็จ: {e}', d_printbtn: 'พิมพ์ (คมชัด)', d_printbtn_tip: 'พิมพ์ตัวหนังสือจริง คมที่สุด (เลือก "บันทึกเป็น PDF" ในหน้าต่างพิมพ์ได้)',
+var DEF = { menu_fmemo: 'บันทึกข้อความ', fm_title: 'บันทึกข้อความงานการเงิน', fm_note: 'กรอกรายละเอียด ระบบจัดหน้าเป็นบันทึกข้อความให้ แก้ข้อความบนกระดาษ พิมพ์ หรือดาวน์โหลด PDF/Word ได้เหมือนเอกสารอื่น', fm_new: 'สร้างบันทึกใหม่', fm_empty: 'ยังไม่มีบันทึก กด "สร้างบันทึกใหม่" เพื่อเริ่ม', fm_h_date: 'วันที่', fm_h_no: 'ที่', fm_h_subj: 'เรื่อง', fm_h_by: 'ทำโดย', fm_open: 'เปิดเอกสาร', fm_edit: 'แก้ไข', fm_del: 'ลบ', fm_del_sure: 'ยืนยันลบ?', fm_unsynced: 'ยังไม่ขึ้นชีต', fm_ty_chqnew: 'ยกเลิกเช็ค และเขียนเช็คใหม่', fm_ty_chqcancel: 'ยกเลิกเช็ค (ไม่ออกฉบับใหม่)', fm_ty_free: 'บันทึกข้อความอื่น ๆ (พิมพ์เอง)', fm_back: 'กลับรายการบันทึก', fm_s1: '1) เรื่องเดิม', fm_s2: '2) เช็คฉบับเดิม', fm_s3n: '3) เช็คฉบับใหม่ และผู้ลงนาม', fm_s3c: '3) ผู้รับเงิน และผู้ลงนาม', fm_sf: 'เนื้อหาบันทึก', fm_req: 'ดึงข้อมูลจากคำขอในระบบ (ไม่บังคับ)', fm_req_ph: 'พิมพ์เลขที่คำขอ / ชื่อเรื่อง / ผู้ขาย แล้วเลือก', fm_req_hint: 'เรื่องที่จ่ายก่อนมีระบบ กรอกเองได้ทุกช่อง', fm_req_on: 'ดึงข้อมูลจากคำขอ {id} แล้ว ตรวจและแก้ได้ทุกช่อง', fm_who: 'ผู้ดำเนินการ (เจ้าของเรื่อง)', fm_pos: 'ตำแหน่ง / หน้าที่', fm_bh: 'ดำเนินการ', fm_what: 'รายการ', fm_vendor: 'ผู้ขาย / ผู้รับจ้าง', fm_amt: 'จำนวนเงิน (บาท)', fm_fund: 'บัญชีเงิน', fm_oldchq: 'เลขที่เช็คเดิม', fm_oldno: 'บันทึกเดิม ที่ งป', fm_oldno_ph: 'เช่น 1003/2569', fm_olddate: 'ลงวันที่', fm_why: 'เหตุที่ยกเลิก', fm_back_chq: 'โรงเรียนได้รับเช็คฉบับเดิมคืนจากผู้รับเงินแล้ว', fm_w_sig: 'เปลี่ยนผู้มีอำนาจลงนามสั่งจ่าย', fm_w_exp: 'เช็คหมดอายุ', fm_w_err: 'เขียนผิด / ชำรุด', fm_w_lost: 'เช็คสูญหาย', fm_w_cash: 'ผู้รับขอรับเป็นเงินสด', fm_w_other: 'อื่น ๆ (พิมพ์เอง)', fm_why_sig: 'เนื่องจากโรงเรียนได้เปลี่ยนแปลงผู้มีอำนาจลงนามสั่งจ่ายเช็คกับธนาคาร เมื่อวันที่ .................... ทำให้เช็คฉบับดังกล่าวไม่สามารถเบิกถอนได้', fm_why_exp: 'เนื่องจากเช็คฉบับดังกล่าวพ้นกำหนดระยะเวลาที่จะนำไปขึ้นเงินกับธนาคารได้', fm_why_err: 'เนื่องจากเช็คฉบับดังกล่าวเขียนรายการไม่ถูกต้อง', fm_why_lost: 'เนื่องจากเช็คฉบับดังกล่าวสูญหาย', fm_why_cash: 'ปรากฏว่า {payee} ขอเปลี่ยนแปลงการรับเงินจากเช็คเป็นการรับเงินสดแทน จึงไม่สามารถนำเช็คไปขึ้นเงินกับธนาคารได้', fm_newchq: 'เลขที่เช็คใหม่', fm_payee: 'ในนาม (ผู้รับเงิน)', fm_payee_ph: 'ว่าง = ใช้ชื่อผู้ขาย / ผู้รับจ้าง', fm_after: 'ข้อความต่อท้าย (ไม่บังคับ)', fm_after_ph: 'เช่น และจะดำเนินการจ่ายเป็นเงินสดต่อไป', fm_no: 'เลขที่บันทึกนี้ งป (ไม่บังคับ)', fm_no_ph: 'ว่าง = เว้นให้เขียนเอง', fm_date: 'วันที่บันทึก', fm_signer: 'ผู้ลงนาม', fm_updreq: 'เปลี่ยนเลขเช็คในคำขอ {id} เป็นฉบับใหม่ (เอกสารของเรื่องใช้เลขใหม่) และบันทึกในเส้นเวลา', fm_subj: 'เรื่อง', fm_body: 'เนื้อหา', fm_body_hint: 'ขึ้นบรรทัดใหม่ = ย่อหน้าใหม่ · บรรทัดที่ขึ้นต้นด้วย 1. 2. จะเยื้องเป็นรายการ · ไม่ต้องพิมพ์ "เรียน ผู้อำนวยการ…" และชื่อผู้ลงนาม ระบบใส่ให้', fm_close: 'ประโยคปิดท้าย', fm_pv: 'ตัวอย่างบนกระดาษ (เปลี่ยนตามที่กรอกทันที)', fm_ed_note: 'มีข้อความที่แก้บนกระดาษไว้ {n} จุด ตรงนั้นจะใช้ข้อความที่แก้ไว้ ไม่เปลี่ยนตามช่องที่กรอก', fm_ed_clear: 'ล้างที่แก้บนกระดาษ', fm_cancel: 'ยกเลิก', fm_save: 'บันทึก', fm_e_chq: 'กรอกเลขที่เช็คเดิมก่อน', fm_e_subj: 'กรอกเรื่องก่อน', t_fm_saved: 'บันทึกแล้ว', fm_doc_note: 'บันทึกนี้ทำจากช่องที่กรอกในเมนูบันทึกข้อความ แก้ช่องได้ที่ปุ่ม "แก้ไข" ในรายการ หรือกด "แก้ไขข้อความ" เพื่อแก้บนกระดาษ', t_fm_del: 'ลบบันทึกแล้ว', lg_chqfix: 'ยกเลิกเช็คเลขที่ {o} ออกเช็คใหม่เลขที่ {n}', /* DEC23FIX */ rt_type_h: '⌨️ พิมพ์ข้อความบอก', rt_type_hint: 'พิมพ์อย่างเดียวก็ส่งได้เหมือนเดิม', rt_img_h: '✍️ เขียนบนเอกสาร / แนบภาพ', rt_draw: '✍️ เขียนบนเอกสารของเรื่องนี้', rt_draw_hint: 'เปิดหน้าเอกสาร แล้วเขียนด้วย Apple Pencil หรือนิ้วบนไอแพดได้เลย', rt_up: '🖼 อัปโหลดภาพที่เขียนไว้', rt_up_hint: 'เช่น เขียนในแอป Notes/GoodNotes แล้วบันทึกเป็นภาพ หรือถ่ายรูปกระดาษ (เลือกได้หลายภาพ) · แคปจอแล้วกด Ctrl+V วางได้', rt_need: 'ต้องมีข้อความหรือภาพอย่างน้อย 1 อย่าง', rt_edit: '✏️ เขียนต่อ', rt_view: '🔍 กดดูภาพใหญ่', rt_see_img: 'ดูจุดที่ต้องแก้ไขในภาพแนบ', e_note_or_img: 'พิมพ์รายการที่ต้องแก้ไข หรือแนบภาพอย่างน้อย 1 ภาพ', rt_max: 'แนบภาพได้สูงสุด {n} ภาพ', rt_pasted: 'วางภาพแล้ว', rt_added: 'แนบภาพแล้ว {n} ภาพ', rt_pick: 'เลือกเอกสารที่จะเขียน', rt_loading: 'กำลังเตรียมหน้าเอกสาร…', rt_nothing: 'ยังไม่ได้เขียนอะไรบนเอกสาร', rt_done: 'แนบไปกับการส่งคืน', rt_cancel: 'ยกเลิก', rt_discard: 'ทิ้งที่เขียน? กดอีกครั้ง', rt_t_pen: 'ปากกา', rt_t_hl: 'ไฮไลต์', rt_t_ell: 'วง', rt_t_txt: 'พิมพ์', rt_t_era: 'ยางลบ', rt_t_undo: 'ย้อนกลับ', rt_fg_draw: 'นิ้วเขียนได้', rt_fg_scroll: 'นิ้วเลื่อนหน้า', rt_foot: 'เขียนได้ทุกหน้า · ใช้ Apple Pencil แล้วนิ้วจะเปลี่ยนเป็นเลื่อนหน้าให้เอง (กดปุ่ม ✋ เพื่อสลับ) · กด ✓ แล้วระบบเก็บหน้าที่เขียนเป็นภาพ หน้าละ 1 ภาพ', rt_n_imgs: '📎 {n} ภาพ', dl_print: 'พิมพ์ (คมชัด)', t_printing: 'กำลังเตรียมพิมพ์…', rdel_btn: 'ลบคำขอ', rdel_sure: 'ยืนยันลบ?', rdel_busy: 'กำลังลบ…', rdel_done: 'ลบคำขอ {n} แล้ว', rdel_fail: 'ลบไม่สำเร็จ: {e}', d_printbtn: 'พิมพ์ (คมชัด)', d_printbtn_tip: 'พิมพ์ตัวหนังสือจริง คมที่สุด (เลือก "บันทึกเป็น PDF" ในหน้าต่างพิมพ์ได้)',
   app_title: 'ระบบบริหารงบประมาณ', app_year: 'ปีงบประมาณ 2570', school_name: 'โรงเรียนสุวรรณพลับพลาพิทยาคม', school_sub: 'สังกัดสำนักงานเขตพื้นที่การศึกษามัธยมศึกษากรุงเทพมหานคร เขต 1', view_as: 'สลับผู้ใช้ (เฉพาะพรีวิว)',
   demo_txt: 'พรีวิวด้วยข้อมูลสมมติ ทุกปุ่มใช้ได้จริง รีเฟรชหน้าเพื่อเริ่มใหม่', who_none: '— ยังไม่เข้าสู่ระบบ —', role_admin: 'ผู้ดูแลระบบ', btn_logout: 'ออกจากระบบ',
   lg_badge: 'สำหรับบุคลากรของโรงเรียน', lg_title: 'ยินดีต้อนรับสู่ระบบบริหารงบประมาณ', lg_sub: 'เข้าสู่ระบบเพื่อขออนุมัติใช้งบประมาณ ติดตามสถานะ และดูงบคงเหลือของโครงการ ข้อมูลทั้งหมดเป็นข้อมูลภายในโรงเรียน',
@@ -327,7 +327,7 @@ function itemsBox(ids, r0) {
   var budget = 0, cut = 0, hold = 0;
   Object.keys(ids).forEach(function (id) { var it = PLAN_ITEMS.filter(function (q) { return q.id === id; })[0]; if (it) budget += it.amount; });
   REQS.forEach(function (r) {
-    if (r === r0 || r.id === r0.id || r.status === 'rejected' || r.created > r0.created || !r.itemSel) return;
+    if (r === r0 || r.id === r0.id || r.status === 'rejected' || !isBefore(r, r0) || !r.itemSel) return;
     var done = cutDone(r), fin = done ? r.cutAmount : (r.actual || r.amount), f = r.amount > 0 ? fin / r.amount : 1;
     r.itemSel.forEach(function (x) { if (x.id && ids[x.id]) { if (done) cut += x.amt * f; else hold += x.amt * f; } });
     if (r.itemOver && r.itemOver.from && ids[r.itemOver.from.id]) { if (done) cut += r.itemOver.total * f; else hold += r.itemOver.total * f; }
@@ -385,7 +385,10 @@ function dutyRemember(d, duty) { if (d.dutyKeep === false || (d.forUser && d.for
 /* DEC3FIX */
 var FIN_NO_TY = { paymemo: 1, loanpaymemo: 1, recurmemo: 1 };
 function docNoDef(ty, r) {
-  var u = S.u; if (!r || !u) return null;
+  var u = S.u;
+  if (ty === 'taxmemo' && u && (u.role === 'finance' || u.admin)) { var mk = S.doc && S.doc.id; return { lab: 'เลขที่บันทึก งป', pre: 'งป ', suf: '/' + beYear(NOW), get: (TAXB.memo || {})[mk] || '', set: function (v) { TAXB.memo = TAXB.memo || {}; TAXB.memo[mk] = v; saveTax(); if (window.TAX_MEMO_SAVE) TAX_MEMO_SAVE(mk, v); } }; }   /* DEC21FIX */
+  if (ty === 'fmemo' && u && (u.role === 'finance' || u.admin)) { var fm = fmGet(S.doc && S.doc.id); if (!fm) return null; return { lab: 'เลขที่บันทึก งป', pre: 'งป ', suf: /\//.test(fm.no || '') ? '' : '/' + beYear(fmD(fm.date)), get: fm.no || '', set: function (v) { fm.no = v; fm.upd = Date.now(); fm.dirty = 1; fm.subjTxt = fmSubj(fm); fmStore(); if (window.FMEMO_SAVE) FMEMO_SAVE(fm); } }; }   /* DEC23FIX */
+  if (!r || !u) return null;
   var team = isTeam(r, u) || u.role === 'plan' || u.admin, fin = u.role === 'finance' || u.admin;
   if (ty === 'memo' && team) { var f = r.type === 'carry' ? '03' : r.form === '02' ? '02' : '01'; return { lab: 'เลขที่บันทึกข้อความ', pre: r.type === 'change' ? '' : 'งป. ' + f + '-', suf: '/' + beYear(r.created), get: r.docNo || '', set: function (v) { r.docNo = v; } }; }
   if (ty === 'loan' && team) return { lab: 'เลขที่บันทึกขออนุมัติยืมเงิน', pre: 'งป ', suf: '/' + beYear(r.created), get: r.loanMemoNo || '', set: function (v) { r.loanMemoNo = v; } };
@@ -394,7 +397,7 @@ function docNoDef(ty, r) {
   return null;
 }
 function docNoBar(ty) {
-  var r = req(S.doc.id), d = docNoDef(ty, r); if (!d) return '';
+  var r = ty === 'taxmemo' || ty === 'fmemo' ? null : req(S.doc.id), d = docNoDef(ty, r); if (!d) return '';
   return '<div class="note row" style="gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px"><label for="docNoIn" style="margin:0">' + d.lab + ' <span class="muted" style="font-weight:400">(ไม่บังคับ)</span></label><div class="pfx" style="max-width:300px;flex:1 1 220px"><span>' + esc(d.pre) + '</span><input id="docNoIn" value="' + esc(d.get) + '" placeholder="ว่าง = เว้นให้เขียนเอง" aria-label="' + esc(d.lab) + '"><span>' + esc(d.suf) + '</span></div><span class="small muted">พิมพ์แล้วกด Enter เลขจะขึ้นในเอกสารทันที</span></div>';
 }
 /* DEC17FIX: ปุ่มลบท้ายแถว — กด 1 ครั้งขึ้น "ยืนยันลบ?" กดซ้ำภายใน 5 วินาทีจึงลบ (ลบแถว DATABASE และสัญญายืมเงินของเรื่องนั้นด้วย) */
@@ -1047,9 +1050,9 @@ document.addEventListener('click', function (e) {
 var S = { u: null, tab: null, open: null, doc: null, filter: 'active', q: '', draft: null, sel: null, edit: false, editKey: null };
 var SVC_KINDS = ['ค่าตอบแทนวิทยากร', 'ค่าใช้จ่ายในการเดินทางไปราชการ อบรม ประชุม สัมมนา', 'ค่าลงทะเบียนอบรม', 'ค่าใช้จ่ายอื่นที่ไม่ใช่การจัดซื้อจัดจ้าง'];
 var TABS = {
-  teacher: ['board', 'dash', 'mine', 'budget', 'new'], plan: ['queue', 'all', 'paper', 'recur', 'dash', 'register', 'overview'], supply: ['queue', 'all', 'dash', 'register', 'overview'], finance: ['queue', 'all', 'recur', 'loans', 'tax', 'dash', 'register', 'overview'], director: ['dash', 'overview', 'all', 'register']
+  teacher: ['board', 'dash', 'mine', 'budget', 'new'], plan: ['queue', 'all', 'paper', 'recur', 'dash', 'register', 'overview'], supply: ['queue', 'all', 'dash', 'register', 'overview'], finance: ['queue', 'all', 'recur', 'loans', 'tax', 'fmemo', 'dash', 'register', 'overview'], director: ['dash', 'overview', 'all', 'register']
 };
-var TABKEY = { imp: 'menu_imp', tax: 'menu_tax', loans: 'menu_loans', recur: 'menu_recur', paper: 'menu_paper', users: 'menu_users', dash: 'menu_dash', board: 'menu_board', site: 'menu_site', mine: 'menu_mine', budget: 'menu_budget', new: 'menu_new', queue: 'menu_queue', all: 'menu_all', overview: 'menu_overview', register: 'menu_register' };
+var TABKEY = { imp: 'menu_imp', tax: 'menu_tax', fmemo: 'menu_fmemo', loans: 'menu_loans', recur: 'menu_recur', paper: 'menu_paper', users: 'menu_users', dash: 'menu_dash', board: 'menu_board', site: 'menu_site', mine: 'menu_mine', budget: 'menu_budget', new: 'menu_new', queue: 'menu_queue', all: 'menu_all', overview: 'menu_overview', register: 'menu_register' };
 function fillWho() { $('who').innerHTML = '<option value="">' + esc(t('who_none')) + '</option>' + Object.keys(USERS).map(function (k) { return '<option value="' + k + '">' + esc(USERS[k].short) + '</option>'; }).join(''); $('who').value = S.u ? S.u.id : ''; }
 fillWho();
 $('who').onchange = function () { if (!this.value) return logout(); signIn(USERS[this.value], true); };
@@ -1777,7 +1780,7 @@ function render() {
     return '<button type="button" data-tab="' + k + '" class="' + (S.tab === k && !S.open && !S.doc ? 'on' : '') + '">' + T(TABKEY[k]) + b + '</button>';
   }).join('') + '</span>';
   if (S.doc && S.doc.type !== 'project' && S.u && (restricted(req(S.doc.id), S.u) || lenderOnly(req(S.doc.id), S.u))) { S.open = S.doc.id; S.doc = null; }
-  if (S.doc) vDoc(); else if (S.open) { vDetail(req(S.open)); } else ({ mine: vMine, budget: vBudget, new: vNew, queue: vQueue, all: vAll, overview: vOverview, loans: vLoans, tax: vTax, carryin: function () { return window.vCarryin && window.vCarryin(); }, register: vRegister, paper: vPaper, recur: vRecur, site: vSite, board: vBoard, dash: vDash, users: vUsers, imp: vImp })[S.tab]();
+  if (S.doc) vDoc(); else if (S.open) { vDetail(req(S.open)); } else ({ mine: vMine, budget: vBudget, new: vNew, queue: vQueue, all: vAll, overview: vOverview, loans: vLoans, tax: vTax, fmemo: function () { return vFmemo(); }, carryin: function () { return window.vCarryin && window.vCarryin(); }, register: vRegister, paper: vPaper, recur: vRecur, site: vSite, board: vBoard, dash: vDash, users: vUsers, imp: vImp })[S.tab]();
   $('chgCount').textContent = Object.keys(DEF).filter(function (k) { return L[k] !== DEF[k]; }).length;
 }
 document.addEventListener('click', function (e) {
@@ -1950,16 +1953,17 @@ function rr2(n) { return Math.round(n * 100) / 100; }
 function statsBeforeDoc(a, r0) {
   var b = statsBefore(a, r0);
   if (r0.type !== 'use' || !r0.itemSel || trSum(r0) > 0 || !r0.itemSel.some(function (x) { return x.id; })) return b;
-  if ((window.LEGACY && LEGACY[a.id] && (LEGACY[a.id].cut || LEGACY[a.id].hold)) || REQS.some(function (r) { return r !== r0 && r.id !== r0.id && r.status !== 'rejected' && r.created <= r0.created && r.act === a.id && (+r.actNo || 1) === (+r0.actNo || 1) && r.type === 'use' && !(r.itemSel && r.itemSel.some(function (x) { return x.id; })); })) return b;   /* DEC7 */
+  if ((window.LEGACY && LEGACY[a.id] && (LEGACY[a.id].cut || LEGACY[a.id].hold)) || REQS.some(function (r) { return r !== r0 && r.id !== r0.id && r.status !== 'rejected' && isBefore(r, r0) && r.act === a.id && (+r.actNo || 1) === (+r0.actNo || 1) && r.type === 'use' && !(r.itemSel && r.itemSel.some(function (x) { return x.id; })); })) return b;   /* DEC7 */
   var ids = {}, budget = 0;
   r0.itemSel.forEach(function (x) { if (x.id && !ids[x.id]) { ids[x.id] = 1; var it = PLAN_ITEMS.filter(function (q) { return q.id === x.id; })[0]; if (it) budget += it.amount; } });
   var cut = 0, hold = 0;
   REQS.forEach(function (r) {
-    if (r === r0 || r.id === r0.id || r.status === 'rejected' || r.created > r0.created || !r.itemSel) return;
+    if (r === r0 || r.id === r0.id || r.status === 'rejected' || !isBefore(r, r0) || !r.itemSel) return;
     var done = cutDone(r), fin = done ? r.cutAmount : (r.actual || r.amount), f = r.amount > 0 ? fin / r.amount : 1;
     r.itemSel.forEach(function (x) { if (x.id && ids[x.id]) { if (done) cut += x.amt * f; else hold += x.amt * f; } });
   });
   cut = rr2(cut); hold = rr2(hold);
+  var mine = 0; r0.itemSel.forEach(function (x) { if (x.id && ids[x.id]) mine += +x.amt || 0; }); if (cut + hold + mine > budget + 0.004) return b;   /* DEC21FIX: รายการตามแผนถูกใช้เกินยอดรายการแล้ว (ใช้งบกิจกรรมเดียวกันเกิน) → แสดงยอดระดับกิจกรรม/แหล่งเงิน ไม่ให้ติดลบ */
   return { budget: rr2(budget), cut: cut, hold: hold, left: rr2(budget - cut - hold) };
 }
 function itemUseMap(except) {
@@ -2462,8 +2466,9 @@ function vRegister() {
 
 
 /* ===================== finance back office: ทะเบียนคุมเงินนอกงบประมาณ — ภาษีหัก ณ ที่จ่าย (เล่มคุมภาษี) ===================== */
-var TAXB = { open: 0, rows: [] };
+var TAXB = { open: 0, rows: [], memo: {} };
 try { var tb0 = JSON.parse(localStorage.getItem('budget_tax') || '{}'); if (tb0 && typeof tb0 === 'object') { if (typeof tb0.open === 'number') TAXB.open = tb0.open; if (Array.isArray(tb0.rows)) TAXB.rows = tb0.rows.filter(function (x) { return x && /^\d{4}-\d\d-\d\d$/.test(x.d) && x.amt > 0 && (x.k === 'in' || x.k === 'out'); }); } } catch (e) {}
+try { var tbm = JSON.parse(localStorage.getItem('budget_tax') || '{}'); if (tbm && tbm.memo && typeof tbm.memo === 'object') TAXB.memo = tbm.memo; } catch (e) {}
 function saveTax() { try { localStorage.setItem('budget_tax', JSON.stringify(TAXB)); } catch (e) {} }
 var TAX_MN = ['ตุลาคม', 'พฤศจิกายน', 'ธันวาคม', 'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน'], TAX_MS = ['ต.ค.', 'พ.ย.', 'ธ.ค.', 'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.'];
 function taxInfo(iso) { var d = new Date(iso + 'T00:00:00'), m = d.getMonth(); return { fy: d.getFullYear() + 543 + (m >= 9 ? 1 : 0), i: (m + 3) % 12, day: d.getDate() }; }
@@ -2522,8 +2527,8 @@ function ofTaxMemo(id) {
   if (z.f3.c) parts.push('ภ.ง.ด.3 จำนวน ' + z.f3.c + ' รายการ เป็นเงิน ' + bahtD(z.f3.s) + ' บาท (' + bahtText(z.f3.s) + ')');
   var lines = []; if (z.rev.c) lines.push(taxFundLine('เงินรายได้สถานศึกษา', z.rt, z.rs, z.rev)); if (z.sub.c) lines.push(taxFundLine('เงินอุดหนุนทั่วไป', z.st, z.ss, z.sub));
   p1.push(NP('ตามที่ ' + t('school_name') + ' ได้ดำเนินการจ่าย' + funds + ' ในการจัดซื้อ-จัดจ้างต่างๆ ให้กับคู่ค้าของทางโรงเรียน ซึ่งทางโรงเรียนจะดำเนินการ หักภาษี ณ ที่จ่าย 1% เพื่อนำส่งกรมสรรพากรในทุกสิ้นเดือน โดยในเดือน' + mn + ' ทางโรงเรียนมีรายการหักภาษี ณ ที่จ่าย 1% ตามใบแนบ ' + parts.join(' และ ') + (parts.length > 1 ? ' รวมเป็นเงินทั้งสิ้น ' + mtext(z.all.s) : '') + ' เอกสารดังแนบ', { ind: 72, j: 1 }),
-    NP('ในการนี้ ' + finI(me) + ' จึงขออนุมัติจ่ายเงินภาษีหัก ณ ที่จ่าย 1% ประจำเดือน' + mn + ' ให้กับกรมสรรพากร โดยใช้ประเภทเงินดังนี้', { ind: 72, j: 1, sp: 7.8 }));
-  lines.forEach(function (l, i) { p1.push(NP((i + 1) + '. ' + l, { ind: 72, j: 1, sp: 7.8 })); });
+    NP('ในการนี้ ' + finI(me) + ' จึงขออนุมัติจ่ายเงินภาษีหัก ณ ที่จ่าย 1% ประจำเดือน' + mn + ' ให้กับกรมสรรพากร ' + (lines.length === 1 ? 'โดยใช้' + lines[0] : 'โดยใช้ประเภทเงินดังนี้'), { ind: 72, j: 1, sp: 7.8 }));   /* DEC21FIX: ประเภทเงินเดียวไม่แยกข้อ */
+  if (lines.length > 1) lines.forEach(function (l, i) { p1.push(NP((i + 1) + '. ' + l, { ind: 72, j: 1, sp: 7.8 })); });
   return { name: 'ขออนุมัติจ่ายภาษี_' + mn, st: 'ngp', v: 'fin', pages: [finEnd(p1, me)] };
 }
 function taxAmtCell(x) { return '<input class="taxamt" data-tamt="' + x.id + '" type="number" step="0.01" min="0.01" value="' + x.amt + '" aria-label="จำนวนเงิน">'; }
@@ -3017,6 +3022,167 @@ function rdOpen(o) {
   }, function () { close(); toast('t_make_fail'); });
 }
 
+/* DEC23FIX: บันทึกข้อความของงานการเงิน — ยกเลิกเช็คและเขียนเช็คใหม่ / ยกเลิกเช็ค / บันทึกอื่น ๆ (พิมพ์เอง)
+   เก็บในเครื่อง (budget_fmemo) + ชีต ระบบ_บันทึกการเงิน ผ่าน FMEMO_SAVE ใน sync.js · เอกสารชนิด 'fmemo' id = รหัสบันทึก */
+var FMEMOS = [];
+try { FMEMOS = JSON.parse(localStorage.getItem('budget_fmemo') || '[]') || []; } catch (e) { FMEMOS = []; }
+function fmStore() { try { localStorage.setItem('budget_fmemo', JSON.stringify(FMEMOS)); } catch (e) { /* storage full or blocked */ } }
+window.FMEMO_SET = function (list) {
+  var keep = FMEMOS.filter(function (m) { return m.dirty; }), ids = {};
+  keep.forEach(function (m) { ids[m.id] = 1; });
+  FMEMOS = keep.concat((list || []).filter(function (m) { return m && m.id && !ids[m.id]; }));
+  fmStore();
+};
+window.FMEMO_DONE = function (id, upd) { FMEMOS.forEach(function (m) { if (m.id === id) { m.dirty = 0; if (upd) m.upd = upd; } }); fmStore(); };
+var FM_FUNDS = ['เงินอุดหนุนทั่วไป', 'เงินอุดหนุนทั่วไป (อุดหนุนรายหัว)', 'เงินอุดหนุนทั่วไป (กิจกรรมพัฒนาผู้เรียน)', 'เงินรายได้สถานศึกษา', 'เงินรายได้สถานศึกษา (บำรุงการศึกษา)'];
+var FM_WHY = ['sig', 'exp', 'err', 'lost', 'cash', 'other'];
+function fmGet(id) { if (S.fm && S.fm.id === id) return S.fm; for (var i = 0; i < FMEMOS.length; i++) if (FMEMOS[i].id === id) return FMEMOS[i]; return null; }
+function fmNum(v) { var n = parseFloat(String(v == null ? '' : v).replace(/[,\s]/g, '')); return isFinite(n) ? Math.round(n * 100) / 100 : 0; }
+function fmD(iso) { return /^\d{4}-\d\d-\d\d$/.test(String(iso || '')) ? new Date(iso + 'T00:00:00').getTime() : NOW; }
+function fmIso(ms) { var d = new Date(ms); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function fmSignerDef() { if (S.u && isFinUser(S.u.id)) return S.u.id; return Object.keys(USERS).filter(isFinUser)[0] || ''; }
+function fmPay(m) { return String(m.payee || m.vendor || '').trim(); }
+function fmSubj(m) {
+  if (m.ty === 'free') return String(m.subj || '').trim() || dots('', 40);
+  if (m.ty === 'chqcancel') return 'ขออนุมัติยกเลิกเช็คเลขที่ ' + dots(m.oldChq, 12) + ' ในนาม ' + dots(fmPay(m), 30);
+  return 'ขออนุมัติยกเลิกเช็ค เขียนเช็คและจ่ายเช็ค' + (String(m.fund || '').trim() || dots('', 20));
+}
+function ofFmemo(id) {
+  var m = fmGet(id) || { ty: 'free' }, ek = 'fmemo:' + id;
+  if (DOCEDITS[ek] == null && m.ed && Object.keys(m.ed).length) DOCEDITS[ek] = JSON.parse(JSON.stringify(m.ed));
+  var dt = fmD(m.date), yr = beYear(dt), no = String(m.no || '').trim(), u = USERS[m.signer] || USERS[fmSignerDef()] || { name: '', dept: 'เจ้าหน้าที่การเงิน' };
+  var p = [{ k: 'code', x: '', plain: 1 }, { k: 'fmh', no: no ? 'งป ' + no + (/\//.test(no) ? '' : '/' + yr) : 'งป       /' + yr, date: dlong(dt).replace(/ /g, '  '), subj: fmSubj(m) }];
+  if (m.ty === 'free') {
+    String(m.body || '').split(/\n/).map(function (l) { return l.trim(); }).filter(Boolean).forEach(function (l) { p.push(/^[\d๐-๙]+[.)]\s*/.test(l) ? NP(l, { left: 108 }) : NP(l, { ind: 72, j: 1, sp: 7.8 })); });
+    if (!p.some(function (b) { return b.k === 'np'; })) p.push(NP(dots('', 60), { ind: 72, j: 1, sp: 7.8 }));
+    var cl = m.close == null ? 'จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ' : String(m.close).trim();
+    if (cl) p.push(NP(cl, { left: 72, sp: 7.8 }));
+    p.push(finSign(u));
+    return { name: 'บันทึกการเงิน_' + fmSubj(m), st: 'ngp', v: 'fin', pages: [p] };
+  }
+  var amt = fmNum(m.amt), money = amt > 0 ? mtext(amt) : dots('', 14) + ' บาท (' + dots('', 30) + ')', fund = String(m.fund || '').trim() || dots('', 20);
+  var ven = String(m.vendor || '').trim(), pay = fmPay(m), bh = m.bh || 'จัดซื้อ', what = String(m.what || '').trim(), pos = String(m.whoPos || '').trim().replace(/^ตำแหน่ง\s*/, '');
+  var did = bh === 'ขอเบิก' ? 'ขอเบิก' + what : 'ดำเนินการ' + bh + what;
+  var lead = 'ตามที่ ' + dots(String(m.who || '').trim(), 30) + (pos ? ' ตำแหน่ง ' + pos : '') + ' ' + did + (ven && bh !== 'ขอเบิก' ? ' จาก ' + ven : '') + ' เป็นจำนวนเงิน ' + money +
+    ' และได้รับอนุมัติให้เขียนเช็ค' + fund + ' ' + BANK + ' เช็คเลขที่ ' + dots(m.oldChq, 12) + (m.oldNo ? ' ตามบันทึกข้อความ ที่ งป ' + String(m.oldNo).trim() : '') + (m.oldDate ? ' ลงวันที่ ' + dlong(fmD(m.oldDate)) : '') +
+    (String(m.why || '').trim() ? ' ' + String(m.why).trim() : '') + (m.back !== false ? ' ทั้งนี้ โรงเรียนได้รับเช็คฉบับดังกล่าวคืนจาก' + (pay || 'ผู้รับเงิน') + 'เรียบร้อยแล้วนั้น' : ' นั้น');
+  var p2;
+  if (m.ty === 'chqcancel') p2 = 'ในการนี้ งานการเงิน กลุ่มบริหารงบประมาณ จึงขออนุมัติยกเลิกเช็คเลขที่ ' + dots(m.oldChq, 12) + ' ในนาม ' + dots(pay, 30) + ' จำนวนเงิน ' + money + (String(m.after || '').trim() ? ' ' + String(m.after).trim() : '');
+  else p2 = 'ในการนี้ งานการเงิน กลุ่มบริหารงบประมาณ จึงขออนุมัติยกเลิกเช็คเลขที่ ' + dots(m.oldChq, 12) + ' และขออนุมัติเขียนเช็คและจ่ายเช็คบัญชี' + fund + ' ' + BANK + ' เช็คเลขที่ ' + dots(m.newChq, 16) + ' ในนาม ' + dots(pay, 30) +
+    ' จำนวนเงิน ' + money + ' ชำระให้แก่ ' + dots(pay, 30) + ' ' + (bh === 'ขอเบิก' ? 'เพื่อจ่าย' : 'เพื่อ' + bh) + what + ' ต่อไป';
+  p.push(NP(lead, { ind: 72, j: 1 }), NP(p2, { ind: 72, j: 1, sp: 7.8 }));
+  return { name: 'บันทึกการเงิน_' + fmSubj(m), st: 'ngp', v: 'fin', pages: [finEnd(p, u)] };
+}
+function fmEdSave(id) {
+  var m = null; FMEMOS.forEach(function (x) { if (x.id === id) m = x; }); if (!m) return;
+  var ed = DOCEDITS['fmemo:' + id]; m.ed = ed && Object.keys(ed).length ? JSON.parse(JSON.stringify(ed)) : {};
+  m.dirty = 1; fmStore(); if (window.FMEMO_SAVE) FMEMO_SAVE(m);
+}
+function fmNewDraft() { return { id: 'fm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ty: 'chqnew', date: fmIso(NOW), bh: 'จัดซื้อ', fund: 'เงินรายได้สถานศึกษา', back: true, signer: fmSignerDef(), updReq: true, close: 'จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ' }; }
+function vFmemo() {
+  if (S.fm) return fmForm();
+  var list = FMEMOS.slice().sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')) || (b.at || 0) - (a.at || 0); });
+  var rows = list.map(function (m) {
+    var by = USERS[m.by] ? USERS[m.by].short || USERS[m.by].name : '';
+    return '<tr><td style="white-space:nowrap">' + esc(dlong(fmD(m.date))) + '</td><td style="white-space:nowrap">' + esc(m.no ? 'งป ' + m.no : '–') + '</td><td>' + esc(fmSubj(m)) + (m.dirty ? ' <span class="chip c-wait">' + T('fm_unsynced') + '</span>' : '') + '</td><td>' + esc(by) + '</td>' +
+      '<td style="white-space:nowrap;text-align:right"><span class="row" style="gap:6px;justify-content:flex-end;align-items:center;flex-wrap:nowrap"><button type="button" class="sm primary" data-doc="fmemo" data-id="' + esc(m.id) + '">' + T('fm_open') + '</button><button type="button" class="sm" data-fmed="' + esc(m.id) + '">' + T('fm_edit') + '</button>' + docIcons('fmemo', m.id) + '<button type="button" class="sm rdel" data-fmdel="' + esc(m.id) + '">' + T('fm_del') + '</button></span></td></tr>';
+  }).join('');
+  $('view').innerHTML = '<h2>' + T('fm_title') + '</h2><p class="muted" style="margin:4px 0 14px">' + T('fm_note') + '</p>' +
+    '<div style="margin:0 0 14px"><button type="button" class="primary" data-fmnew>' + T('fm_new') + '</button></div>' +
+    (rows ? '<section class="card" style="overflow-x:auto"><table class="lntab"><thead><tr><th>' + T('fm_h_date') + '</th><th>' + T('fm_h_no') + '</th><th>' + T('fm_h_subj') + '</th><th>' + T('fm_h_by') + '</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></section>'
+      : '<div class="note">' + T('fm_empty') + '</div>');
+  [].forEach.call(document.querySelectorAll('[data-fmnew]'), function (b) { b.onclick = function () { S.fm = fmNewDraft(); vFmemo(); window.scrollTo(0, 0); }; });
+  [].forEach.call(document.querySelectorAll('[data-fmed]'), function (b) { b.onclick = function () { var m = fmGet(b.dataset.fmed); if (!m) return; S.fm = JSON.parse(JSON.stringify(m)); vFmemo(); window.scrollTo(0, 0); }; });
+  [].forEach.call(document.querySelectorAll('[data-fmdel]'), function (b) { b.onclick = function () {
+    if (!b.classList.contains('armed')) { b.classList.add('armed'); b.innerHTML = T('fm_del_sure'); clearTimeout(b._h); b._h = setTimeout(function () { b.classList.remove('armed'); b.innerHTML = T('fm_del'); }, 5000); return; }
+    var id = b.dataset.fmdel; FMEMOS = FMEMOS.filter(function (x) { return x.id !== id; }); delete DOCEDITS['fmemo:' + id]; fmStore(); if (window.FMEMO_DEL) FMEMO_DEL(id); toast('t_fm_del'); vFmemo();
+  }; });
+}
+function fmReqList() { return REQS.filter(function (r) { return r.chq && r.status !== 'rejected'; }).sort(function (a, b) { return String(b.id).localeCompare(String(a.id)); }); }
+function fmReqLabel(r) { return r.id + ' · ' + r.title + (r.vendor ? ' · ' + r.vendor : '') + ' · เช็ค ' + r.chq; }
+function fmFromReq(m, r) {
+  var o = USERS[r.owner] || {}, a = act(r.act) || {}, pj = a.project ? proj(a.project) : null, du = dutyOf(r), fno = (r.finNo || {}).paymemo, svc = r.kind === 'svc';
+  m.req = r.id; m.who = o.name || ''; m.whoPos = ((o.pos || '') + ' ' + (du || (pj ? 'ผู้รับผิดชอบโครงการ' + pj.name : ''))).trim();
+  m.bh = svc ? 'ขอเบิก' : (r.buyHire || 'จัดซื้อ'); m.what = svc ? r.title : String(r.title || '').replace(/^(จัดซื้อ|จัดจ้าง)/, '');
+  m.vendor = svc ? '' : (r.vendor || ''); m.amt = bahtD((r.cutAmount || r.actual || r.amount || 0) - discOf(r)); m.fund = a.fund ? finFund(a) : m.fund;
+  m.oldChq = r.chq || ''; m.oldNo = fno ? (/\//.test(fno) ? fno : fno + '/' + beYear(NOW)) : ''; m.payee = payeeOf(r) || ''; m.updReq = true;
+}
+function fmRead() {
+  var m = S.fm; if (!m || !$('fmForm')) return;
+  ['who', 'whoPos', 'bh', 'what', 'vendor', 'amt', 'fund', 'oldChq', 'oldNo', 'oldDate', 'why', 'newChq', 'payee', 'after', 'no', 'date', 'signer', 'subj', 'body', 'close'].forEach(function (k) { var el = $('fm_' + k); if (el) m[k] = el.value; });
+  if ($('fm_back')) m.back = $('fm_back').checked; if ($('fm_updReq')) m.updReq = $('fm_updReq').checked;
+}
+function fmPv() {
+  var el = $('ofin'); if (!el || !S.fm) return;
+  el.style.zoom = 1; el.innerHTML = ofHtml(ofModel('fmemo', S.fm.id)); paginate(el); fitPapers();
+}
+function fmForm() {
+  var m = S.fm, chq = m.ty !== 'free', esv = function (k) { return esc(m[k] == null ? '' : m[k]); };
+  var fld = function (k, lab, o) { o = o || {}; return '<div style="flex:' + (o.f || 1) + ' 1 ' + (o.b || '150px') + ';min-width:0"><label for="fm_' + k + '">' + T(lab) + '</label>' +
+    (o.ta ? '<textarea id="fm_' + k + '" rows="' + o.ta + '"' + (o.ph ? ' placeholder="' + esc(t(o.ph)) + '"' : '') + '>' + esv(k) + '</textarea>'
+      : o.sel ? '<select id="fm_' + k + '">' + o.sel.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (String(m[k]) === String(x[0]) ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select>'
+      : '<input id="fm_' + k + '"' + (o.type ? ' type="' + o.type + '"' : '') + (o.im ? ' inputmode="' + o.im + '"' : '') + (o.list ? ' list="' + o.list + '"' : '') + ' value="' + esv(k) + '"' + (o.ph ? ' placeholder="' + esc(t(o.ph)) + '"' : '') + ' autocomplete="off">') + '</div>'; };
+  var row = function () { return '<div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end">' + [].slice.call(arguments).join('') + '</div>'; };
+  var signers = Object.keys(USERS).filter(isFinUser).map(function (k) { var x = USERS[k]; return [k, x.name + (x.duty ? ' · ' + dutyShort(x.duty) : '')]; });
+  if (m.signer && !USERS[m.signer]) signers.unshift([m.signer, m.signer]);
+  var lr = m.req ? req(m.req) : null, ed = DOCEDITS['fmemo:' + m.id], nEd = ed ? Object.keys(ed).length : 0;
+  var seg = ['chqnew', 'chqcancel', 'free'].map(function (k) { return '<button type="button" data-fty="' + k + '" class="' + (m.ty === k ? 'on' : '') + '" style="flex:1 1 auto">' + T('fm_ty_' + k) + '</button>'; }).join('');
+  var sign = row(fld('no', 'fm_no', { ph: 'fm_no_ph' }), fld('date', 'fm_date', { type: 'date' })) + row(fld('signer', 'fm_signer', { sel: signers.length ? signers : [['', '—']] }));
+  var body;
+  if (chq) body =
+    '<section class="card" style="margin:0 0 12px"><h3 style="margin:0 0 6px">' + T('fm_s1') + '</h3>' +
+      '<label for="fm_reqq">' + T('fm_req') + '</label><input id="fm_reqq" list="fm_reqs" placeholder="' + esc(t('fm_req_ph')) + '" autocomplete="off"><datalist id="fm_reqs">' + fmReqList().map(function (r) { return '<option value="' + esc(fmReqLabel(r)) + '"></option>'; }).join('') + '</datalist>' +
+      '<div class="small muted" style="margin:2px 0 8px">' + (lr ? T('fm_req_on', { id: lr.id }) : T('fm_req_hint')) + '</div>' +
+      row(fld('who', 'fm_who', { list: 'fm_users' }), fld('whoPos', 'fm_pos', { f: 1.4 })) + '<datalist id="fm_users">' + Object.keys(USERS).filter(function (k) { return USERS[k].name && !USERS[k].disabled; }).map(function (k) { return '<option value="' + esc(USERS[k].name) + '"></option>'; }).join('') + '</datalist>' +
+      row(fld('bh', 'fm_bh', { f: 0, b: '120px', sel: [['จัดซื้อ', 'จัดซื้อ'], ['จัดจ้าง', 'จัดจ้าง'], ['ขอเบิก', 'ขอเบิก']] }), fld('what', 'fm_what', { b: '220px' })) +
+      row(fld('vendor', 'fm_vendor', { f: 1.4, list: 'fm_vens' }), fld('amt', 'fm_amt', { im: 'decimal' })) + '<datalist id="fm_vens">' + Object.keys(VENDORS || {}).map(function (k) { return '<option value="' + esc(k) + '"></option>'; }).join('') + '</datalist>' +
+      row(fld('fund', 'fm_fund', { list: 'fm_funds' })) + '<datalist id="fm_funds">' + FM_FUNDS.map(function (x) { return '<option value="' + esc(x) + '"></option>'; }).join('') + '</datalist>' +
+    '</section>' +
+    '<section class="card" style="margin:0 0 12px"><h3 style="margin:0 0 6px">' + T('fm_s2') + '</h3>' +
+      row(fld('oldChq', 'fm_oldchq', { im: 'numeric' }), fld('oldNo', 'fm_oldno', { ph: 'fm_oldno_ph' }), fld('oldDate', 'fm_olddate', { type: 'date' })) +
+      '<label for="fm_why">' + T('fm_why') + '</label><div class="fchips">' + FM_WHY.map(function (k) { return '<span class="chip fmwhy" role="button" tabindex="0" data-fwhy="' + k + '">' + T('fm_w_' + k) + '</span>'; }).join('') + '</div>' +
+      '<textarea id="fm_why" rows="3">' + esv('why') + '</textarea>' +
+      '<label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-weight:400"><input type="checkbox" id="fm_back" style="width:auto"' + (m.back !== false ? ' checked' : '') + '> ' + T('fm_back_chq') + '</label>' +
+    '</section>' +
+    '<section class="card" style="margin:0 0 12px"><h3 style="margin:0 0 6px">' + T(m.ty === 'chqnew' ? 'fm_s3n' : 'fm_s3c') + '</h3>' +
+      (m.ty === 'chqnew' ? row(fld('newChq', 'fm_newchq', { im: 'numeric' }), fld('payee', 'fm_payee', { f: 1.6, ph: 'fm_payee_ph' }))
+        : row(fld('payee', 'fm_payee', { ph: 'fm_payee_ph' })) + row(fld('after', 'fm_after', { ph: 'fm_after_ph' }))) +
+      sign + (lr && m.ty === 'chqnew' ? '<label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-weight:400"><input type="checkbox" id="fm_updReq" style="width:auto"' + (m.updReq !== false ? ' checked' : '') + '> ' + T('fm_updreq', { id: lr.id }) + '</label>' : '') +
+    '</section>';
+  else body =
+    '<section class="card" style="margin:0 0 12px"><h3 style="margin:0 0 6px">' + T('fm_sf') + '</h3>' +
+      row(fld('subj', 'fm_subj')) + row(fld('body', 'fm_body', { ta: 10 })) + '<div class="small muted" style="margin:2px 0 8px">' + T('fm_body_hint') + '</div>' + row(fld('close', 'fm_close')) + sign +
+    '</section>';
+  $('view').innerHTML = '<div class="backrow"><button type="button" class="backhat" data-fmback>' + T('fm_back') + '</button></div>' +
+    '<h2 style="margin:4px 0 2px">' + T('fm_title') + '</h2><p class="muted small" style="margin:0 0 10px">' + T('fm_note') + '</p>' +
+    '<div class="qseg fmseg">' + seg + '</div>' +
+    '<div class="fmwrap" id="fmForm"><div class="fmform">' + body +
+      (nEd ? '<div class="note row between" style="gap:8px;margin:0 0 12px"><span>' + T('fm_ed_note', { n: nEd }) + '</span><button type="button" class="sm" data-fmclred>' + T('fm_ed_clear') + '</button></div>' : '') +
+      '<div class="row" style="gap:8px;justify-content:flex-end;margin-bottom:16px"><button type="button" data-fmback>' + T('fm_cancel') + '</button><button type="button" class="primary" data-fmsave>' + T('fm_save') + '</button></div></div>' +
+    '<div class="fmpv"><div class="small muted" style="margin-bottom:6px">' + T('fm_pv') + '</div><div class="paperwrap ofit"><div class="ofin" id="ofin"></div></div></div></div>';
+  var v = $('view'), tm = 0, later = function () { fmRead(); clearTimeout(tm); tm = setTimeout(fmPv, 220); };
+  v.querySelectorAll('#fmForm input, #fmForm textarea, #fmForm select').forEach(function (el) { if (el.id === 'fm_reqq') return; el.addEventListener('input', later); el.addEventListener('change', later); });
+  if ($('fm_who')) $('fm_who').addEventListener('change', function () { var nm = this.value.trim(), k = Object.keys(USERS).filter(function (x) { return USERS[x].name === nm; })[0]; if (k && $('fm_whoPos') && !$('fm_whoPos').value.trim()) { var x = USERS[k]; $('fm_whoPos').value = ((x.pos || '') + ' ' + (x.duty || '')).trim(); later(); } });
+  if ($('fm_reqq')) $('fm_reqq').addEventListener('change', function () { var id = this.value.split(' · ')[0].trim(), r = req(id); if (!r) return; fmRead(); fmFromReq(m, r); fmForm(); });
+  v.querySelectorAll('[data-fty]').forEach(function (b) { b.onclick = function () { fmRead(); m.ty = b.dataset.fty; fmForm(); }; });
+  v.querySelectorAll('[data-fwhy]').forEach(function (c) { var go = function () { var k = c.dataset.fwhy, ta = $('fm_why'); ta.value = k === 'other' ? '' : t('fm_why_' + k, { payee: fmPay(m) || 'ผู้รับเงิน' }); ta.focus(); later(); }; c.onclick = go; c.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
+  v.querySelectorAll('[data-fmback]').forEach(function (b) { b.onclick = function () { S.fm = null; vFmemo(); window.scrollTo(0, 0); }; });
+  v.querySelectorAll('[data-fmclred]').forEach(function (b) { b.onclick = function () { delete DOCEDITS['fmemo:' + m.id]; m.ed = {}; fmForm(); }; });
+  v.querySelectorAll('[data-fmsave]').forEach(function (b) { b.onclick = function () {
+    fmRead();
+    if (chq && !String(m.oldChq || '').trim()) { toast('fm_e_chq'); if ($('fm_oldChq')) $('fm_oldChq').focus(); return; }
+    if (!chq && !String(m.subj || '').trim()) { toast('fm_e_subj'); if ($('fm_subj')) $('fm_subj').focus(); return; }
+    var now = Date.now(), ed = DOCEDITS['fmemo:' + m.id];
+    m.ed = ed && Object.keys(ed).length ? JSON.parse(JSON.stringify(ed)) : {}; m.at = m.at || now; m.by = m.by || S.u.id; m.upd = now; m.subjTxt = fmSubj(m); m.dirty = 1;
+    var r = m.ty === 'chqnew' && m.req && m.updReq !== false ? req(m.req) : null, nc = String(m.newChq || '').trim();
+    if (r && nc && r.chq !== nc) { (r.chqHist = r.chqHist || []).push({ o: r.chq, n: nc, at: now, by: S.u.id, fm: m.id }); r.log = r.log || []; r.log.push({ step: r.step, at: now, by: S.u.id, k: 'lg_chqfix', v: { o: r.chq, n: nc } }); r.chq = nc; try { if (window.SYNC && SYNC.flush) SYNC.flush(); } catch (e) { /* saved on next sync */ } }
+    var keep = JSON.parse(JSON.stringify(m)), at = -1; FMEMOS.forEach(function (x, i) { if (x.id === m.id) at = i; }); if (at >= 0) FMEMOS[at] = keep; else FMEMOS.push(keep);
+    fmStore(); if (window.FMEMO_SAVE) FMEMO_SAVE(keep);
+    S.fm = null; S.doc = { type: 'fmemo', id: keep.id }; toast('t_fm_saved'); render(); window.scrollTo(0, 0);
+  }; });
+  fmPv(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (S.fm === m) fmPv(); });
+}
+
 function bindActions(r) {
   tmpPhotos = []; tmpIns = (r.insPhotos || []).slice(); setTimeout(showIprev, 0);
   var ip = $('aIp'); if (ip) ip.onchange = function () { [].forEach.call(ip.files, function (f) { var rd = new FileReader(); rd.onload = function () { shrinkImg(rd.result, 1600, function (d) { tmpIns.push(d); showIprev(); }); }; rd.readAsDataURL(f); }); };
@@ -3105,10 +3271,12 @@ var KRUT = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVwAAAGHAQAAAADUlNdtAA
 var SIGN = { plan: function () { return USERS.pl.name; }, head: function () { return (USERS.u06 || {}).name || ''; }, fin: function () { return USERS.fi.name; }, dir: function () { return USERS.di.name; } };
 function fundShort(a) { return a.fund.replace(/^เงิน/, ''); }
 /* budget figures as they stood when the request was filed: everything before it, not counting itself */
+/* DEC21FIX: เรื่องไหนมาก่อน — มีเลข DATABASE ทั้งคู่ใช้เลข (เรื่องนำเข้าจากชีตสร้างเวลาเดียวกัน) ไม่งั้นใช้เวลาสร้าง */
+function isBefore(r, r0) { var x = dbKey(r), y = dbKey(r0); if (x !== Infinity && y !== Infinity && x !== y) return x < y; if (r.created !== r0.created) return r.created < r0.created; return String(r.id) < String(r0.id); }
 function statsBefore(a, r0) {
   var adj = 0, cut = 0, hold = 0;
   REQS.forEach(function (r) {
-    if (r === r0 || r.id === r0.id || r.status === 'rejected' || r.created > r0.created) return;
+    if (r === r0 || r.id === r0.id || r.status === 'rejected' || !isBefore(r, r0)) return;
     (r.transfers || []).forEach(function (tr) { if (r.adjApplied) { if (tr.from === a.id) adj -= tr.amount; if (r.act === a.id) adj += tr.amount; } else if (tr.from === a.id) hold += tr.amount; });
     if (r.act !== a.id) return;
     if (r.type === 'carry') { hold += r.amount; return; }
@@ -3142,7 +3310,9 @@ function bahtD(n) { return Number(n || 0).toLocaleString('en-US', { minimumFract
 function pjCode(pj) { return String(pj.code).replace(/\.\s+/, '.'); }
 var NDOTS = '.....................................................................................';
 function nCell(h, name, dots, pos) { return { h: h, dots: dots !== false, lines: ['ลงชื่อ ............................................', name ? '( ' + name + ' )' : '(.................................................)'].concat(pos ? [pos] : []).concat(['........./................/........']) }; }
-function nCmt3() { return [[nCell('ความคิดเห็นหัวหน้างานนโยบายและแผน', SIGN.plan()), nCell('ความคิดเห็นหัวหน้ากลุ่มบริหารงบประมาณ', SIGN.head())], [nCell('ความคิดเห็นผู้อำนวยการโรงเรียน', SIGN.dir())]]; }
+/* DEC24FIX: ผู้ตรวจของงานแผน = คนที่กดผ่านขั้น "งานแผนตรวจสอบ" (log ครั้งแรกที่ไม่ใช่ส่งคืน ตรงกับวันที่ใน pgTime) · ยังไม่ตรวจ: งานแผนที่เปิดดูอยู่ · ไม่มีข้อมูล (เรื่องนำเข้า): ชื่อเดิม */
+function planBy(r) { if (r && r.log) { var i = idx(r, 'plan_check'); if (i >= 0) { var l = r.log.filter(function (x) { return x.step === i && !x.back && x.by; })[0]; if (l && USERS[l.by] && USERS[l.by].name) return USERS[l.by].name; if (r.status === 'active' && r.step === i && S.u && S.u.role === 'plan' && S.u.name) return S.u.name; } } return SIGN.plan(); }
+function nCmt3(r) { return [[nCell('ความคิดเห็นหัวหน้างานนโยบายและแผน', planBy(r)), nCell('ความคิดเห็นหัวหน้ากลุ่มบริหารงบประมาณ', SIGN.head())], [nCell('ความคิดเห็นผู้อำนวยการโรงเรียน', SIGN.dir())]]; }
 function nTop(f, no, date, subj) {
   return [{ k: 'code', x: f.indexOf('งป') === 0 ? f : f, plain: 1 }, { k: 'nmh', no: no, date: date, subj: subj, dx: f === 'งป. 01' ? 241.3 : 205.3 }, { k: 'nto' }];
 }
@@ -3171,7 +3341,7 @@ function ofUse(r) {
   if (chg) { mB = chg.box; mA = chg.fundAct || a; mUse = r.amount; }
   p1.push(nMoney(!(r.offPlan || r.noPlanAct), [[m1 ? 'งบโครงการต้นทางที่ได้รับจัดสรร' : 'งบประมาณที่ได้รับจัดสรรทั้งหมด', bahtD(mB.budget)], ['เบิกจ่ายแล้ว', bahtD(mB.cut)], ['ประมาณการงบคงเหลือ', bahtD(mB.left)], ['ประมาณการงบคงเหลือหลังขอใช้', bahtD(mB.left - mUse)]],
     [['ประเภทงบประมาณ  ' + fundShort(mA)], ['ขออนุมัติใช้ไว้ยังไม่เบิกจ่าย', bahtD(mB.hold)], ['ขออนุมัติใช้ครั้งนี้', bahtD(r.amount)]].concat(trSum(r) && !m1 ? [['ใช้งบจากโครงการอื่น', bahtD(trSum(r))]] : [])));
-  p1.push(NP('จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ', { ind: 23, sp: 5.6 }), nSign(o.name), { k: 'cmt', sp: 3.1, rows: nCmt3() });
+  p1.push(NP('จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ', { ind: 23, sp: 5.6 }), nSign(o.name), { k: 'cmt', sp: 3.1, rows: nCmt3(r) });
   return { name: 'งป.' + f + '_' + r.id + '_' + r.title, st: 'ngp', pages: [p1] };
 }
 function carryBoxes(a) {
@@ -3201,7 +3371,7 @@ function ofChange(r) {
   p1.push(NP('ด้วยข้าพเจ้า' + o.name + ' ผู้รับผิดชอบโครงการ ' + pjCode(pj) + ' ' + pj.name + ' มีความประสงค์ขออนุมัติเปลี่ยนแปลงงบประมาณ' + fundShort(a) + ' โดยขอใช้งบประมาณจากโครงการต่อไปนี้ เนื่องจาก' + r.reason, { ind: 36, j: 1 }),
     { k: 'tbl', w: [1, 9.25, 3.2, 3.04], al: ['c', 'l', 'l', 'r'], head: ['ที่', 'โครงการต้นทาง', 'ผู้รับผิดชอบ', 'จำนวนเงิน'], rows: r.transfers.map(function (x, i) { var p2 = proj(act(x.from).project); return [String(i + 1), srcLabel(x), USERS[p2.owner].name, bahtD(x.amount)]; }) },
     NP('งบประมาณ' + fundShort(a) + ' ของโครงการเดิม ' + bahtD(st.budget - (r.adjApplied ? trSum(r) : 0)) + ' บาท ขอปรับเพิ่ม ' + bahtD(trSum(r)) + ' บาท รวมหลังปรับ ' + bahtD(st.budget + (r.adjApplied ? 0 : trSum(r))) + ' บาท', { ind: 36, sp: 4 }),
-    NP('จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ', { ind: 23, sp: 5.6 }), nSign(o.name), { k: 'cmt', sp: 3.1, rows: nCmt3() });
+    NP('จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ', { ind: 23, sp: 5.6 }), nSign(o.name), { k: 'cmt', sp: 3.1, rows: nCmt3(r) });
   return { name: 'ขอปรับงบ_' + r.id + '_' + r.title, st: 'ngp', pages: [p1] };
 }
 /* blank งป. 01 / 02 / 03 for writing by hand, same as the school's printed forms */
@@ -3717,7 +3887,7 @@ function finMe(r) {
   if (r) { var fk = finStepOf(r), sg = r.finSigns && r.finSigns[fk]; if (sg && USERS[sg]) return USERS[sg]; if (r.status === 'active' && cur(r) && cur(r).k === fk && S.u && S.u.role === 'finance') return USERS[finSignDef(r)] || S.u; }
   return (r && r.finBy && USERS[r.finBy]) || (S.u && S.u.role === 'finance' ? S.u : USERS.fi); }
 function finI(u) { return 'ข้าพเจ้า ' + u.name + ' ตำแหน่ง ' + u.pos + ' ' + (u.duty ? dutyFull(u.duty) : (u.fdept || u.dept) + ' กลุ่มบริหารงบประมาณ'); }
-function finTop(subj) { var fr = FIN_CUR && FIN_CUR.r, fno = fr && fr.finNo && fr.finNo[FIN_CUR.ty]; return [{ k: 'code', x: '', plain: 1 }, { k: 'fmh', no: fno ? 'งป ' + fno + '/' + beYear(NOW) : 'งป       /' + beYear(NOW), date: dlong(NOW).replace(/ /g, '  '), subj: subj }]; }
+function finTop(subj) { var fr = FIN_CUR && FIN_CUR.r, fno = fr ? fr.finNo && fr.finNo[FIN_CUR.ty] : FIN_CUR && FIN_CUR.ty === 'taxmemo' && TAXB.memo ? TAXB.memo[FIN_CUR.id] : ''; return [{ k: 'code', x: '', plain: 1 }, { k: 'fmh', no: fno ? 'งป ' + fno + '/' + beYear(NOW) : 'งป       /' + beYear(NOW), date: dlong(NOW).replace(/ /g, '  '), subj: subj }]; }
 function finSign(u) { return { k: 'fsign', name: u.name.replace(' ', '  '), pos: u.duty ? dutyShort(u.duty) : (u.fdept || u.dept) }; }
 function finEnd(p, u) { var f0 = p.filter(function (b) { return b.k === 'np'; })[0]; if (f0 && !f0.sp) f0.sp = 7.8; p.push(NP('จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ', { left: 72, sp: 7.8 }), finSign(u)); return p; }
 function mtext(x) { return bahtD(x) + ' บาท (' + bahtText(x) + ')'; }
@@ -4002,7 +4172,7 @@ function ofPg01(r) {
     [H, [[2.0, 3.85, 'คงเหลือ(ใหม่)'], [3.85, 6.0, tr ? m(b.left - r.amount) : '', R], [6.05, 6.7, 'บาท']]],
     [H, [[1.0, 7.15, 'ซึ่งได้รับจัดสรรจากโครงการ/กิจกรรม/จากส่วน'], [7.15, src ? 18.3 : 11.5, src, B]]],
     [HS, [[9.3, 10.1, 'ลงชื่อ', { al: 'r' }], [10.15, 13.7, '', U], [13.8, null, 'หัวหน้างานนโยบายและแผนฯ']]],
-    [HN, [[9.95, 10.15, '('], [10.15, 13.7, SIGN.plan(), { blue: 1, al: 'c' }], [13.8, null, ')']]],
+    [HN, [[9.95, 10.15, '('], [10.15, 13.7, planBy(r), { blue: 1, al: 'c' }], [13.8, null, ')']]],
     [HN + 0.08, [[10.15, 13.7, pgDate(r), { al: 'c' }]], [0, 19]],
     [0.66, [[0, null, 'ความคิดเห็นหัวหน้ากลุ่มบริหารงบประมาณ']]],
     [H, [[0, null, 'เรียน ผู้อำนวยการ' + sch]]],
@@ -4197,7 +4367,7 @@ document.addEventListener('change', function (e) {
 });
 /* edit the text of a generated document before printing; the PDF and Word files use the edited text */
 function docKey() { return S.doc.type + ':' + S.doc.id; }
-function canEditDoc() { var ty = S.doc.type; if (ty === 'taxmemo') return !!S.u && (S.u.role === 'finance' || S.u.role === 'admin'); if (ty === 'project' || ty === 'blank') return false; var r = req(S.doc.id); return !!r && (S.u.role !== 'teacher' || isTeam(r, S.u)); }
+function canEditDoc() { var ty = S.doc.type; if (ty === 'taxmemo' || ty === 'fmemo') return !!S.u && (S.u.role === 'finance' || S.u.role === 'admin'); if (ty === 'project' || ty === 'blank') return false; var r = req(S.doc.id); return !!r && (S.u.role !== 'teacher' || isTeam(r, S.u)); }
 
 /* ===== ขั้นตอนการทำงาน: the whole route of one request, each office's screen and the documents it makes ===== */
 var ROLE_COL = { teacher: '#2F6FE0', plan: '#E08A1E', supply: '#7C5CF0', finance: '#1F9254', director: '#C2410C' };
@@ -4553,8 +4723,8 @@ function edApply(b, ed) {
   else if (b.k === 'cmt') b.rows.forEach(function (row, ri) { row.forEach(function (c, ci) { var p = ri + '_' + ci; set(c, 'h', 'h' + p); (c.body || []).forEach(function (l, li) { var v = g('b' + p + '_' + li); if (v == null) return; if (l && typeof l === 'object') l.x = v; else c.body[li] = v; }); (c.lines || []).forEach(function (l, li) { set(c.lines, li, 'l' + p + '_' + li); }); }); });
 }
 function ofModel(type, id) {
-  var r = type === 'project' || type === 'blank' || type === 'taxmemo' ? null : req(id); FIN_CUR = { r: r, ty: type };
-  var m = type === 'blank' ? (id === 'contract' ? ofContract(null) : id === 'loanret' ? ofLoanRetBlank() : id === 'ngp01' ? ofUseBlank('01') : id === 'ngp02' ? ofUseBlank('02') : id === 'ngp03' ? ofCarryBlank() : ofLoanBlank()) : type === 'contract' ? ofContract(r) : type === 'project' ? ofProject(proj(id)) : type === 'loan' ? ofLoan(r) : type === 'loanret' ? ofLoanRet(r) : type === 'taxmemo' ? ofTaxMemo(id) : SD_BUILD[type] ? SD_BUILD[type](r) : r.type === 'carry' ? ofCarry(r) : r.type === 'change' ? ofChange(r) : ofUse(r);
+  var r = type === 'project' || type === 'blank' || type === 'taxmemo' || type === 'fmemo' ? null : req(id); FIN_CUR = { r: r, ty: type, id: id };
+  var m = type === 'blank' ? (id === 'contract' ? ofContract(null) : id === 'loanret' ? ofLoanRetBlank() : id === 'ngp01' ? ofUseBlank('01') : id === 'ngp02' ? ofUseBlank('02') : id === 'ngp03' ? ofCarryBlank() : ofLoanBlank()) : type === 'contract' ? ofContract(r) : type === 'project' ? ofProject(proj(id)) : type === 'loan' ? ofLoan(r) : type === 'loanret' ? ofLoanRet(r) : type === 'taxmemo' ? ofTaxMemo(id) : type === 'fmemo' ? ofFmemo(id) : SD_BUILD[type] ? SD_BUILD[type](r) : r.type === 'carry' ? ofCarry(r) : r.type === 'change' ? ofChange(r) : ofUse(r);
   if (type === 'loan' || type === 'loanret' || (type === 'blank' && (id === 'loanmemo' || id === 'loanret'))) loanStyle(m);
   var ed = DOCEDITS[type + ':' + id] || {};
   m.pages.forEach(function (pg, pi) { pg.forEach(function (b, bi) { b.bi = pi + '.' + bi; if (ed[b.bi] != null && (b.k === 'p' || b.k === 'np')) b.runs = [{ x: ed[b.bi] }];
@@ -4574,7 +4744,7 @@ var JX_CV = null;
 var JX_WORDS = ['ผู้เรียน', 'ผู้อำนวยการ', 'ผู้รับผิดชอบ', 'ผู้ยืม', 'ผู้รับเงิน', 'ผู้จ่ายเงิน', 'ผู้ขาย', 'ผู้ตรวจรับ', 'ผู้ประกอบการ', 'ผู้ปกครอง', 'ขออนุมัติ', 'อนุมัติ', 'ดำเนินการ', 'รายละเอียด', 'ค่าใช้จ่าย', 'เจ้าหน้าที่', 'ครูผู้สอน', 'ปีการศึกษา', 'ปีงบประมาณ', 'คณะกรรมการ', 'ประธานกรรมการ', 'หัวหน้างาน', 'หัวหน้ากลุ่ม', 'ตรวจรับพัสดุ', 'ใบสำคัญจ่าย', 'ใบสำคัญรับเงิน', 'สัญญายืมเงิน', 'เงินอุดหนุน', 'รายได้สถานศึกษา', 'แผนปฏิบัติการ', 'ผู้ใช้เงินยืม', 'ในนาม', 'จึงเห็นควร', 'ลงวันที่', 'ใบตรวจรับ', 'ใบสั่งซื้อ', 'ใบสั่งจ้าง', 'ส่งมอบ', 'ดังแนบ', 'ตามที่', 'ขอเสนอ', 'ภาษีหัก ณ ที่จ่าย', 'หัก ณ ที่จ่าย', 'ภ.ง.ด.53', 'ภ.ง.ด.3', 'ใบแนบ', 'กรมสรรพากร', 'คู่ค้า', 'เงินรายได้สถานศึกษา', 'เงินอุดหนุนทั่วไป', 'ลูกจ้างชั่วคราว', 'ค่าจ้างเหมาบริการ', 'จัดซื้อ-จัดจ้าง', 'ทั้งสิ้น', 'ครูผู้ช่วย', 'เอกสารดังแนบ', 'ประเภทเงิน'];
 function jxKeeps() {
   var ks = [t('school_name'), BANK, 'กค (กวจ) 0405.2/ว804', '0405.2/ว804'].concat(SUPPLY_LIST, JX_WORDS);
-  try { REQS.forEach(function (q) { if (q.vendor) ks.push(String(q.vendor).trim()); }); Object.keys(VENDORS).forEach(function (k) { ks.push(k); }); } catch (e) { /* vendor lists not ready */ }
+  try { REQS.forEach(function (q) { if (q.vendor) ks.push(String(q.vendor).trim()); }); Object.keys(VENDORS).forEach(function (k) { ks.push(k); }); (window.FMEMOS || []).forEach(function (f) { [f.vendor, f.payee, f.who].forEach(function (x) { if (x) ks.push(String(x).trim()); }); }); } catch (e) { /* vendor lists not ready */ }
   Object.keys(USERS).forEach(function (k) { if (USERS[k].name) ks.push(USERS[k].name); });
   Object.keys(PG_SUPPLY).forEach(function (k) { ks.push(PG_SUPPLY[k]); });
   try { ks.push(SIGN.dir(), SIGN.head(), SIGN.plan(), SIGN.fin()); } catch (e) { /* signer list not ready */ }
@@ -4967,7 +5137,7 @@ function ofDocx(m) {
             new D.Paragraph({ spacing: ex(25.9), children: rx([{ x: 'ส่วนราชการ', b: 1, sz: 20 }, { x: ' ' + t('school_name') }]) }),
             new D.Paragraph({ tabStops: tabs2, spacing: ex(25.9), children: rx([{ x: 'ที่', b: 1, sz: 20 }, { x: '  ' + b.no }]).concat([new D.TextRun({ children: [new D.Tab(), new D.Tab()] })]).concat(rx([{ x: 'วันที่', b: 1, sz: 20 }, { x: '    ' + b.date }])) }),
             new D.Paragraph({ spacing: ex(25.9), indent: { left: 560, hanging: 560 }, tabStops: [{ type: D.TabStopType.LEFT, position: 560 }], children: rx([{ x: 'เรื่อง', b: 1, sz: 20 }]).concat([new D.TextRun({ children: [new D.Tab()] })]).concat(rx([{ x: b.subj }])) }),
-            new D.Paragraph({ spacing: { before: pt(8.5), after: 0, line: LNN, lineRule: EX }, children: rx([{ x: 'เรียน ผู้อำนวยการ' + t('school_name') }]) })];
+            new D.Paragraph({ spacing: { before: pt(7.8) /* DEC22FIX */, after: 0, line: LNN, lineRule: EX }, children: rx([{ x: 'เรียน ผู้อำนวยการ' + t('school_name') }]) })];
         }
         if (b.k === 'fsign') return [np([{ x: '( ' + b.name + ' )' }], { alignment: AL.c, spacing: { before: pt(41.5), after: 0, line: LNN, lineRule: EX } }), np([{ x: b.pos }], { alignment: AL.c })];
         if (b.k === 'nto') return [new D.Paragraph({ tabStops: [{ type: D.TabStopType.LEFT, position: 720 }], spacing: { before: 0, after: 0, line: 420, lineRule: EX }, children: (function (rl) { return rl ? [new D.ImageRun({ data: rl, transformation: { width: 608.9, height: 1.67 }, floating: { horizontalPosition: { relative: D.HorizontalPositionRelativeFrom.MARGIN, offset: 17465 }, verticalPosition: { relative: D.VerticalPositionRelativeFrom.PARAGRAPH, offset: -70167 }, wrap: { type: D.TextWrappingType.NONE } } })] : []; })((function () { var r0 = pendRule; pendRule = null; return r0; })()).concat(rx([{ x: 'เรียน', b: 1 }])).concat([new D.TextRun({ children: [new D.Tab()] })]).concat(rx([{ x: 'ผู้อำนวยการ' + t('school_name') }])) })];
@@ -5098,12 +5268,12 @@ function vDoc() {
   var draft = !!SD_BUILD[ty] && !SD_REAL[ty]; if (!editing && S.docEdit === ek) S.docEdit = null;
   $('view').innerHTML = '<div class="row between" style="gap:10px;align-items:center;margin-bottom:12px"><button type="button" class="back sm" data-back>' + T('btn_back') + '</button><span class="row" style="gap:8px;align-items:center">' +
     (can ? '<button type="button" class="sm' + (editing ? ' primary' : '') + '" id="docEdit">' + (editing ? '✓ เสร็จสิ้นการแก้ไข' : '✎ แก้ไขข้อความ') + '</button>' : '') + '<button type="button" class="sm" id="docPrint" title="' + esc(L.d_printbtn_tip || DEF.d_printbtn_tip) + '">' + T('d_printbtn') + '</button>' /* DEC16FIX */ + docIcons(ty, S.doc.id, true) + '</span></div>' + docNoBar(ty) +
-    (draft ? '<div class="note" style="border-color:#E5A23A;background:#FFF6E6">ร่างเอกสารของ' + SD_OFFICE[ty] + ' ระบบเติมข้อมูลจากคำขอให้ รูปแบบและถ้อยคำจะปรับให้ตรงแบบฟอร์มจริงเมื่อได้ไฟล์จาก' + SD_OFFICE[ty] + '</div>' : '<div class="note">' + (SD_REAL[ty] ? 'แบบตามไฟล์จริงของ' + SD_OFFICE[ty] + ' ระบบเติมข้อมูลจากคำขอให้ ตรวจและแก้ข้อความได้ก่อนพิมพ์' + (/memo/.test(ty) ? ' เลขที่ งป เว้นไว้ให้เขียนเอง' : '') : T(ty === 'project' ? 'note_project' : 'note_memo_real')) + '</div>') +
+    (draft ? '<div class="note" style="border-color:#E5A23A;background:#FFF6E6">ร่างเอกสารของ' + SD_OFFICE[ty] + ' ระบบเติมข้อมูลจากคำขอให้ รูปแบบและถ้อยคำจะปรับให้ตรงแบบฟอร์มจริงเมื่อได้ไฟล์จาก' + SD_OFFICE[ty] + '</div>' : '<div class="note">' + (SD_REAL[ty] ? 'แบบตามไฟล์จริงของ' + SD_OFFICE[ty] + ' ระบบเติมข้อมูลจากคำขอให้ ตรวจและแก้ข้อความได้ก่อนพิมพ์' + (/memo/.test(ty) ? ' เลขที่ งป เว้นไว้ให้เขียนเอง' : '') : T(ty === 'project' ? 'note_project' : ty === 'fmemo' ? 'fm_doc_note' : 'note_memo_real')) + '</div>') +
     (editing ? '<div class="note" style="margin-top:8px">คลิกที่ย่อหน้าบนกระดาษเพื่อแก้ข้อความได้ทันที ไฟล์ PDF และ Word จะใช้ข้อความที่แก้</div>' : '') +
     (nEd ? '<div class="note row between" style="margin-top:8px;gap:8px"><span>แก้ไขข้อความแล้ว ' + nEd + ' ย่อหน้า ไฟล์ที่พิมพ์จะใช้ข้อความที่แก้</span><button type="button" class="sm" id="docReset">คืนข้อความเดิม</button></div>' : '') +
     '<div class="paperwrap ofit' + (editing ? ' editing' : '') + '"><div class="ofin" id="ofin">' + ofHtml(m) + '</div></div>';
-  if ($('docNoIn')) $('docNoIn').onchange = function () { var d0 = docNoDef(ty, req(S.doc.id)); if (d0) { d0.set(this.value.trim()); try { if (window.SYNC && SYNC.flush) SYNC.flush(); } catch (e) { /* saved on next sync */ } vDoc(); } };
-  if ($('docEdit')) $('docEdit').onclick = function () { S.docEdit = editing ? null : ek; vDoc(); };
+  if ($('docNoIn')) $('docNoIn').onchange = function () { var d0 = docNoDef(ty, ty === 'taxmemo' || ty === 'fmemo' ? null : req(S.doc.id)); if (d0) { d0.set(this.value.trim()); try { if (window.SYNC && SYNC.flush) SYNC.flush(); } catch (e) { /* saved on next sync */ } vDoc(); } };
+  if ($('docEdit')) $('docEdit').onclick = function () { if (editing && ty === 'fmemo') fmEdSave(S.doc.id); /* DEC23FIX */ S.docEdit = editing ? null : ek; vDoc(); };
   if ($('docPrint')) $('docPrint').onclick = function () {   /* DEC16FIX */
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     var t0 = document.title, b = document.body, done = function () { b.classList.remove('docprint'); document.title = t0; window.removeEventListener('afterprint', done); };
@@ -5111,7 +5281,7 @@ function vDoc() {
     var go = function () { try { window.print(); } catch (e) { done(); } };
     if (!document.fonts || document.fonts.status === 'loaded') go(); else document.fonts.ready.then(go);
   };
-  if ($('docReset')) $('docReset').onclick = function () { delete DOCEDITS[ek]; S.docEdit = null; vDoc(); toast('t_doc_reset'); };
+  if ($('docReset')) $('docReset').onclick = function () { delete DOCEDITS[ek]; if (ty === 'fmemo') fmEdSave(S.doc.id); S.docEdit = null; vDoc(); toast('t_doc_reset'); };
   var arm = function () { if (!editing) return; [].forEach.call(document.querySelectorAll('#ofin [data-bi]'), function (el) { el.contentEditable = 'true'; el.spellcheck = false; el.oninput = function () { (DOCEDITS[ek] = DOCEDITS[ek] || {})[el.dataset.bi] = el.dataset.ml ? el.innerText.replace(/[ \t]*\n[ \t]*/g, '\n').trim() : el.innerText.replace(/\s*\n\s*/g, ' ').trim(); }; }); };
   var lay = function () { var el = $('ofin'); if (!el) return; el.style.zoom = 1; paginate(el); fitPapers(); arm(); };
   var of0 = $('ofin'); lay(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (of0 && $('ofin') === of0 && !of0.dataset.done) { $('ofin').dataset.done = 1; $('ofin').innerHTML = ofHtml(m); lay(); } });

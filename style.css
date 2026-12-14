@@ -691,7 +691,7 @@ body{zoom:var(--z)}
 .a4.fin .fl{position:relative;min-height:25.9pt;line-height:25.9pt;white-space:pre-wrap}
 .a4.fin .fl b{font-size:20pt;font-weight:700}
 .a4.fin .fdt{position:absolute;left:219.75pt;top:0;white-space:pre}
-.a4.fin .fto{margin-top:8.5pt}
+.a4.fin .fto{margin-top:7.8pt}/* DEC22FIX */
 .a4.fin .fsg{margin-top:41.5pt}
 .a4.fin .fsn{text-align:center;white-space:pre}
 .a4.fin .fsp{text-align:center}
@@ -1175,3 +1175,11 @@ html.rdlock,html.rdlock body{overflow:hidden}
 .rdpick h3{margin:0 0 6px}
 .rdpk{text-align:left;border:1px solid #d1d5db;background:#fff;border-radius:10px;padding:11px 14px;font:600 15px inherit;cursor:pointer}
 .rdpk:hover{background:#f5f7ff;border-color:#818cf8}.rdpk.rdx{text-align:center;color:#6b7280}
+/* DEC23FIX: บันทึกข้อความงานการเงิน */
+.fmseg{max-width:900px;flex-wrap:wrap}
+.fmwrap{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.fmform{flex:1 1 520px;max-width:620px;min-width:0}
+.fmpv{flex:1 1 420px;min-width:0;position:sticky;top:10px}
+.fmwhy{cursor:pointer;background:var(--surface2);border:1px solid var(--line);padding:3px 12px}
+.fmwhy:hover,.fmwhy:focus{background:#3b2a7a;color:#fff;border-color:#3b2a7a;outline:none}
+@media (max-width:900px){.fmpv{position:static}}

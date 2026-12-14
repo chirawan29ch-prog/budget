@@ -323,6 +323,7 @@
     setUsers(d.users || []);
     REQS.length = 0; var seenId = {}; (d.requests || []).forEach(function (r) { var o = ingestReq(r), k = String(o.id); if (seenId[k] != null) REQS[seenId[k]] = o; else { seenId[k] = REQS.length; REQS.push(o); } });   // แถวซ้ำในชีท: เอาแถวล่างสุด
     TAX_OPEN = d.tax ? d.tax.open : 0; setTax(d.tax); setOld(d.oldLoans);
+    if (Array.isArray(d.fmemos) && window.FMEMO_SET) { FMEMO_SET(d.fmemos); poll.fmSig = JSON.stringify(d.fmemos); setTimeout(function () { (window.FMEMOS || []).filter(function (m) { return m.dirty; }).forEach(function (m) { window.FMEMO_SAVE(m); }); }, 1500); }   /* DEC23FIX */
     var st = d.settings || {};
     if (Number(st.loanDays) > 0 && Number(st.loanDays) <= 120) LOAN_DAYS = Number(st.loanDays);   // อายุสัญญายืมเงิน (วัน) จากชีต ระบบ_ตั้งค่า
     (st.supplyList || []).forEach(function (p) { if (p[1]) PG_SUPPLY[p[0]] = p[1]; });
@@ -344,8 +345,12 @@
   }
   function setTax(t) {
     if (!t) return; TAXB.open = t.open || 0; TAX_OPEN = TAXB.open;
+    if (t.memo && typeof t.memo === 'object') TAXB.memo = Object.assign({}, TAXB.memo || {}, t.memo);   /* DEC21FIX: เลขบันทึกขออนุมัติจ่ายภาษีรายเดือน */
     TAXB.rows = (t.rows || []).map(function (x) { x.srv = 1; return x; }); SRV_TAX = {}; TAXB.rows.forEach(function (x) { SRV_TAX[x.id] = 1; });
   }
+  window.TAX_MEMO_SAVE = function (m, no) { call('taxMemoNo', { m: m, no: no }).catch(function (e) { say('บันทึกเลขที่บันทึกภาษีไม่สำเร็จ: ' + failMsg(e) + ' (เลขยังอยู่ในเครื่องนี้)', 8000); }); };   /* DEC21FIX */
+  window.FMEMO_SAVE = function (m) { var o = JSON.parse(JSON.stringify(m)); delete o.dirty; return call('fmemoSave', { m: o }).then(function (r) { if (window.FMEMO_DONE) FMEMO_DONE(m.id, r && r.upd); }, function (e) { say('บันทึกข้อความการเงินขึ้นชีตไม่สำเร็จ: ' + failMsg(e) + ' (ยังอยู่ในเครื่องนี้ ระบบจะส่งใหม่ตอนเปิดหน้าเว็บครั้งถัดไป)', 8000); }); };   /* DEC23FIX */
+  window.FMEMO_DEL = function (id) { return call('fmemoDelete', { id: id }).catch(function (e) { say('ลบบันทึกในชีตไม่สำเร็จ: ' + failMsg(e), 8000); }); };
   function setOld(a) {
     if (!Array.isArray(a)) return;
     OLDLOANS = a.map(function (x) { x.srv = 1; return x; }); SRV_OLD = {}; OLDLOANS.forEach(function (x) { SRV_OLD[x.id] = x.st + '|' + (x.closed || ''); });
@@ -491,6 +496,7 @@
       COUNTERS = d.counters || COUNTERS;
       if (d.oldLoans && OLD_CLEAN()) { var osig = JSON.stringify(d.oldLoans); if (osig !== poll.oldSig) { poll.oldSig = osig; setOld(d.oldLoans); changed = true; } }
       if (d.tax && !(S.view === null && S.tab === 'tax' && document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName))) { var sig = JSON.stringify(d.tax); if (sig !== poll.taxSig) { poll.taxSig = sig; if (TAX_LOCAL_CLEAN()) { setTax(d.tax); changed = true; } } }
+      if (Array.isArray(d.fmemos) && window.FMEMO_SET && !S.fm) { var fsig = JSON.stringify(d.fmemos); if (fsig !== poll.fmSig) { poll.fmSig = fsig; FMEMO_SET(d.fmemos); if (S.tab === 'fmemo' || (S.doc && S.doc.type === 'fmemo')) changed = true; } }   /* DEC23FIX */
       if (changed && !editingNow()) _render();
     }, function () {});
   }
