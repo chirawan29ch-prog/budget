@@ -158,9 +158,12 @@
       call('loginList').then(function (list) { loginCacheSave(list); setUsers(list || []); S.view = 'login'; render(); },
         function (e) { say('เปิดรายชื่อไม่ได้: ' + failMsg(e), 20000); });
     };
-    if (saved) { TOKEN = saved; var ok0 = function (d) { ME = d.me; ingest(d); signIn(USERS[ME.id], true); startPoll(); prefetchId(); }, bad0 = function () { TOKEN = null; try { sessionStorage.removeItem(SESS); } catch (e) {} showLogin(); };
+    /* DEC38FIX: ระหว่างโหลดด้วยเซสชันเดิม จอ "กำลังโหลดข้อมูล…" (index.html) ปิดหน้าเข้าสู่ระบบไว้ · เสร็จ/ไม่สำเร็จ → เอาออก */
+    var rsvDone = function () { var v = window.RSV || document.getElementById('rsv'); if (v && v.parentNode) { v.style.transition = 'opacity .2s'; v.style.opacity = '0'; setTimeout(function () { if (v.parentNode) v.remove(); }, 220); } };
+    try { var rv = window.RSV; if (rv && window.t) { rv.querySelector('.t').textContent = t('rs_title'); rv.querySelector('.s').innerHTML = String(t('rs_sub')).split(/\s+/).map(function (w) { return '<span>' + esc(w) + '</span>'; }).join(' '); } } catch (e) { /* keep default text */ }
+    if (saved) { TOKEN = saved; var ok0 = function (d) { ME = d.me; ingest(d); signIn(USERS[ME.id], true); startPoll(); prefetchId(); rsvDone(); }, bad0 = function () { TOKEN = null; try { sessionStorage.removeItem(SESS); sessionStorage.removeItem('budget_sessname'); } catch (e) {} showLogin(); rsvDone(); say(window.t ? t('rs_expired') : 'หมดเวลาเข้าใช้งาน กรุณาเข้าสู่ระบบอีกครั้ง', 8000); };
       call0('loadAll').then(ok0, function (e) { if (e && e.code === 'SESSION') return bad0(); setTimeout(function () { call0('loadAll').then(ok0, bad0); }, 2500); }); }
-    else showLogin();
+    else { showLogin(); rsvDone(); }
   }
 
   /* ---------------------------------------------------------- เข้าสู่ระบบ */
@@ -200,7 +203,7 @@
     if (pw.length < 4) return err('กรอก PIN 4 หลัก');
     var btn = document.querySelector('#lf .lgbtn'), btn0 = btn ? btn.textContent : '', wat = !!(btn && window.SB && btn.classList.contains('sb-btn')); if (wat) { btn.disabled = true; window.SB.loading(btn, 'กำลังเข้าสู่ระบบ…'); } else if (btn) { btn.disabled = true; btn.innerHTML = '<span class="lgrain" aria-hidden="true"></span><span class="lgtxt">กำลังเข้าสู่ระบบ<span class="lgdots"><i>.</i><i>.</i><i>.</i></span></span>'; startRain(btn.querySelector('.lgrain')); }
     call('login', { id: id, pin: pw, light: 1 }).then(function (d) {
-      TOKEN = d.token; ME = d.user; LASTPIN = pw; try { sessionStorage.setItem(SESS, TOKEN); } catch (e2) {}
+      TOKEN = d.token; ME = d.user; LASTPIN = pw; try { sessionStorage.setItem(SESS, TOKEN); sessionStorage.setItem('budget_sessname', (d.user && d.user.name) || ''); } catch (e2) {}
       afterLogin(false, d.data, true);
     }, function (e2) { if (wat) { btn.disabled = false; window.SB.reset(btn); } else if (btn) { btn.disabled = false; btn.textContent = btn0; } err(failMsg(e2)); });
   }
@@ -289,7 +292,7 @@
   function onSession() { if (!TOKEN) return; TOKEN = null; stopPoll(); try { sessionStorage.removeItem(SESS); } catch (e) {} wipe(); S.u = null; S.view = 'login'; call('loginList').then(function (l) { setUsers(l); render(); say('หมดเวลาใช้งาน กรุณาเข้าสู่ระบบใหม่'); }, function () { render(); }); }
   function wipe() { WORDS_READY = false; REQS.length = 0; VER = {}; SNAP = {}; TAXB.rows = []; TAXB.open = 0; SRV_TAX = {}; OLDLOANS = []; SRV_OLD = {}; window.LEGACY = {}; }
   function doLogout(silent) {
-    var t = TOKEN; TOKEN = null; stopPoll(); try { sessionStorage.removeItem(SESS); } catch (e) {}
+    var t = TOKEN; TOKEN = null; stopPoll(); try { sessionStorage.removeItem(SESS); sessionStorage.removeItem('budget_sessname'); } catch (e) {}
     if (t) { try { fetch(CFG.API_URL, { method: 'POST', body: JSON.stringify({ token: t, method: 'logout', args: {} }) }); } catch (e) {} }
     wipe(); S.setPin = null; S.lgPick = null; S.u = null; S.open = null; S.doc = null; S.draft = null; S.view = 'login'; S.hmq = null; S.after = null; endEdit();
     var cached = loginCacheGet();

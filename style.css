@@ -1223,3 +1223,7 @@ html.rdlock,html.rdlock body{overflow:hidden}
 /* DEC35FIX: เส้นใต้หัวบันทึก (.nhr) และเส้น/พื้นที่วาดด้วยสีพื้นในเอกสาร ต้องออกตอนพิมพ์ แม้ไม่ได้ติ๊ก "กราฟิกพื้นหลัง" */
 .a4,.a4 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @media print{body.docprint #ofin .a4 *,body.prhost #prhost .a4 *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}
+/* DEC39FIX */
+.a4 .nw{color:inherit!important}
+.a4 .ogrid td.gul{background-image:linear-gradient(to right,#000 0,#000 42%,transparent 42%)!important;background-size:2.5pt .95pt!important;background-repeat:repeat-x!important;background-position:0 100%!important}
+.a4 .ntb th,.a4 .ntb td{vertical-align:middle;padding-top:2pt;padding-bottom:0}
