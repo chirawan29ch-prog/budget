@@ -1210,3 +1210,16 @@ html.rdlock,html.rdlock body{overflow:hidden}
 .bakpi .bapk{background:#fef9c3}
 .barl td{padding:5px 8px;vertical-align:middle;font-size:14px}
 .barl .baretg{max-width:260px;padding:4px 6px;font-size:13.5px}
+/* DEC33FIX: คำขอของฉันที่อยู่งานอื่น */
+.twsep{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+.badge.mute{background:#e2e8f0;color:#334155}
+.tdo.twait{background:#f8fafc;border:1px solid #e2e8f0;box-shadow:inset 3px 0 0 var(--c)}
+.tdo.twait .nd{background:#fff;color:var(--c);border:2px solid var(--c)}
+.tdo.twait .twwhere{display:block;font-weight:600;color:#334155}
+.tdo.twait .mini{margin-top:6px}
+.twsep.first{margin-top:6px;padding-top:0;border-top:0}
+.twh::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:#94a3b8;margin-right:7px;vertical-align:1px}
+.twh.me::before{background:#f59e0b}
+/* DEC35FIX: เส้นใต้หัวบันทึก (.nhr) และเส้น/พื้นที่วาดด้วยสีพื้นในเอกสาร ต้องออกตอนพิมพ์ แม้ไม่ได้ติ๊ก "กราฟิกพื้นหลัง" */
+.a4,.a4 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{body.docprint #ofin .a4 *,body.prhost #prhost .a4 *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}
