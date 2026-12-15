@@ -1187,3 +1187,26 @@ html.rdlock,html.rdlock body{overflow:hidden}
 .sgrow{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;cursor:pointer;font-weight:400}
 .sgrow input{width:20px;height:20px;flex:0 0 auto;margin:0}
 .sgrow.on{border-color:#16a34a;background:#f0fdf4}
+/* DEC30FIX: ยอดเงินจริง */
+.bagrid{display:grid;grid-template-columns:1fr;gap:14px}
+.bacard{margin:0;border-left:5px solid #94a3b8}
+.bacard.act{border-left-color:#16a34a}
+.bakpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 6px}
+.bakpi>div{background:#f8fafc;border-radius:10px;padding:8px 10px;min-width:0}
+.bakpi small{display:block;color:#64748b;font-size:12.5px}
+.bakpi b{font-size:16px}
+.baup{color:#15803d}.badn{color:#b91c1c}
+.baseg button{padding:6px 12px;font-size:14px}
+.batbl td,.batbl th{padding:6px 8px}
+.batbl .bain{width:130px;text-align:right;padding:5px 8px}
+.batbl .bain.ed{border-color:#16a34a;background:#f0fdf4;font-weight:600}
+@media (max-width:640px){.bakpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.barec{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:4px 0 10px;background:#fcfcff}
+.barecf{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.bapool{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:8px 0 2px;padding:8px 12px;border-radius:10px;background:#f1f5f9}
+.bapool.on{background:#fef9c3;border:1px solid #facc15}
+.bapool b{font-size:18px}
+.bakpi .bapk{background:#fef9c3}
+.barl td{padding:5px 8px;vertical-align:middle;font-size:14px}
+.barl .baretg{max-width:260px;padding:4px 6px;font-size:13.5px}
