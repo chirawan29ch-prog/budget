@@ -3445,7 +3445,7 @@ function nCell(h, name, dots, pos) { return { h: h, dots: dots !== false, lines:
 function planBy(r) { if (r && r.log) { var i = idx(r, 'plan_check'); if (i >= 0) { var l = r.log.filter(function (x) { return x.step === i && !x.back && x.by; })[0]; if (l && USERS[l.by] && USERS[l.by].name) return USERS[l.by].name; if (r.status === 'active' && r.step === i && S.u && S.u.role === 'plan' && S.u.name) return S.u.name; } } return SIGN.plan(); }
 /* DEC25FIX: หัวหน้างานแผน = ชื่อตาม SIGN.plan() (USERS.pl) · คนอื่นในงานแผน = เจ้าหน้าที่ */
 function planHead(r) { var n = planBy(r); return !n || n === SIGN.plan(); }
-function nCmt3(r) { return [[nCell(planHead(r) ? 'ความคิดเห็นหัวหน้างานนโยบายและแผน' : 'ความคิดเห็นเจ้าหน้าที่งานนโยบายและแผน', planBy(r)), nCell('ความคิดเห็นหัวหน้ากลุ่มบริหารงบประมาณ', SIGN.head())], [nCell('ความคิดเห็นผู้อำนวยการโรงเรียน', SIGN.dir())]]; }
+function nCmt3(r) { /* DEC36FIX: หัวหน้างานแผนเสมอ */ return [[nCell('ความคิดเห็นหัวหน้างานนโยบายและแผน', SIGN.plan()), nCell('ความคิดเห็นหัวหน้ากลุ่มบริหารงบประมาณ', SIGN.head())], [nCell('ความคิดเห็นผู้อำนวยการโรงเรียน', SIGN.dir())]]; }
 function nTop(f, no, date, subj) {
   return [{ k: 'code', x: f.indexOf('งป') === 0 ? f : f, plain: 1 }, { k: 'nmh', no: no, date: date, subj: subj, dx: f === 'งป. 01' ? 241.3 : 205.3 }, { k: 'nto' }];
 }
