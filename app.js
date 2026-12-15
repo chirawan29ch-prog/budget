@@ -492,9 +492,17 @@ function finPayer(r) { var p = r.payer || finOwn(fundOfR(r)).p; return p && USER
 function handFund(f) { return finOwn(f).n === 1; }
 function shortName(id) { var u = USERS[id]; if (!u) return ''; return 'ครู' + String(u.name).replace(/^(นางสาว|นาย|นาง|ว่าที่ร้อยตรี|ว่าที่ ร\.ต\.|ดร\.)\s*/, '').split(/\s+/)[0]; }
 /* งานการเงินที่เป็น "ของฉัน": ผู้ทำจ่ายของแหล่งเงินคือฉัน หรือยังไม่กำหนดผู้ทำจ่าย */
-function finMine(r, u) { var p = finPayer(r); return !p || p === u.id; }
+function finPayers(r) {   /* DEC43FIX: ผู้ทำจ่ายทุกลู่ของคำขอ (ลู่หลัก + ลู่ของกิจกรรมที่ขอใช้งบที่เป็นคนละบัญชี) */
+  var p0 = finPayer(r), o = p0 ? [p0] : [];
+  if (r.payer || !(r.transfers || []).length) return o;
+  var a = act(r.act); if (!a) return o;
+  var k0 = fmAcct(finFund(a));
+  r.transfers.forEach(function (tr) { var a2 = act(tr.from); if (!a2 || fmAcct(finFund(a2)) === k0) return; var p2 = finOwn(String(a2.fund || '')).p; if (p2 && USERS[p2] && o.indexOf(p2) < 0) o.push(p2); });
+  return o;
+}
+function finMine(r, u) { var ps = finPayers(r); return !ps.length || ps.indexOf(u.id) >= 0; }
 function isFinUser(k) { var x = USERS[k]; return !!x && !x.disabled && (x.roles || [x.role]).indexOf('finance') >= 0; }
-function finSignDef(r) { var p = finPayer(r), u = S.u; if (u && u.role === 'finance') return p && p !== u.id && isFinUser(p) ? p : u.id; return p && isFinUser(p) ? p : 'fi'; }
+function finSignDef(r) { var p = finPayer(r), u = S.u; if (u && u.role === 'finance') return p && p !== u.id && finPayers(r).indexOf(u.id) < 0 && isFinUser(p) ? p : u.id; return p && isFinUser(p) ? p : 'fi'; }
 function finStepOf(r) {
   var ty = FIN_CUR && FIN_CUR.r === r ? FIN_CUR.ty : '';
   if (ty === 'loanpaymemo') return 'loan_pay'; if (ty === 'recurmemo') return 'rpay'; if (ty === 'paymemo') return 'pay';
@@ -511,8 +519,8 @@ function handBox(r) {
   return '<label for="aPayer">' + T('f_payer') + '</label><select id="aPayer" style="max-width:100%;width:340px"><option value="">' + T('fo_pick') + '</option>' + ks.map(function (x) { return '<option value="' + x + '"' + (x === p ? ' selected' : '') + '>' + esc(USERS[x].name) + '</option>'; }).join('') + '</select><div class="small muted" style="margin:4px 0 10px">' + T('a_hand_note') + '</div>';
 }
 function finTag(r, u) {
-  var p = finPayer(r), me = finMine(r, u);
-  return '<div style="margin-top:6px"><span class="chip ' + (p === u.id ? 'c-info' : 'c-mute') + '" style="font-weight:600">' + T('pf_tag', { name: p === u.id ? t('pf_me') : p ? shortName(p) : t('pf_none') }) + '</span>' + (me ? '' : ' <span class="small" style="color:var(--primary);font-weight:700;margin-left:6px">' + T('pf_can') + '</span>') + '</div>';
+  var ps = finPayers(r), me = finMine(r, u), mineP = ps.indexOf(u.id) >= 0;   /* DEC43FIX: 2 ลู่ = ผู้ทำจ่าย 2 คน */
+  return '<div style="margin-top:6px"><span class="chip ' + (mineP ? 'c-info' : 'c-mute') + '" style="font-weight:600">' + T('pf_tag', { name: ps.length ? ps.map(function (p) { return p === u.id ? t('pf_me') : shortName(p); }).join(', ') : t('pf_none') }) + '</span>' + (me ? '' : ' <span class="small" style="color:var(--primary);font-weight:700;margin-left:6px">' + T('pf_can') + '</span>') + '</div>';
 }
 function finOwnCard() {
   var funds = []; ACTS.forEach(function (a) { if (a.fund && funds.indexOf(a.fund) < 0) funds.push(a.fund); }); Object.keys(FIN_OWN).forEach(function (f) { if (funds.indexOf(f) < 0) funds.push(f); });
@@ -1072,7 +1080,7 @@ var TABKEY = { actual: 'menu_actual', imp: 'menu_imp', tax: 'menu_tax', fmemo: '
 function fillWho() { $('who').innerHTML = '<option value="">' + esc(t('who_none')) + '</option>' + Object.keys(USERS).map(function (k) { return '<option value="' + k + '">' + esc(USERS[k].short) + '</option>'; }).join(''); $('who').value = S.u ? S.u.id : ''; }
 fillWho();
 $('who').onchange = function () { if (!this.value) return logout(); signIn(USERS[this.value], true); };
-function tabsFor(u) { return TABS[u.role].concat(u.admin ? ['users', 'site', 'imp'] : []); }
+function tabsFor(u) { var b = TABS[u.role].slice(); if (u.admin) { ['plan', 'finance', 'supply'].forEach(function (ro) { (TABS[ro] || []).forEach(function (k) { if (b.indexOf(k) < 0) b.push(k); }); }); b = b.concat(['users', 'site', 'imp']); } return b; }   /* DEC44FIX: แอดมินเห็นเมนูของทุกงาน */
 function signIn(u, quiet) {
   if (u.roles) u.role = S.lgGroup === 'teacher' && !quiet && u.roles.indexOf('teacher') >= 0 ? 'teacher' : u.roles[0];
   u.lastLogin = Date.now(); S.u = u; S.tab = null; S.open = null; S.doc = null; S.draft = null; S.view = 'home'; S.hmq = null; if (!u.admin) endEdit(); $('who').value = u.id;
