@@ -442,8 +442,9 @@
   }
   function qVendorRemember(r) {   /* DEC10: ผู้เสนอราคาที่ครูพิมพ์ใหม่ → จำลงทะเบียนผู้ขาย (ครั้งหน้าเลือกได้) */
     var f = r.qform; if (!f || f.kind !== 'quote' || !f.vn || (window.vendorOf && vendorOf(f.vn))) return;
-    VENDORS[f.vn] = { payAddr: f.va || '', payTel: f.vp || '', payTax: f.vt || '' };
-    call('vendorSave', { name: f.vn, payAddr: f.va || '', payTel: f.vp || '', payTax: f.vt || '' }).catch(function () {});
+    var pt0 = window.ptypeGuess ? ptypeGuess(f.vn, f.vt) : '';   /* DEC50FIX */
+    VENDORS[f.vn] = { payAddr: f.va || '', payTel: f.vp || '', payTax: f.vt || '', payType: pt0 };
+    call('vendorSave', { name: f.vn, payAddr: f.va || '', payTel: f.vp || '', payTax: f.vt || '', payType: pt0 }).catch(function () {});
   }
   function saveOne(r) {
     try { qVendorRemember(r); } catch (e) {}
@@ -634,11 +635,12 @@
   setInterval(function () { if (TOKEN) { retryFiles(); REQS.forEach(addDb); } }, 120000);
   /* จำที่อยู่/เบอร์โทร/เลขภาษีของผู้รับเงินลงชีท ระบบ_ผู้รับเงิน (ครั้งหน้าไม่ต้องกรอกซ้ำ) */
   document.addEventListener('change', function (e) {
-    var f = { aAddr: 'payAddr', aTel: 'payTel', aTax: 'payTax' }[e.target.id]; if (!f || !TOKEN) return;
+    var f = { aAddr: 'payAddr', aTel: 'payTel', aTax: 'payTax', aPtype: 'payType' }[e.target.id]; if (!f || !TOKEN) return;   /* DEC50FIX */
     var r = S.open && req(S.open); if (!r) return; var pe = payeeOf(r); if (!pe) return;
     var key = Object.keys(VENDORS).filter(function (k) { return k.replace(/\s+/g, '') === pe.replace(/\s+/g, ''); })[0] || pe, v = VENDORS[key] = VENDORS[key] || {};
     v[f] = e.target.value.trim();
-    call('vendorSave', { name: key, payAddr: v.payAddr, payTel: v.payTel, payTax: v.payTax }).catch(function () {});
+    if (f === 'payTax' && !v.payType && window.ptypeGuess) v.payType = ptypeGuess(key, v.payTax);
+    call('vendorSave', { name: key, payAddr: v.payAddr, payTel: v.payTel, payTax: v.payTax, payType: v.payType || '' }).catch(function () {});
   });
   window.SYNC = { onDoc: function () {}, flush: flush, poll: function () { return poll(); }, dirty: function () { return dirtyList().length; } };
 

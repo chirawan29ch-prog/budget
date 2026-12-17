@@ -1,6 +1,6 @@
 
 /* ===================== wording (admin-editable) ===================== */
-var DEF = { fm_ty_pay2: 'จ่ายเช็คหลายประเภทเงิน', fm_s1p: '1) เรื่องที่จ่าย', fm_s2p: '2) แยกจ่ายตามประเภทเงิน (1 ประเภทเงิน = 1 เช็ค)', fm_l_fund: 'ประเภทเงิน (บัญชี)', fm_l_pick: '— เลือกประเภทเงิน —', fm_l_chq: 'เช็คเลขที่', fm_l_amt: 'จำนวนเงิน (บาท)', fm_l_add: 'เพิ่มประเภทเงิน', fm_l_del: 'ลบ', fm_l_sum: 'รวมทุกเช็ค {amt} บาท', fm_s3p: '3) ผู้รับเงิน และผู้ลงนาม', fm_e_amt: 'กรอกจำนวนเงินของแต่ละประเภทเงินก่อน', /* DEC40FIX */ pgv_lbl: 'แสดงภาษีมูลค่าเพิ่ม 7% ในรายละเอียดแนบท้าย ผง. 01', pgv_hint: 'ไม่ติ๊ก = ใช้ยอดรวมตามใบเสนอราคา/ใบแจ้งหนี้ ไม่แยกภาษี', pgv_bar: 'ภาษีมูลค่าเพิ่ม (หน้า 2)', /* DEC39FIX */ rs_title: 'กำลังโหลดข้อมูล…', rs_sub: 'ท่านเข้าสู่ระบบไว้แล้ว ไม่ต้องเลือกชื่อใหม่ รอสักครู่', rs_expired: 'หมดเวลาเข้าใช้งาน กรุณาเข้าสู่ระบบอีกครั้ง', /* DEC38FIX */ tw_head: 'คำขอของฉันที่กำลังดำเนินการ', tw_me: 'ถึงขั้นตอนของฉัน', tw_me_sub: 'ต้องดำเนินการต่อ กดเพื่อเปิดเรื่อง', tw_other: 'อยู่ระหว่างดำเนินการที่งานอื่น', tw_other_sub: 'ยังไม่ต้องทำอะไร ระบบจะย้ายขึ้นไปด้านบนเมื่อถึงขั้นตอนของท่าน', tw_at: 'อยู่ที่ {who}', tw_doing: 'กำลัง{s}', tw_moving: 'กำลังส่งเอกสารให้ {who} (รอยืนยันรับ)', tw_none_me: 'ตอนนี้ไม่มีเรื่องที่ต้องทำ', tw_badge_me: 'ต้องทำ', tw_badge_wait: 'รองานอื่น', tw_show_all: 'ดูทั้งหมด {n} เรื่อง', tw_show_less: 'ย่อ', /* DEC33FIX */ menu_actual: 'ยอดเงินจริง', ba_title: 'ยอดเงินตามแผน และยอดเงินที่ได้รับจริง', ba_note: 'ยอดตามแผน = ประมาณการจากเล่มแผน · แก้ยอดได้รับจริง 2 แบบ: (1) แก้ตัวเลขรายโครงการ หรือใส่ยอดรวมของลู่เงินแล้วกด "กระจายตามสัดส่วน" (2) "บันทึกรับเงินเพิ่ม" ทีละครั้ง (วันที่ จำนวน หมายเหตุ) เก็บเป็นเงินนอกแผนไว้ก่อน หรือใส่เข้าโครงการเลย แล้วค่อยจัดสรร/ย้ายโครงการทีหลังได้ · เลือกทีละลู่เงินว่าจะใช้ยอดแบบไหน ทั้งระบบ (ยอดคงเหลือ, บันทึกขอใช้งบ, สรุปงบประมาณ) จะใช้ยอดนั้นทันที', ba_note_ro: 'ยอดตามแผน = ประมาณการจากเล่มแผน · ยอดได้รับจริง งานแผนเป็นผู้แก้ไข', ba_tot_plan: 'รวมตามแผน', ba_tot_actual: 'รวมได้รับจริง', ba_tot_used: 'ใช้ไปแล้ว + ระหว่างดำเนินการ', ba_plan: 'ตามแผน', ba_actual: 'ได้รับจริง', ba_diff: 'ส่วนต่าง', ba_used: 'ใช้ไป/ระหว่างดำเนินการ', ba_h_proj: 'โครงการ', ba_n_rows: '{n} โครงการ', ba_n_ed: 'แก้ยอดจริงแล้ว {n} โครงการ', ba_use_plan: 'ใช้ยอดตามแผน', ba_use_actual: 'ใช้ยอดได้รับจริง', ba_now: 'ระบบใช้ตอนนี้:', ba_now_plan: 'ยอดตามแผน (ยอดได้รับจริงที่ใส่ไว้ยังไม่มีผล)', ba_now_actual: 'ยอดได้รับจริง (ช่องที่ว่าง = เท่ากับตามแผน)', ba_spread: 'ยอดรับจริงทั้งลู่เงิน', ba_spread_ph: 'เช่น 1,250,000', ba_spread_btn: 'กระจายตามสัดส่วนเล่มแผน', ba_reset: 'ล้างยอดจริงของลู่นี้', ba_reset_sure: 'ยืนยันล้าง?', ba_rows: 'ดู/แก้รายโครงการ', ba_over: 'เกินยอด', ba_over_tip: 'ใช้ไปแล้วและระหว่างดำเนินการ มากกว่ายอดที่ระบบใช้', ba_hist: 'ประวัติการแก้ไขล่าสุด', ba_lg_mode: '{g}: เปลี่ยนเป็น{m}', ba_lg_spread: '{g}: กระจายยอดรับจริง {v} บาทตามสัดส่วน', ba_lg_reset: '{g}: ล้างยอดจริงกลับเป็นตามแผน', ba_lg_amt: '{p}: {f} → {v}', ba_lg_planv: 'เท่ากับตามแผน', t_ba_saved: 'บันทึกยอดเงินแล้ว', ba_to_pool: 'เก็บเป็นเงินนอกแผน (ยังไม่จัดสรรเข้าโครงการ)', ba_to_pool_s: 'เงินนอกแผน', ba_pool: 'เงินนอกแผนคงเหลือ', ba_pool_sub: 'รับมาแล้วแต่ยังไม่ได้จัดสรรเข้าโครงการ ไม่นับในงบของโครงการ', ba_pool_s: 'เงินนอกแผนคงเหลือ', ba_pool_tot: 'เงินนอกแผนคงเหลือ (ทุกลู่)', ba_asg_new: 'จัดสรรเงินนอกแผนเข้าโครงการ', ba_asg_to: 'จัดสรรเข้าโครงการ', ba_asg_max: 'ไม่เกิน {v}', ba_asg_save: 'บันทึกการจัดสรร', ba_asg_date: 'วันที่จัดสรร', ba_k_asg: 'จัดสรรเข้าโครงการ', ba_k_rec: 'รับเงินเพิ่ม', ba_retarget: 'ไปอยู่ที่', e_ba_pool: 'จำนวนเกินเงินนอกแผนที่เหลือ', e_ba_pool_neg: 'ทำไม่ได้ เงินนอกแผนจะติดลบ เพราะจัดสรรออกไปแล้ว ให้แก้รายการจัดสรรก่อน', ba_lg_asg: '{g}: จัดสรรเงินนอกแผน {v} บาท เข้า {p}', ba_lg_retg: '{g}: ย้ายรายการ {v} บาท ไปที่ {p}', ba_incl_rec: 'รวมรับเพิ่ม {v}', ba_rec_h: 'รายการรับเงินเพิ่ม', ba_rec_n: '{n} รายการ รวม {v} บาท', ba_rec_new: '+ บันทึกรับเงินเพิ่ม', ba_rec_date: 'วันที่รับ', ba_rec_amt: 'จำนวนเงิน (บาท)', ba_rec_note: 'หมายเหตุ', ba_rec_note_ph: 'เช่น รับจัดสรรงวดที่ 2, รายได้ค่าเช่าเพิ่ม', ba_rec_to: 'เพิ่มให้', ba_rec_all: 'ทุกโครงการในลู่นี้ ตามสัดส่วนเล่มแผน', ba_rec_all_s: 'ทุกโครงการตามสัดส่วน', ba_rec_planmode: 'ลู่นี้ยังใช้ยอดตามแผน — กด "ใช้ยอดได้รับจริง" ด้านบนเพื่อให้ยอดรับเพิ่มมีผล', ba_rec_save: 'บันทึกรับเงิน', ba_lg_rec: '{g}: รับเงินเพิ่ม {v} บาท {n}', ba_lg_recdel: '{g}: ลบรายการรับเงิน {v} บาท', e_ba_num: 'กรอกจำนวนเงินเป็นตัวเลข', /* DEC30FIX */ s_print_sig: 'พิมพ์เอกสาร', d_print_sig: 'งานแผนงานตรวจสอบผ่านแล้ว ผู้รับผิดชอบโครงการพิมพ์เอกสาร แล้วไปตามลายเซ็นในขั้นถัดไป', todo_print_sig: 'พิมพ์เอกสาร แล้วไปตามลายเซ็น ผง.01', a_print_sig_text: 'งานแผนงานตรวจสอบผ่านแล้ว พิมพ์เอกสารตามรายการนี้ แล้วกดปุ่มเพื่อไปขั้นตามลายเซ็น ผง.01', btn_print_done: 'พิมพ์เอกสารแล้ว ไปตามลายเซ็น', s_pgsign: 'ตามลายเซ็น ผง.01', d_pgsign: 'ผู้รับผิดชอบโครงการนำเอกสาร ผง.01 ที่พิมพ์แล้วไปขอลายเซ็นให้ครบ แล้วนำส่งงานแผนงานเพื่อเสนอผู้อำนวยการ', todo_pgsign: 'ตามลายเซ็น ผง.01 ให้ครบ แล้วนำส่งงานแผนงาน', a_pgsign_text: 'นำเอกสาร ผง.01 ที่พิมพ์แล้วไปขอลายเซ็นให้ครบตามรายชื่อ ติ๊กได้เมื่อได้ลายเซ็นแต่ละคน (ไม่บังคับ) ครบแล้วกดปุ่มเพื่อส่งเอกสารให้งานแผนงานเสนอผู้อำนวยการ', a_pgsign_list: 'ผู้ลงนามใน ผง.01', a_pgsign_prog: 'ได้แล้ว {n}/{m}', btn_pgsign_done: 'ได้ลายเซ็นครบแล้ว ส่งงานแผนงาน', a_pgsign_note: 'เมื่อกดปุ่ม ระบบจะบันทึกว่าท่านเป็นผู้ส่ง และรอให้งานแผนงานยืนยันการรับ', sg_owner: 'ผู้รับผิดชอบกิจกรรม/งาน และหัวหน้าโครงการ', sg_sup: 'เจ้าหน้าที่พัสดุกลุ่มบริหาร', sg_plan_h: 'หัวหน้างานนโยบายและแผนฯ', sg_plan_s: 'เจ้าหน้าที่งานนโยบายและแผนฯ', sg_head: 'หัวหน้ากลุ่มบริหารงบประมาณ', lg_pgsign: 'ได้ลายเซ็น ผง.01 ครบ ส่งงานแผนงาน', /* DEC28FIX */ pgd_lbl: 'วันที่ลงนามใต้ชื่องานแผน (ผง. 01)', pgd_hint: 'ไม่เลือก = วันที่กดผ่าน (วันนี้)', pgd_note: 'เลือกวันก่อนหน้าได้ เช่น ตรวจในกระดาษไปแล้ว · วันที่หัวบันทึก ผง. 01 ใช้วันเดียวกัน', pgd_bar: 'วันที่ใต้ชื่องานแผน', pgd_bar_hint: 'ว่าง = วันที่กดผ่านขั้นงานแผนตรวจสอบ · วันที่หัวบันทึกเปลี่ยนตาม · แก้ได้เฉพาะงานแผน/ผู้ดูแลระบบ', pgd_clear: 'ใช้วันที่กดผ่าน', /* DEC26FIX */ menu_fmemo: 'บันทึกข้อความ', fm_title: 'บันทึกข้อความงานการเงิน', fm_note: 'กรอกรายละเอียด ระบบจัดหน้าเป็นบันทึกข้อความให้ แก้ข้อความบนกระดาษ พิมพ์ หรือดาวน์โหลด PDF/Word ได้เหมือนเอกสารอื่น', fm_new: 'สร้างบันทึกใหม่', fm_empty: 'ยังไม่มีบันทึก กด "สร้างบันทึกใหม่" เพื่อเริ่ม', fm_h_date: 'วันที่', fm_h_no: 'ที่', fm_h_subj: 'เรื่อง', fm_h_by: 'ทำโดย', fm_open: 'เปิดเอกสาร', fm_edit: 'แก้ไข', fm_del: 'ลบ', fm_del_sure: 'ยืนยันลบ?', fm_unsynced: 'ยังไม่ขึ้นชีต', fm_ty_chqnew: 'ยกเลิกเช็ค และเขียนเช็คใหม่', fm_ty_chqcancel: 'ยกเลิกเช็ค (ไม่ออกฉบับใหม่)', fm_ty_free: 'บันทึกข้อความอื่น ๆ (พิมพ์เอง)', fm_back: 'กลับรายการบันทึก', fm_s1: '1) เรื่องเดิม', fm_s2: '2) เช็คฉบับเดิม', fm_s3n: '3) เช็คฉบับใหม่ และผู้ลงนาม', fm_s3c: '3) ผู้รับเงิน และผู้ลงนาม', fm_sf: 'เนื้อหาบันทึก', fm_req: 'ดึงข้อมูลจากคำขอในระบบ (ไม่บังคับ)', fm_req_ph: 'พิมพ์เลขที่คำขอ / ชื่อเรื่อง / ผู้ขาย แล้วเลือก', fm_req_hint: 'เรื่องที่จ่ายก่อนมีระบบ กรอกเองได้ทุกช่อง', fm_req_on: 'ดึงข้อมูลจากคำขอ {id} แล้ว ตรวจและแก้ได้ทุกช่อง', fm_who: 'ผู้ดำเนินการ (เจ้าของเรื่อง)', fm_pos: 'ตำแหน่ง / หน้าที่', fm_bh: 'ดำเนินการ', fm_what: 'รายการ', fm_vendor: 'ผู้ขาย / ผู้รับจ้าง', fm_amt: 'จำนวนเงิน (บาท)', fm_fund: 'บัญชีเงิน', fm_oldchq: 'เลขที่เช็คเดิม', fm_oldno: 'บันทึกเดิม ที่ งป', fm_oldno_ph: 'เช่น 1003/2569', fm_olddate: 'ลงวันที่', fm_why: 'เหตุที่ยกเลิก', fm_back_chq: 'โรงเรียนได้รับเช็คฉบับเดิมคืนจากผู้รับเงินแล้ว', fm_w_sig: 'เปลี่ยนผู้มีอำนาจลงนามสั่งจ่าย', fm_w_exp: 'เช็คหมดอายุ', fm_w_err: 'เขียนผิด / ชำรุด', fm_w_lost: 'เช็คสูญหาย', fm_w_cash: 'ผู้รับขอรับเป็นเงินสด', fm_w_other: 'อื่น ๆ (พิมพ์เอง)', fm_why_sig: 'เนื่องจากโรงเรียนได้เปลี่ยนแปลงผู้มีอำนาจลงนามสั่งจ่ายเช็คกับธนาคาร เมื่อวันที่ .................... ทำให้เช็คฉบับดังกล่าวไม่สามารถเบิกถอนได้', fm_why_exp: 'เนื่องจากเช็คฉบับดังกล่าวพ้นกำหนดระยะเวลาที่จะนำไปขึ้นเงินกับธนาคารได้', fm_why_err: 'เนื่องจากเช็คฉบับดังกล่าวเขียนรายการไม่ถูกต้อง', fm_why_lost: 'เนื่องจากเช็คฉบับดังกล่าวสูญหาย', fm_why_cash: 'ปรากฏว่า {payee} ขอเปลี่ยนแปลงการรับเงินจากเช็คเป็นการรับเงินสดแทน จึงไม่สามารถนำเช็คไปขึ้นเงินกับธนาคารได้', fm_newchq: 'เลขที่เช็คใหม่', fm_payee: 'ในนาม (ผู้รับเงิน)', fm_payee_ph: 'ว่าง = ใช้ชื่อผู้ขาย / ผู้รับจ้าง', fm_after: 'ข้อความต่อท้าย (ไม่บังคับ)', fm_after_ph: 'เช่น และจะดำเนินการจ่ายเป็นเงินสดต่อไป', fm_no: 'เลขที่บันทึกนี้ งป (ไม่บังคับ)', fm_no_ph: 'ว่าง = เว้นให้เขียนเอง', fm_date: 'วันที่บันทึก', fm_signer: 'ผู้ลงนาม', fm_updreq: 'เปลี่ยนเลขเช็คในคำขอ {id} เป็นฉบับใหม่ (เอกสารของเรื่องใช้เลขใหม่) และบันทึกในเส้นเวลา', fm_subj: 'เรื่อง', fm_body: 'เนื้อหา', fm_body_hint: 'ขึ้นบรรทัดใหม่ = ย่อหน้าใหม่ · บรรทัดที่ขึ้นต้นด้วย 1. 2. จะเยื้องเป็นรายการ · ไม่ต้องพิมพ์ "เรียน ผู้อำนวยการ…" และชื่อผู้ลงนาม ระบบใส่ให้', fm_close: 'ประโยคปิดท้าย', fm_pv: 'ตัวอย่างบนกระดาษ (เปลี่ยนตามที่กรอกทันที)', fm_ed_note: 'มีข้อความที่แก้บนกระดาษไว้ {n} จุด ตรงนั้นจะใช้ข้อความที่แก้ไว้ ไม่เปลี่ยนตามช่องที่กรอก', fm_ed_clear: 'ล้างที่แก้บนกระดาษ', fm_cancel: 'ยกเลิก', fm_save: 'บันทึก', fm_e_chq: 'กรอกเลขที่เช็คเดิมก่อน', fm_e_subj: 'กรอกเรื่องก่อน', t_fm_saved: 'บันทึกแล้ว', fm_doc_note: 'บันทึกนี้ทำจากช่องที่กรอกในเมนูบันทึกข้อความ แก้ช่องได้ที่ปุ่ม "แก้ไข" ในรายการ หรือกด "แก้ไขข้อความ" เพื่อแก้บนกระดาษ', t_fm_del: 'ลบบันทึกแล้ว', lg_chqfix: 'ยกเลิกเช็คเลขที่ {o} ออกเช็คใหม่เลขที่ {n}', /* DEC23FIX */ rt_type_h: '⌨️ พิมพ์ข้อความบอก', rt_type_hint: 'พิมพ์อย่างเดียวก็ส่งได้เหมือนเดิม', rt_img_h: '✍️ เขียนบนเอกสาร / แนบภาพ', rt_draw: '✍️ เขียนบนเอกสารของเรื่องนี้', rt_draw_hint: 'เปิดหน้าเอกสาร แล้วเขียนด้วย Apple Pencil หรือนิ้วบนไอแพดได้เลย', rt_up: '🖼 อัปโหลดภาพที่เขียนไว้', rt_up_hint: 'เช่น เขียนในแอป Notes/GoodNotes แล้วบันทึกเป็นภาพ หรือถ่ายรูปกระดาษ (เลือกได้หลายภาพ) · แคปจอแล้วกด Ctrl+V วางได้', rt_need: 'ต้องมีข้อความหรือภาพอย่างน้อย 1 อย่าง', rt_edit: '✏️ เขียนต่อ', rt_view: '🔍 กดดูภาพใหญ่', rt_see_img: 'ดูจุดที่ต้องแก้ไขในภาพแนบ', e_note_or_img: 'พิมพ์รายการที่ต้องแก้ไข หรือแนบภาพอย่างน้อย 1 ภาพ', rt_max: 'แนบภาพได้สูงสุด {n} ภาพ', rt_pasted: 'วางภาพแล้ว', rt_added: 'แนบภาพแล้ว {n} ภาพ', rt_pick: 'เลือกเอกสารที่จะเขียน', rt_loading: 'กำลังเตรียมหน้าเอกสาร…', rt_nothing: 'ยังไม่ได้เขียนอะไรบนเอกสาร', rt_done: 'แนบไปกับการส่งคืน', rt_cancel: 'ยกเลิก', rt_discard: 'ทิ้งที่เขียน? กดอีกครั้ง', rt_t_pen: 'ปากกา', rt_t_hl: 'ไฮไลต์', rt_t_ell: 'วง', rt_t_txt: 'พิมพ์', rt_t_era: 'ยางลบ', rt_t_undo: 'ย้อนกลับ', rt_fg_draw: 'นิ้วเขียนได้', rt_fg_scroll: 'นิ้วเลื่อนหน้า', rt_foot: 'เขียนได้ทุกหน้า · ใช้ Apple Pencil แล้วนิ้วจะเปลี่ยนเป็นเลื่อนหน้าให้เอง (กดปุ่ม ✋ เพื่อสลับ) · กด ✓ แล้วระบบเก็บหน้าที่เขียนเป็นภาพ หน้าละ 1 ภาพ', rt_n_imgs: '📎 {n} ภาพ', dl_print: 'พิมพ์ (คมชัด)', t_printing: 'กำลังเตรียมพิมพ์…', rdel_btn: 'ลบคำขอ', rdel_sure: 'ยืนยันลบ?', rdel_busy: 'กำลังลบ…', rdel_done: 'ลบคำขอ {n} แล้ว', rdel_fail: 'ลบไม่สำเร็จ: {e}', d_printbtn: 'พิมพ์ (คมชัด)', d_printbtn_tip: 'พิมพ์ตัวหนังสือจริง คมที่สุด (เลือก "บันทึกเป็น PDF" ในหน้าต่างพิมพ์ได้)',
+var DEF = { pt_lab: 'ประเภทผู้รับเงิน', pt_p: 'บุคคลธรรมดา (ภ.ง.ด.3)', pt_j: 'นิติบุคคล (ภ.ง.ด.53)', pt_auto: 'ระบบดูจากเลขผู้เสียภาษี/ชื่อ แก้ได้', pt_unk: '— ยังไม่ทราบ —', /* DEC50FIX */ fc_cs: 'แบบบันทึก', fc_conv: 'ย้ายข้อความนี้ไปแก้เองทั้งฉบับ', fc_rows: 'รายการ', fc_radd: 'เพิ่มรายการ', fc_rdel: 'ลบ', fc_sum: 'รวม {amt} บาท', fc_hint: 'กรอกช่องด้านล่าง ระบบเรียงข้อความตามรูปแบบบันทึกปี 2569 ให้ แก้คำบนกระดาษได้ด้วยปุ่ม "แก้ไขข้อความ"', /* DEC49FIX */ u_auto: 'ระบบเลือกหน่วยให้ตามชื่อรายการ ตรวจแล้วเปลี่ยนได้', u_other: 'อื่น ๆ (พิมพ์เอง)', u_none: 'ไม่ใส่หน่วย', /* DEC48FIX */ trf_title: 'ขอใช้งบจากกิจกรรมอื่น (แก้ไขเรื่องที่ยกมาจากชีต)', trf_sub: 'ใช้เมื่อเรื่องนี้ใช้เงินจากกิจกรรมหรือประเภทเงินอื่นร่วมด้วย บันทึกแล้วระบบตัดงบกิจกรรมต้นทางตามจำนวนนี้ ส่งให้ผู้ทำจ่ายของทุกลู่ และบันทึกจ่ายแยกเช็คตามบัญชี', trf_src: 'กิจกรรมต้นทาง', trf_amt: 'จำนวนเงิน (บาท)', trf_pick: '— เลือกกิจกรรม —', trf_add: 'เพิ่มกิจกรรมต้นทาง', trf_del: 'ลบ', trf_sum: 'ใช้งบกิจกรรมนี้ {own} + จากกิจกรรมอื่น {oth} = {tot} บาท', trf_save: 'บันทึกการแก้ไข', trf_none: 'ยังไม่มี (ใช้งบกิจกรรมนี้อย่างเดียว)', trf_e_amt: 'กรอกจำนวนเงินของแต่ละกิจกรรมต้นทาง และรวมกันต้องน้อยกว่ายอดของเรื่องนี้', trf_e_src: 'เลือกกิจกรรมต้นทางให้ครบ', t_trf_saved: 'บันทึกแล้ว ยอดงบและผู้ทำจ่ายปรับตามแล้ว', lg_trfix: 'แก้ขอใช้งบจากกิจกรรมอื่น: {v}', /* DEC47FIX */ pf_own: 'เรื่องของฉัน · ทำจ่ายเองไม่ได้', pf_own_note: 'เรื่องนี้คุณเป็นเจ้าของเรื่องหรือหัวหน้าโครงการ จึงทำจ่ายเองไม่ได้ ให้งานการเงินคนอื่นทำ ({name})', /* DEC46FIX */ sub_ph: 'รายการย่อย (ถ้ามี) พิมพ์บรรทัดละ 1 ข้อ ไม่ต้องใส่ราคา', sub_add: '+ รายการย่อย', sub_lab: 'รายการย่อย', sp_note2: 'กรอกรายการให้ตรงกับใบเสนอราคา/ใบส่งของ (รายการที่เจ้าของเรื่องกรอกไว้ขึ้นให้แล้ว ตรวจแก้ได้) ถ้ามีรายการย่อยที่ไม่มีราคา กด "+ รายการย่อย" ใต้รายการนั้น แล้วกดบันทึก', /* DEC45FIX */ fm_ty_pay2: 'จ่ายเช็คหลายประเภทเงิน', fm_s1p: '1) เรื่องที่จ่าย', fm_s2p: '2) แยกจ่ายตามประเภทเงิน (1 ประเภทเงิน = 1 เช็ค)', fm_l_fund: 'ประเภทเงิน (บัญชี)', fm_l_pick: '— เลือกประเภทเงิน —', fm_l_chq: 'เช็คเลขที่', fm_l_amt: 'จำนวนเงิน (บาท)', fm_l_add: 'เพิ่มประเภทเงิน', fm_l_del: 'ลบ', fm_l_sum: 'รวมทุกเช็ค {amt} บาท', fm_s3p: '3) ผู้รับเงิน และผู้ลงนาม', fm_e_amt: 'กรอกจำนวนเงินของแต่ละประเภทเงินก่อน', /* DEC40FIX */ pgv_lbl: 'แสดงภาษีมูลค่าเพิ่ม 7% ในรายละเอียดแนบท้าย ผง. 01', pgv_hint: 'ไม่ติ๊ก = ใช้ยอดรวมตามใบเสนอราคา/ใบแจ้งหนี้ ไม่แยกภาษี', pgv_bar: 'ภาษีมูลค่าเพิ่ม (หน้า 2)', /* DEC39FIX */ rs_title: 'กำลังโหลดข้อมูล…', rs_sub: 'ท่านเข้าสู่ระบบไว้แล้ว ไม่ต้องเลือกชื่อใหม่ รอสักครู่', rs_expired: 'หมดเวลาเข้าใช้งาน กรุณาเข้าสู่ระบบอีกครั้ง', /* DEC38FIX */ tw_head: 'คำขอของฉันที่กำลังดำเนินการ', tw_me: 'ถึงขั้นตอนของฉัน', tw_me_sub: 'ต้องดำเนินการต่อ กดเพื่อเปิดเรื่อง', tw_other: 'อยู่ระหว่างดำเนินการที่งานอื่น', tw_other_sub: 'ยังไม่ต้องทำอะไร ระบบจะย้ายขึ้นไปด้านบนเมื่อถึงขั้นตอนของท่าน', tw_at: 'อยู่ที่ {who}', tw_doing: 'กำลัง{s}', tw_moving: 'กำลังส่งเอกสารให้ {who} (รอยืนยันรับ)', tw_none_me: 'ตอนนี้ไม่มีเรื่องที่ต้องทำ', tw_badge_me: 'ต้องทำ', tw_badge_wait: 'รองานอื่น', tw_show_all: 'ดูทั้งหมด {n} เรื่อง', tw_show_less: 'ย่อ', /* DEC33FIX */ menu_actual: 'ยอดเงินจริง', ba_title: 'ยอดเงินตามแผน และยอดเงินที่ได้รับจริง', ba_note: 'ยอดตามแผน = ประมาณการจากเล่มแผน · แก้ยอดได้รับจริง 2 แบบ: (1) แก้ตัวเลขรายโครงการ หรือใส่ยอดรวมของลู่เงินแล้วกด "กระจายตามสัดส่วน" (2) "บันทึกรับเงินเพิ่ม" ทีละครั้ง (วันที่ จำนวน หมายเหตุ) เก็บเป็นเงินนอกแผนไว้ก่อน หรือใส่เข้าโครงการเลย แล้วค่อยจัดสรร/ย้ายโครงการทีหลังได้ · เลือกทีละลู่เงินว่าจะใช้ยอดแบบไหน ทั้งระบบ (ยอดคงเหลือ, บันทึกขอใช้งบ, สรุปงบประมาณ) จะใช้ยอดนั้นทันที', ba_note_ro: 'ยอดตามแผน = ประมาณการจากเล่มแผน · ยอดได้รับจริง งานแผนเป็นผู้แก้ไข', ba_tot_plan: 'รวมตามแผน', ba_tot_actual: 'รวมได้รับจริง', ba_tot_used: 'ใช้ไปแล้ว + ระหว่างดำเนินการ', ba_plan: 'ตามแผน', ba_actual: 'ได้รับจริง', ba_diff: 'ส่วนต่าง', ba_used: 'ใช้ไป/ระหว่างดำเนินการ', ba_h_proj: 'โครงการ', ba_n_rows: '{n} โครงการ', ba_n_ed: 'แก้ยอดจริงแล้ว {n} โครงการ', ba_use_plan: 'ใช้ยอดตามแผน', ba_use_actual: 'ใช้ยอดได้รับจริง', ba_now: 'ระบบใช้ตอนนี้:', ba_now_plan: 'ยอดตามแผน (ยอดได้รับจริงที่ใส่ไว้ยังไม่มีผล)', ba_now_actual: 'ยอดได้รับจริง (ช่องที่ว่าง = เท่ากับตามแผน)', ba_spread: 'ยอดรับจริงทั้งลู่เงิน', ba_spread_ph: 'เช่น 1,250,000', ba_spread_btn: 'กระจายตามสัดส่วนเล่มแผน', ba_reset: 'ล้างยอดจริงของลู่นี้', ba_reset_sure: 'ยืนยันล้าง?', ba_rows: 'ดู/แก้รายโครงการ', ba_over: 'เกินยอด', ba_over_tip: 'ใช้ไปแล้วและระหว่างดำเนินการ มากกว่ายอดที่ระบบใช้', ba_hist: 'ประวัติการแก้ไขล่าสุด', ba_lg_mode: '{g}: เปลี่ยนเป็น{m}', ba_lg_spread: '{g}: กระจายยอดรับจริง {v} บาทตามสัดส่วน', ba_lg_reset: '{g}: ล้างยอดจริงกลับเป็นตามแผน', ba_lg_amt: '{p}: {f} → {v}', ba_lg_planv: 'เท่ากับตามแผน', t_ba_saved: 'บันทึกยอดเงินแล้ว', ba_to_pool: 'เก็บเป็นเงินนอกแผน (ยังไม่จัดสรรเข้าโครงการ)', ba_to_pool_s: 'เงินนอกแผน', ba_pool: 'เงินนอกแผนคงเหลือ', ba_pool_sub: 'รับมาแล้วแต่ยังไม่ได้จัดสรรเข้าโครงการ ไม่นับในงบของโครงการ', ba_pool_s: 'เงินนอกแผนคงเหลือ', ba_pool_tot: 'เงินนอกแผนคงเหลือ (ทุกลู่)', ba_asg_new: 'จัดสรรเงินนอกแผนเข้าโครงการ', ba_asg_to: 'จัดสรรเข้าโครงการ', ba_asg_max: 'ไม่เกิน {v}', ba_asg_save: 'บันทึกการจัดสรร', ba_asg_date: 'วันที่จัดสรร', ba_k_asg: 'จัดสรรเข้าโครงการ', ba_k_rec: 'รับเงินเพิ่ม', ba_retarget: 'ไปอยู่ที่', e_ba_pool: 'จำนวนเกินเงินนอกแผนที่เหลือ', e_ba_pool_neg: 'ทำไม่ได้ เงินนอกแผนจะติดลบ เพราะจัดสรรออกไปแล้ว ให้แก้รายการจัดสรรก่อน', ba_lg_asg: '{g}: จัดสรรเงินนอกแผน {v} บาท เข้า {p}', ba_lg_retg: '{g}: ย้ายรายการ {v} บาท ไปที่ {p}', ba_incl_rec: 'รวมรับเพิ่ม {v}', ba_rec_h: 'รายการรับเงินเพิ่ม', ba_rec_n: '{n} รายการ รวม {v} บาท', ba_rec_new: '+ บันทึกรับเงินเพิ่ม', ba_rec_date: 'วันที่รับ', ba_rec_amt: 'จำนวนเงิน (บาท)', ba_rec_note: 'หมายเหตุ', ba_rec_note_ph: 'เช่น รับจัดสรรงวดที่ 2, รายได้ค่าเช่าเพิ่ม', ba_rec_to: 'เพิ่มให้', ba_rec_all: 'ทุกโครงการในลู่นี้ ตามสัดส่วนเล่มแผน', ba_rec_all_s: 'ทุกโครงการตามสัดส่วน', ba_rec_planmode: 'ลู่นี้ยังใช้ยอดตามแผน — กด "ใช้ยอดได้รับจริง" ด้านบนเพื่อให้ยอดรับเพิ่มมีผล', ba_rec_save: 'บันทึกรับเงิน', ba_lg_rec: '{g}: รับเงินเพิ่ม {v} บาท {n}', ba_lg_recdel: '{g}: ลบรายการรับเงิน {v} บาท', e_ba_num: 'กรอกจำนวนเงินเป็นตัวเลข', /* DEC30FIX */ s_print_sig: 'พิมพ์เอกสาร', d_print_sig: 'งานแผนงานตรวจสอบผ่านแล้ว ผู้รับผิดชอบโครงการพิมพ์เอกสาร แล้วไปตามลายเซ็นในขั้นถัดไป', todo_print_sig: 'พิมพ์เอกสาร แล้วไปตามลายเซ็น ผง.01', a_print_sig_text: 'งานแผนงานตรวจสอบผ่านแล้ว พิมพ์เอกสารตามรายการนี้ แล้วกดปุ่มเพื่อไปขั้นตามลายเซ็น ผง.01', btn_print_done: 'พิมพ์เอกสารแล้ว ไปตามลายเซ็น', s_pgsign: 'ตามลายเซ็น ผง.01', d_pgsign: 'ผู้รับผิดชอบโครงการนำเอกสาร ผง.01 ที่พิมพ์แล้วไปขอลายเซ็นให้ครบ แล้วนำส่งงานแผนงานเพื่อเสนอผู้อำนวยการ', todo_pgsign: 'ตามลายเซ็น ผง.01 ให้ครบ แล้วนำส่งงานแผนงาน', a_pgsign_text: 'นำเอกสาร ผง.01 ที่พิมพ์แล้วไปขอลายเซ็นให้ครบตามรายชื่อ ติ๊กได้เมื่อได้ลายเซ็นแต่ละคน (ไม่บังคับ) ครบแล้วกดปุ่มเพื่อส่งเอกสารให้งานแผนงานเสนอผู้อำนวยการ', a_pgsign_list: 'ผู้ลงนามใน ผง.01', a_pgsign_prog: 'ได้แล้ว {n}/{m}', btn_pgsign_done: 'ได้ลายเซ็นครบแล้ว ส่งงานแผนงาน', a_pgsign_note: 'เมื่อกดปุ่ม ระบบจะบันทึกว่าท่านเป็นผู้ส่ง และรอให้งานแผนงานยืนยันการรับ', sg_owner: 'ผู้รับผิดชอบกิจกรรม/งาน และหัวหน้าโครงการ', sg_sup: 'เจ้าหน้าที่พัสดุกลุ่มบริหาร', sg_plan_h: 'หัวหน้างานนโยบายและแผนฯ', sg_plan_s: 'เจ้าหน้าที่งานนโยบายและแผนฯ', sg_head: 'หัวหน้ากลุ่มบริหารงบประมาณ', lg_pgsign: 'ได้ลายเซ็น ผง.01 ครบ ส่งงานแผนงาน', /* DEC28FIX */ pgd_lbl: 'วันที่ลงนามใต้ชื่องานแผน (ผง. 01)', pgd_hint: 'ไม่เลือก = วันที่กดผ่าน (วันนี้)', pgd_note: 'เลือกวันก่อนหน้าได้ เช่น ตรวจในกระดาษไปแล้ว · วันที่หัวบันทึก ผง. 01 ใช้วันเดียวกัน', pgd_bar: 'วันที่ใต้ชื่องานแผน', pgd_bar_hint: 'ว่าง = วันที่กดผ่านขั้นงานแผนตรวจสอบ · วันที่หัวบันทึกเปลี่ยนตาม · แก้ได้เฉพาะงานแผน/ผู้ดูแลระบบ', pgd_clear: 'ใช้วันที่กดผ่าน', /* DEC26FIX */ menu_fmemo: 'บันทึกข้อความ', fm_title: 'บันทึกข้อความงานการเงิน', fm_note: 'กรอกรายละเอียด ระบบจัดหน้าเป็นบันทึกข้อความให้ แก้ข้อความบนกระดาษ พิมพ์ หรือดาวน์โหลด PDF/Word ได้เหมือนเอกสารอื่น', fm_new: 'สร้างบันทึกใหม่', fm_empty: 'ยังไม่มีบันทึก กด "สร้างบันทึกใหม่" เพื่อเริ่ม', fm_h_date: 'วันที่', fm_h_no: 'ที่', fm_h_subj: 'เรื่อง', fm_h_by: 'ทำโดย', fm_open: 'เปิดเอกสาร', fm_edit: 'แก้ไข', fm_del: 'ลบ', fm_del_sure: 'ยืนยันลบ?', fm_unsynced: 'ยังไม่ขึ้นชีต', fm_ty_chqnew: 'ยกเลิกเช็ค และเขียนเช็คใหม่', fm_ty_chqcancel: 'ยกเลิกเช็ค (ไม่ออกฉบับใหม่)', fm_ty_free: 'บันทึกข้อความอื่น ๆ (พิมพ์เอง)', fm_back: 'กลับรายการบันทึก', fm_s1: '1) เรื่องเดิม', fm_s2: '2) เช็คฉบับเดิม', fm_s3n: '3) เช็คฉบับใหม่ และผู้ลงนาม', fm_s3c: '3) ผู้รับเงิน และผู้ลงนาม', fm_sf: 'เนื้อหาบันทึก', fm_req: 'ดึงข้อมูลจากคำขอในระบบ (ไม่บังคับ)', fm_req_ph: 'พิมพ์เลขที่คำขอ / ชื่อเรื่อง / ผู้ขาย แล้วเลือก', fm_req_hint: 'เรื่องที่จ่ายก่อนมีระบบ กรอกเองได้ทุกช่อง', fm_req_on: 'ดึงข้อมูลจากคำขอ {id} แล้ว ตรวจและแก้ได้ทุกช่อง', fm_who: 'ผู้ดำเนินการ (เจ้าของเรื่อง)', fm_pos: 'ตำแหน่ง / หน้าที่', fm_bh: 'ดำเนินการ', fm_what: 'รายการ', fm_vendor: 'ผู้ขาย / ผู้รับจ้าง', fm_amt: 'จำนวนเงิน (บาท)', fm_fund: 'บัญชีเงิน', fm_oldchq: 'เลขที่เช็คเดิม', fm_oldno: 'บันทึกเดิม ที่ งป', fm_oldno_ph: 'เช่น 1003/2569', fm_olddate: 'ลงวันที่', fm_why: 'เหตุที่ยกเลิก', fm_back_chq: 'โรงเรียนได้รับเช็คฉบับเดิมคืนจากผู้รับเงินแล้ว', fm_w_sig: 'เปลี่ยนผู้มีอำนาจลงนามสั่งจ่าย', fm_w_exp: 'เช็คหมดอายุ', fm_w_err: 'เขียนผิด / ชำรุด', fm_w_lost: 'เช็คสูญหาย', fm_w_cash: 'ผู้รับขอรับเป็นเงินสด', fm_w_other: 'อื่น ๆ (พิมพ์เอง)', fm_why_sig: 'เนื่องจากโรงเรียนได้เปลี่ยนแปลงผู้มีอำนาจลงนามสั่งจ่ายเช็คกับธนาคาร เมื่อวันที่ .................... ทำให้เช็คฉบับดังกล่าวไม่สามารถเบิกถอนได้', fm_why_exp: 'เนื่องจากเช็คฉบับดังกล่าวพ้นกำหนดระยะเวลาที่จะนำไปขึ้นเงินกับธนาคารได้', fm_why_err: 'เนื่องจากเช็คฉบับดังกล่าวเขียนรายการไม่ถูกต้อง', fm_why_lost: 'เนื่องจากเช็คฉบับดังกล่าวสูญหาย', fm_why_cash: 'ปรากฏว่า {payee} ขอเปลี่ยนแปลงการรับเงินจากเช็คเป็นการรับเงินสดแทน จึงไม่สามารถนำเช็คไปขึ้นเงินกับธนาคารได้', fm_newchq: 'เลขที่เช็คใหม่', fm_payee: 'ในนาม (ผู้รับเงิน)', fm_payee_ph: 'ว่าง = ใช้ชื่อผู้ขาย / ผู้รับจ้าง', fm_after: 'ข้อความต่อท้าย (ไม่บังคับ)', fm_after_ph: 'เช่น และจะดำเนินการจ่ายเป็นเงินสดต่อไป', fm_no: 'เลขที่บันทึกนี้ งป (ไม่บังคับ)', fm_no_ph: 'ว่าง = เว้นให้เขียนเอง', fm_date: 'วันที่บันทึก', fm_signer: 'ผู้ลงนาม', fm_updreq: 'เปลี่ยนเลขเช็คในคำขอ {id} เป็นฉบับใหม่ (เอกสารของเรื่องใช้เลขใหม่) และบันทึกในเส้นเวลา', fm_subj: 'เรื่อง', fm_body: 'เนื้อหา', fm_body_hint: 'ขึ้นบรรทัดใหม่ = ย่อหน้าใหม่ · บรรทัดที่ขึ้นต้นด้วย 1. 2. จะเยื้องเป็นรายการ · ไม่ต้องพิมพ์ "เรียน ผู้อำนวยการ…" และชื่อผู้ลงนาม ระบบใส่ให้', fm_close: 'ประโยคปิดท้าย', fm_pv: 'ตัวอย่างบนกระดาษ (เปลี่ยนตามที่กรอกทันที)', fm_ed_note: 'มีข้อความที่แก้บนกระดาษไว้ {n} จุด ตรงนั้นจะใช้ข้อความที่แก้ไว้ ไม่เปลี่ยนตามช่องที่กรอก', fm_ed_clear: 'ล้างที่แก้บนกระดาษ', fm_cancel: 'ยกเลิก', fm_save: 'บันทึก', fm_e_chq: 'กรอกเลขที่เช็คเดิมก่อน', fm_e_subj: 'กรอกเรื่องก่อน', t_fm_saved: 'บันทึกแล้ว', fm_doc_note: 'บันทึกนี้ทำจากช่องที่กรอกในเมนูบันทึกข้อความ แก้ช่องได้ที่ปุ่ม "แก้ไข" ในรายการ หรือกด "แก้ไขข้อความ" เพื่อแก้บนกระดาษ', t_fm_del: 'ลบบันทึกแล้ว', lg_chqfix: 'ยกเลิกเช็คเลขที่ {o} ออกเช็คใหม่เลขที่ {n}', /* DEC23FIX */ rt_type_h: '⌨️ พิมพ์ข้อความบอก', rt_type_hint: 'พิมพ์อย่างเดียวก็ส่งได้เหมือนเดิม', rt_img_h: '✍️ เขียนบนเอกสาร / แนบภาพ', rt_draw: '✍️ เขียนบนเอกสารของเรื่องนี้', rt_draw_hint: 'เปิดหน้าเอกสาร แล้วเขียนด้วย Apple Pencil หรือนิ้วบนไอแพดได้เลย', rt_up: '🖼 อัปโหลดภาพที่เขียนไว้', rt_up_hint: 'เช่น เขียนในแอป Notes/GoodNotes แล้วบันทึกเป็นภาพ หรือถ่ายรูปกระดาษ (เลือกได้หลายภาพ) · แคปจอแล้วกด Ctrl+V วางได้', rt_need: 'ต้องมีข้อความหรือภาพอย่างน้อย 1 อย่าง', rt_edit: '✏️ เขียนต่อ', rt_view: '🔍 กดดูภาพใหญ่', rt_see_img: 'ดูจุดที่ต้องแก้ไขในภาพแนบ', e_note_or_img: 'พิมพ์รายการที่ต้องแก้ไข หรือแนบภาพอย่างน้อย 1 ภาพ', rt_max: 'แนบภาพได้สูงสุด {n} ภาพ', rt_pasted: 'วางภาพแล้ว', rt_added: 'แนบภาพแล้ว {n} ภาพ', rt_pick: 'เลือกเอกสารที่จะเขียน', rt_loading: 'กำลังเตรียมหน้าเอกสาร…', rt_nothing: 'ยังไม่ได้เขียนอะไรบนเอกสาร', rt_done: 'แนบไปกับการส่งคืน', rt_cancel: 'ยกเลิก', rt_discard: 'ทิ้งที่เขียน? กดอีกครั้ง', rt_t_pen: 'ปากกา', rt_t_hl: 'ไฮไลต์', rt_t_ell: 'วง', rt_t_txt: 'พิมพ์', rt_t_era: 'ยางลบ', rt_t_undo: 'ย้อนกลับ', rt_fg_draw: 'นิ้วเขียนได้', rt_fg_scroll: 'นิ้วเลื่อนหน้า', rt_foot: 'เขียนได้ทุกหน้า · ใช้ Apple Pencil แล้วนิ้วจะเปลี่ยนเป็นเลื่อนหน้าให้เอง (กดปุ่ม ✋ เพื่อสลับ) · กด ✓ แล้วระบบเก็บหน้าที่เขียนเป็นภาพ หน้าละ 1 ภาพ', rt_n_imgs: '📎 {n} ภาพ', dl_print: 'พิมพ์ (คมชัด)', t_printing: 'กำลังเตรียมพิมพ์…', rdel_btn: 'ลบคำขอ', rdel_sure: 'ยืนยันลบ?', rdel_busy: 'กำลังลบ…', rdel_done: 'ลบคำขอ {n} แล้ว', rdel_fail: 'ลบไม่สำเร็จ: {e}', d_printbtn: 'พิมพ์ (คมชัด)', d_printbtn_tip: 'พิมพ์ตัวหนังสือจริง คมที่สุด (เลือก "บันทึกเป็น PDF" ในหน้าต่างพิมพ์ได้)',
   app_title: 'ระบบบริหารงบประมาณ', app_year: 'ปีงบประมาณ 2570', school_name: 'โรงเรียนสุวรรณพลับพลาพิทยาคม', school_sub: 'สังกัดสำนักงานเขตพื้นที่การศึกษามัธยมศึกษากรุงเทพมหานคร เขต 1', view_as: 'สลับผู้ใช้ (เฉพาะพรีวิว)',
   demo_txt: 'พรีวิวด้วยข้อมูลสมมติ ทุกปุ่มใช้ได้จริง รีเฟรชหน้าเพื่อเริ่มใหม่', who_none: '— ยังไม่เข้าสู่ระบบ —', role_admin: 'ผู้ดูแลระบบ', btn_logout: 'ออกจากระบบ',
   lg_badge: 'สำหรับบุคลากรของโรงเรียน', lg_title: 'ยินดีต้อนรับสู่ระบบบริหารงบประมาณ', lg_sub: 'เข้าสู่ระบบเพื่อขออนุมัติใช้งบประมาณ ติดตามสถานะ และดูงบคงเหลือของโครงการ ข้อมูลทั้งหมดเป็นข้อมูลภายในโรงเรียน',
@@ -257,6 +257,47 @@ function toast(k, v) { var el = $('toast'); el.innerHTML = T(k, v); el.hidden = 
 function act(id) { return ACTS.find(function (a) { return a.id === id; }); }
 function proj(id) { return PROJECTS.find(function (p) { return p.id === id; }); }
 function req(id) { return REQS.find(function (r) { return r.id === id; }); }
+/* DEC47FIX: แก้ขอใช้งบจากกิจกรรมอื่น ของเรื่องที่ยกมาจากชีต (งานแผน/แอดมิน) */
+function trfCan(r, u) { return !!(r && u && r.imported && r.type === 'use' && r.status !== 'rejected' && (u.role === 'plan' || u.admin)); }
+function trfRows(r) { S.trf = S.trf || {}; if (!S.trf[r.id]) S.trf[r.id] = (r.transfers || []).map(function (x) { return { from: x.from, no: +x.no || 1, amount: x.amount }; }); return S.trf[r.id]; }
+function trfOpts(r, v) {
+  var h = '<option value="">' + esc(t('trf_pick')) + '</option>';
+  PROJECTS.forEach(function (p) {
+    var as = ACTS.filter(function (a) { return a.project === p.id; }); if (!as.length) return;
+    var ops = [];
+    as.forEach(function (a) { (p.acts && p.acts.length ? p.acts : [{ no: 1, name: '' }]).forEach(function (y) { var k = a.id + '|' + y.no; if (a.id === r.act && (+y.no || 1) === (+r.actNo || 1)) return; ops.push('<option value="' + k + '"' + (k === v ? ' selected' : '') + '>' + esc('กิจกรรมที่ ' + y.no + (y.name ? ' ' + y.name : '') + ' · ' + a.fund) + '</option>'); }); });
+    if (ops.length) h += '<optgroup label="' + esc(pjCode(p) + ' ' + p.name) + '">' + ops.join('') + '</optgroup>';
+  });
+  return h;
+}
+function trfCard(r, u) {
+  if (!trfCan(r, u)) return '';
+  var L = trfRows(r), tot = r.actual || r.amount, oth = L.reduce(function (s, x) { return s + (Number(x.amount) || 0); }, 0);
+  return '<section class="card" id="trfCard"><h3>' + T('trf_title') + '</h3><div class="small muted" style="margin:2px 0 10px">' + T('trf_sub') + '</div>' +
+    (L.length ? L.map(function (x, i) { return '<div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px"><div style="flex:3 1 300px;min-width:0"><label for="trfS' + i + '">' + T('trf_src') + ' ' + (i + 1) + '</label><select id="trfS' + i + '" data-trf="' + i + '|src">' + trfOpts(r, x.from ? x.from + '|' + (x.no || 1) : '') + '</select></div>' +
+      '<div style="flex:1 1 130px;min-width:0"><label for="trfA' + i + '">' + T('trf_amt') + '</label><input id="trfA' + i + '" data-trf="' + i + '|amount" inputmode="decimal" value="' + esc(x.amount == null ? '' : x.amount) + '"></div>' +
+      '<button type="button" class="sm danger" data-trfdel="' + i + '" style="flex:0 0 auto;margin-bottom:2px">' + T('trf_del') + '</button></div>'; }).join('') : '<div class="small muted" style="margin-bottom:8px">' + T('trf_none') + '</div>') +
+    '<div class="row between" style="gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="sm" data-trfadd="1">' + T('trf_add') + '</button><b id="trfSum">' + T('trf_sum', { own: baht(rr2(tot - oth)), oth: baht(oth), tot: baht(tot) }) + '</b></div>' +
+    '<div class="small" id="trfErr" style="color:#c0392b;margin-top:6px"></div><div style="margin-top:10px"><button type="button" class="primary" data-trfsave="1">' + T('trf_save') + '</button></div></section>';
+}
+document.addEventListener('change', function (e) { var el = e.target, k = el && el.dataset && el.dataset.trf; if (!k) return; var r = S.open && req(S.open); if (!r) return; var p = k.split('|'), x = trfRows(r)[+p[0]]; if (!x) return; if (p[1] === 'src') { var v = el.value.split('|'); x.from = v[0] || ''; x.no = +v[1] || 1; } });
+document.addEventListener('input', function (e) { var el = e.target, k = el && el.dataset && el.dataset.trf; if (!k) return; var r = S.open && req(S.open); if (!r) return; var p = k.split('|'), L = trfRows(r), x = L[+p[0]]; if (!x || p[1] !== 'amount') return; x.amount = el.value; var tot = r.actual || r.amount, oth = L.reduce(function (s, y) { return s + (Number(y.amount) || 0); }, 0), sm = $('trfSum'); if (sm) sm.textContent = t('trf_sum', { own: baht(rr2(tot - oth)), oth: baht(oth), tot: baht(tot) }); });
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-trfadd],[data-trfdel],[data-trfsave]'); if (!b) return;
+  var r = S.open && req(S.open); if (!r || !trfCan(r, S.u)) return; var L = trfRows(r);
+  if (b.dataset.trfadd) { L.push({ from: '', no: 1, amount: '' }); render(); return; }
+  if (b.dataset.trfdel != null && b.dataset.trfdel !== '') { L.splice(+b.dataset.trfdel, 1); render(); return; }
+  var tot = r.actual || r.amount, oth = 0, bad = '';
+  L.forEach(function (x) { if (!x.from || !act(x.from)) bad = 'trf_e_src'; var v = Number(String(x.amount).replace(/,/g, '')); if (!(v > 0)) bad = bad || 'trf_e_amt'; oth += v || 0; });
+  if (!bad && oth >= tot) bad = 'trf_e_amt';
+  if (bad) { var er = $('trfErr'); if (er) er.textContent = t(bad); return; }
+  var nw = L.map(function (x) { return { from: x.from, no: +x.no || 1, amount: rr2(Number(String(x.amount).replace(/,/g, ''))) }; });
+  var txt = nw.length ? nw.map(function (x) { return srcLabel(x, 1) + ' ' + baht(x.amount); }).join(', ') : t('trf_none');
+  var k0 = (cur(r) || {}).k; r.transfers = nw; r.adjApplied = true; var cs = buildConsents(r); Object.keys(cs).forEach(function (o) { cs[o] = true; }); r.consents = cs; if (k0) { var ni = idx(r, k0); if (ni >= 0) r.step = ni; }   /* ขั้นยินยอมของเจ้าของงบต้นทางถือว่าผ่านแล้ว (เรื่องเก่า) · ขั้นปัจจุบันคงเดิม */ r.log = r.log || []; r.log.push({ step: r.step, at: Date.now(), by: S.u.id, k: 'lg_trfix', v: { v: txt } });
+  delete S.trf[r.id];
+  try { if (window.SYNC && SYNC.flush) SYNC.flush(); } catch (e2) { /* saved on next sync */ }
+  toast('t_trf_saved'); render();
+});
 function srcOwner(tr) { return proj(act(tr.from).project).owner; }
 /* NOBUD */function srcAct(x) { var a2 = x && act(x.from); if (!a2) return null; var p2 = proj(a2.project); return (p2.acts || []).filter(function (y) { return y.no === (+x.no || 0); })[0] || null; }
 function srcLabel(x, full) { var a2 = act(x.from); if (!a2) return ''; var p2 = proj(a2.project), s = srcAct(x); return pjCode(p2) + ' ' + p2.name + (s ? ' กิจกรรมที่ ' + s.no + ' ' + s.name : '') + (full ? ' (' + a2.fund + ')' : ''); }
@@ -295,11 +336,24 @@ function thw(text) {
 }
 function thwEls(root, sel) { if (!root) return; [].forEach.call(root.querySelectorAll(sel), function (el) { if (!el.children.length && el.textContent.trim()) el.innerHTML = thw(el.textContent); }); }
 function doneAt(r) { var l = (r.log || [])[r.log.length - 1]; return l ? l.at : r.created; }
+/* DEC50FIX: p = บุคคลธรรมดา (ภ.ง.ด.3) · j = นิติบุคคล (ภ.ง.ด.53) */
+function ptypeGuess(name, tax) {
+  var d = String(tax || '').replace(/\D/g, '');
+  if (d.length === 13) return d.charAt(0) === '0' ? 'j' : 'p';
+  var n = String(name || '').trim();
+  if (/บริษัท|บจก|ห้างหุ้นส่วน|หจก|ห\.จ\.ก|มหาชน|จำกัด|มูลนิธิ|สหกรณ์|สมาคม|การไฟฟ้า|การประปา|ธนาคาร|สำนักงาน/.test(n)) return 'j';
+  if (/^(นาย|นาง|นางสาว|น\.ส\.|ว่าที่|ดร\.|ร\.ต\.|ส\.อ\.)/.test(n)) return 'p';
+  return '';
+}
+function ptypeOf(name, tax, own) { if (own === 'p' || own === 'j') return own; var v = vendorOf(name) || {}; if (v.payType === 'p' || v.payType === 'j') return v.payType; return ptypeGuess(name, tax || v.payTax); }
+document.addEventListener('change', function (e) { if (!e.target || e.target.id !== 'tWho') return; var fm = $('tForm'); if (!fm) return; var pt = ptypeOf(e.target.value, ''); if (pt) fm.value = pt === 'p' ? '3' : '53'; });   /* DEC50FIX */
 function payeeBox(r) {
   var pe = payeeOf(r), vd = vendorOf(pe) || {};
   ['payAddr', 'payTel', 'payTax'].forEach(function (f) { if (!r[f] && vd[f]) r[f] = vd[f]; });
   var inp = function (id, lab, v, w) { return '<div style="min-width:0;flex:' + (w || '1 1 160px') + '"><label for="' + id + '">' + lab + '</label><input id="' + id + '" value="' + esc(v || '') + '"></div>'; };
-  return '<div class="row" style="gap:12px;flex-wrap:wrap;align-items:flex-end">' + inp('aTel', 'เบอร์โทรผู้รับเงิน', r.payTel) + inp('aTax', 'เลขประจำตัวผู้เสียภาษี', r.payTax) + '</div>' +
+  var pt = ptypeOf(pe, r.payTax, r.payType);   /* DEC50FIX */
+  return '<div class="row" style="gap:12px;flex-wrap:wrap;align-items:flex-end">' + inp('aTel', 'เบอร์โทรผู้รับเงิน', r.payTel) + inp('aTax', 'เลขประจำตัวผู้เสียภาษี', r.payTax) +
+    '<div style="min-width:0;flex:1 1 200px"><label for="aPtype">' + T('pt_lab') + '</label><select id="aPtype"' + (r.payType ? '' : ' class="aifill"') + '><option value="">' + esc(t('pt_unk')) + '</option><option value="p"' + (pt === 'p' ? ' selected' : '') + '>' + esc(t('pt_p')) + '</option><option value="j"' + (pt === 'j' ? ' selected' : '') + '>' + esc(t('pt_j')) + '</option></select>' + (r.payType ? '' : '<div class="small muted">' + T('pt_auto') + '</div>') + '</div></div>' +
     '<div class="row" style="gap:12px;flex-wrap:wrap">' + inp('aAddr', 'ที่อยู่ผู้รับเงิน (ใบสำคัญรับเงิน / ใบสำคัญจ่าย)', r.payAddr, '1 1 100%') + '</div>' +
     '<div class="small muted" style="margin:4px 0 6px">ระบบจำข้อมูลของ ' + esc(pe || 'ผู้รับเงิน') + ' ไว้ ครั้งหน้าเติมให้อัตโนมัติ แก้ได้ก่อนพิมพ์</div>';
 }
@@ -488,7 +542,11 @@ function finOwnDef(f) {
 }
 function finOwn(f) { var d = finOwnDef(f), o = FIN_OWN[f] || {}; return { p: o.p != null ? String(o.p) : d.p, n: o.n != null ? +o.n : d.n }; }
 function fundOfR(r) { var a = act(r.act); return a ? String(a.fund || '') : ''; }
-function finPayer(r) { var p = r.payer || finOwn(fundOfR(r)).p; return p && USERS[p] ? p : ''; }
+/* DEC46FIX: เจ้าของเรื่อง + หัวหน้าโครงการ ทำจ่ายเรื่องนั้นเองไม่ได้ */
+function finSelf(r) { var o = [], a = act(r.act), pj = a ? proj(a.project) : null; if (r.owner) o.push(r.owner); if (pj && pj.owner && o.indexOf(pj.owner) < 0) o.push(pj.owner); return o; }
+function finConflict(r, uid) { return !!uid && finSelf(r).indexOf(uid) >= 0; }
+function finAlt(r, avoid) { var c = [finOwn('เงินอุดหนุนรายหัว').p, finOwn('เงินรายได้สถานศึกษา').p].concat(Object.keys(USERS).filter(isFinUser)); for (var i = 0; i < c.length; i++) { var p = c[i]; if (p && USERS[p] && !USERS[p].disabled && !finConflict(r, p) && (avoid || []).indexOf(p) < 0) return p; } return ''; }
+function finPayer(r) { var p = r.payer || finOwn(fundOfR(r)).p; if (p && finConflict(r, p)) p = finAlt(r); return p && USERS[p] ? p : ''; }
 function handFund(f) { return finOwn(f).n === 1; }
 function shortName(id) { var u = USERS[id]; if (!u) return ''; return 'ครู' + String(u.name).replace(/^(นางสาว|นาย|นาง|ว่าที่ร้อยตรี|ว่าที่ ร\.ต\.|ดร\.)\s*/, '').split(/\s+/)[0]; }
 /* งานการเงินที่เป็น "ของฉัน": ผู้ทำจ่ายของแหล่งเงินคือฉัน หรือยังไม่กำหนดผู้ทำจ่าย */
@@ -497,12 +555,12 @@ function finPayers(r) {   /* DEC43FIX: ผู้ทำจ่ายทุกล�
   if (r.payer || !(r.transfers || []).length) return o;
   var a = act(r.act); if (!a) return o;
   var k0 = fmAcct(finFund(a));
-  r.transfers.forEach(function (tr) { var a2 = act(tr.from); if (!a2 || fmAcct(finFund(a2)) === k0) return; var p2 = finOwn(String(a2.fund || '')).p; if (p2 && USERS[p2] && o.indexOf(p2) < 0) o.push(p2); });
+  r.transfers.forEach(function (tr) { var a2 = act(tr.from); if (!a2 || fmAcct(finFund(a2)) === k0) return; var p2 = finOwn(String(a2.fund || '')).p; if (p2 && finConflict(r, p2)) p2 = finAlt(r, o); if (p2 && USERS[p2] && o.indexOf(p2) < 0) o.push(p2);   /* DEC46FIX */ });
   return o;
 }
-function finMine(r, u) { var ps = finPayers(r); return !ps.length || ps.indexOf(u.id) >= 0; }
+function finMine(r, u) { if (finConflict(r, u.id)) return false; var ps = finPayers(r); return !ps.length || ps.indexOf(u.id) >= 0; }
 function isFinUser(k) { var x = USERS[k]; return !!x && !x.disabled && (x.roles || [x.role]).indexOf('finance') >= 0; }
-function finSignDef(r) { var p = finPayer(r), u = S.u; if (u && u.role === 'finance') return p && p !== u.id && finPayers(r).indexOf(u.id) < 0 && isFinUser(p) ? p : u.id; return p && isFinUser(p) ? p : 'fi'; }
+function finSignDef(r) { var p = finPayer(r), u = S.u; if (u && u.role === 'finance') return (p && p !== u.id && finPayers(r).indexOf(u.id) < 0 && isFinUser(p)) || finConflict(r, u.id) ? p : u.id;   /* DEC46FIX */ return p && isFinUser(p) ? p : 'fi'; }
 function finStepOf(r) {
   var ty = FIN_CUR && FIN_CUR.r === r ? FIN_CUR.ty : '';
   if (ty === 'loanpaymemo') return 'loan_pay'; if (ty === 'recurmemo') return 'rpay'; if (ty === 'paymemo') return 'pay';
@@ -520,7 +578,7 @@ function handBox(r) {
 }
 function finTag(r, u) {
   var ps = finPayers(r), me = finMine(r, u), mineP = ps.indexOf(u.id) >= 0;   /* DEC43FIX: 2 ลู่ = ผู้ทำจ่าย 2 คน */
-  return '<div style="margin-top:6px"><span class="chip ' + (mineP ? 'c-info' : 'c-mute') + '" style="font-weight:600">' + T('pf_tag', { name: ps.length ? ps.map(function (p) { return p === u.id ? t('pf_me') : shortName(p); }).join(', ') : t('pf_none') }) + '</span>' + (me ? '' : ' <span class="small" style="color:var(--primary);font-weight:700;margin-left:6px">' + T('pf_can') + '</span>') + '</div>';
+  return '<div style="margin-top:6px"><span class="chip ' + (mineP ? 'c-info' : 'c-mute') + '" style="font-weight:600">' + T('pf_tag', { name: ps.length ? ps.map(function (p) { return p === u.id ? t('pf_me') : shortName(p); }).join(', ') : t('pf_none') }) + '</span>' + (finConflict(r, u.id) ? ' <span class="chip c-mute" style="margin-left:6px">' + T('pf_own') + '</span>' : me ? '' : ' <span class="small" style="color:var(--primary);font-weight:700;margin-left:6px">' + T('pf_can') + '</span>') + '</div>';   /* DEC46FIX */
 }
 function finOwnCard() {
   var funds = []; ACTS.forEach(function (a) { if (a.fund && funds.indexOf(a.fund) < 0) funds.push(a.fund); }); Object.keys(FIN_OWN).forEach(function (f) { if (funds.indexOf(f) < 0) funds.push(f); });
@@ -740,7 +798,7 @@ function qTitle(f) { return t(f && f.kind === 'est' ? 'q_k_est' : 'q_k_quote'); 
 function qMode(d) { return d.qmode || (d.qform && !d.quote ? 'type' : 'file'); }
 function qForm(d) { if (!d.qform) d.qform = { kind: 'quote', vn: '', va: '', vt: '', vp: '', sj: '', lines: [{ n: '', q: '', u: '', p: '', a: '' }] }; if (!d.qform.lines || !d.qform.lines.length) d.qform.lines = [{ n: '', q: '', u: '', p: '', a: '' }]; return d.qform; }
 function qSubj(d) { var tt = String(d.title || '').trim(); return 'เสนอราคา' + (/^จัด(ซื้อ|จ้าง)/.test(tt) ? '' : d.buyHire === 'hire' ? 'จัดจ้าง' : 'จัดซื้อ') + tt; }
-function qClean(f) { f = JSON.parse(JSON.stringify(f)); f.lines = qOkLines(f).map(function (l) { return { n: String(l.n || '').trim(), q: String(l.q || '').trim(), u: String(l.u || '').trim(), p: String(l.p || '').trim(), a: String(l.a || '').trim() }; }); ['vn', 'va', 'vt', 'vp', 'sj'].forEach(function (k) { f[k] = String(f[k] || '').trim(); }); if (f.kind === 'est') { f.vn = ''; f.va = ''; f.vt = ''; f.vp = ''; } return f; }
+function qClean(f) { f = JSON.parse(JSON.stringify(f)); f.lines = qOkLines(f).map(function (l) { return { n: String(l.n || '').trim(), q: String(l.q || '').trim(), u: String(l.u || '').trim(), p: String(l.p || '').trim(), a: String(l.a || '').trim(), s: String(l.s || '').trim() }; });   /* DEC45FIX: เก็บรายการย่อย */ ['vn', 'va', 'vt', 'vp', 'sj'].forEach(function (k) { f[k] = String(f[k] || '').trim(); }); if (f.kind === 'est') { f.vn = ''; f.va = ''; f.vt = ''; f.vp = ''; } return f; }
 function quoteErr(d, tot) {
   if (window.__E2E_NOQ) return null;   // เฉพาะเครื่องทดสอบอัตโนมัติ (ชุดเทสต์เดิมที่ไม่ได้แนบใบเสนอราคา)
   if (qMode(d) === 'file') return quotesOf(d).length ? null : ['e_quote', null];
@@ -767,7 +825,7 @@ function quoteBox(d) {
       '<label for="qSj" style="margin-top:8px">' + T('q_sj') + '</label>' + inp('qSj', f.sj || qSubj(d)) + '<div class="small muted">' + T('q_sj_s') + '</div>') +
     '<label style="margin-top:10px">' + T('q_lines') + '</label><div style="overflow-x:auto"><table class="it qtab" style="width:100%;border-collapse:collapse;background:#fff;min-width:620px"><thead><tr style="background:#eef2fb">' +
     ['q_c_no', 'q_c_name', 'q_c_qty', 'q_c_unit', 'q_c_price', 'q_c_amt'].map(function (k, i) { return '<th style="padding:6px;' + (['width:52px', 'text-align:left', 'width:80px', 'width:90px', 'width:120px', 'width:130px;text-align:right'][i]) + '">' + T(k) + '</th>'; }).join('') + '<th style="width:36px"></th></tr></thead><tbody>' +
-    f.lines.map(function (l, i) { return '<tr><td style="text-align:center">' + (i + 1) + '</td><td><input data-qf="' + i + '|n" value="' + esc(l.n || '') + '" aria-label="' + esc(t('q_c_name')) + ' ' + (i + 1) + '"></td><td><input data-qf="' + i + '|q" value="' + esc(l.q || '') + '" style="text-align:center" inputmode="decimal" aria-label="' + esc(t('q_c_qty')) + '"></td><td><input data-qf="' + i + '|u" value="' + esc(l.u || '') + '" aria-label="' + esc(t('q_c_unit')) + '"></td><td><input data-qf="' + i + '|p" value="' + esc(l.p || '') + '" style="text-align:right" inputmode="decimal" aria-label="' + esc(t('q_c_price')) + '"></td>' +
+    f.lines.map(function (l, i) { return '<tr><td style="text-align:center">' + (i + 1) + '</td><td><input data-qf="' + i + '|n" value="' + esc(l.n || '') + '" aria-label="' + esc(t('q_c_name')) + ' ' + (i + 1) + '">' + (l.s || l.so ? '<textarea data-qf="' + i + '|s" rows="' + Math.max(2, subsOf(l).length + 1) + '" placeholder="' + esc(t('sub_ph')) + '" aria-label="' + esc(t('sub_lab')) + ' ' + (i + 1) + '" style="margin-top:4px;font-size:.92em">' + esc(l.s || '') + '</textarea>' : '<button type="button" class="sm" data-qsub="' + i + '" style="margin-top:4px" data-sb="off">' + T('sub_add') + '</button>') + '</td><td><input data-qf="' + i + '|q" value="' + esc(l.q || '') + '" style="text-align:center" inputmode="decimal" aria-label="' + esc(t('q_c_qty')) + '"></td><td><input data-qf="' + i + '|u" value="' + esc(l.u || '') + '" aria-label="' + esc(t('q_c_unit')) + '"></td><td><input data-qf="' + i + '|p" value="' + esc(l.p || '') + '" style="text-align:right" inputmode="decimal" aria-label="' + esc(t('q_c_price')) + '"></td>' +
       '<td style="text-align:right;padding-right:8px">' + (function (au) { return '<span id="qa' + i + '"' + (au ? '' : ' hidden') + '>' + baht(qAmt(l)) + '</span><input data-qf="' + i + '|a" value="' + esc(l.a || '') + '" style="text-align:right;width:110px" inputmode="decimal" aria-label="' + esc(t('q_c_amt')) + '"' + (au ? ' hidden' : '') + '>'; })(qNum(l.q) > 0 && qNum(l.p) > 0) + '</td><td><button type="button" class="sm" data-qdr="' + i + '" aria-label="ลบแถว ' + (i + 1) + '" data-sb="off">✕</button></td></tr>'; }).join('') +
     '</tbody><tfoot><tr style="background:#f7f9fd"><td colspan="5" style="padding:8px"><b id="qBt">(' + bahtText(tot) + ')</b> <span style="float:right"><b>' + T('q_total') + '</b></span></td><td style="text-align:right;padding-right:8px"><b id="qTot">' + baht(tot) + '</b></td><td></td></tr></tfoot></table></div>' +
     '<div class="row" style="gap:10px;margin-top:10px;flex-wrap:wrap;align-items:center"><button type="button" class="sm" id="qAdd">' + T('q_add') + '</button><button type="button" class="sm" id="qPrev">' + T('q_prev') + qTitle(f) + '</button>' +
@@ -784,6 +842,7 @@ function bindQuote(d) {
   if ($('qVn')) $('qVn').onchange = function () { var f = qForm(d), v = vendorOf(this.value) || {}; f.vn = this.value; if (!f.va && v.payAddr) f.va = v.payAddr; if (!f.vt && v.payTax) f.vt = v.payTax; if (!f.vp && v.payTel) f.vp = v.payTel; ['va', 'vt', 'vp'].forEach(function (k) { var e = $({ va: 'qVa', vt: 'qVt', vp: 'qVp' }[k]); if (e && !e.value) e.value = f[k] || ''; }); };
   [].forEach.call(document.querySelectorAll('[data-qf]'), function (e) { var p = e.dataset.qf.split('|'), i = +p[0], k = p[1]; e.oninput = function () { var f = qForm(d); f.lines[i][k] = this.value; if ($('nErr')) $('nErr').textContent = ''; qRefresh(d); }; });
   [].forEach.call(document.querySelectorAll('[data-qdr]'), function (b) { b.onclick = function () { keep(); var f = qForm(d); f.lines.splice(+b.dataset.qdr, 1); re(); }; });
+  [].forEach.call(document.querySelectorAll('[data-qsub]'), function (b) { b.onclick = function () { keep(); var f = qForm(d), l = f.lines[+b.dataset.qsub]; if (l) l.so = 1; re(); var ta = document.querySelector('[data-qf="' + b.dataset.qsub + '|s"]'); if (ta) ta.focus(); }; });   /* DEC45FIX */
   if ($('qAdd')) $('qAdd').onclick = function () { keep(); qForm(d).lines.push({ n: '', q: '', u: '', p: '', a: '' }); re(); var ins = document.querySelectorAll('[data-qf$="|n"]'); if (ins.length) ins[ins.length - 1].focus(); };
   if ($('qPrev')) $('qPrev').onclick = function () { keep(); var pv = $('qPv'); if (pv.innerHTML) { pv.innerHTML = ''; return; } var r0 = { id: d.editId || 'draft', title: d.title, owner: d.owner || S.u.id, act: d.act, actNo: d.actNo, buyHire: d.buyHire, created: Date.now(), amount: qTotal(qForm(d)), qform: qClean(qForm(d)) }; if (!r0.qform.sj) r0.qform.sj = qSubj(d);
     pv.innerHTML = '<div style="margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#e8ecf3;overflow:auto;max-height:80vh"><div class="row between" style="margin-bottom:8px"><b>' + T('q_prev') + qTitle(r0.qform) + '</b><button type="button" class="sm" id="qPvX">' + T('q_close') + '</button></div><div class="ofit" style="zoom:.62">' + ofHtml(ofQuoteDoc(r0)) + '</div></div>'; $('qPvX').onclick = function () { pv.innerHTML = ''; }; };
@@ -794,7 +853,7 @@ function ofQuoteDoc0(r) {
   var f = r.qform || { kind: 'quote', lines: [] }, L = qOkLines(f), tot = qTotal(f), o = USERS[r.owner] || {};
   if (f.kind === 'est') {
     var a = act(r.act), pj = proj(a.project), ac = actOf(r), hd = qHead(r);
-    var rows = L.map(function (l, i) { var q = qNum(l.q); return [String(i + 1), BL(String(l.n)) + (q > 1 || l.u ? ' ' + BL((q ? baht(q) : '') + ' ' + (l.u || '')) : ''), BL(bahtD(qAmt(l))), '']; });
+    var rows = subX(L, function (l, i) { var q = qNum(l.q); return [String(i + 1), BL(String(l.n)) + (q > 1 || l.u ? ' ' + BL((q ? baht(q) : '') + ' ' + (l.u || '')) : ''), BL(bahtD(qAmt(l))), '']; }, 4, 1, 1);   /* DEC45FIX */
     rows.push([{ x: 'รวมเป็นเงิน (' + BL(bahtText(tot)) + ')', cs: 2, b: 1, al: 'c' }, { x: BL(bahtD(tot)), b: 1 }, '']);
     var pg = [{ k: 'title', x: 'ประมาณการค่าใช้จ่าย' }, P('โครงการ/กิจกรรม ' + pj.code + ' ' + pj.name + ' กิจกรรมที่ ' + ac.no + ' ปีงบประมาณ ' + (beYear(r.created) + (new Date(r.created).getMonth() >= 9 ? 1 : 0)), { sp: 4 }),
       { k: 'tbl', w: [1.2, 9.4, 2.8, 2.6], al: ['c', 'l', 'r', 'l'], head: ['ที่', 'รายละเอียด', 'จำนวนเงิน', 'หมายเหตุ'], rows: rows },
@@ -806,7 +865,7 @@ function ofQuoteDoc0(r) {
     NP('วันที่..............เดือน.................................พ.ศ..............', { al: 'r', sp: 16 }),
     { k: 'tbl', nb: 1, sp: 14, w: [1.7, 14.8], al: ['l', 'l'], rows: [['เรื่อง', BL(f.sj || ('เสนอราคา' + String(r.title || '')))], ['เรียน', 'ผู้อำนวยการ' + t('school_name')], ['ที่อยู่', '94 ถนนบางพรม แขวงบางพรม เขตตลิ่งชัน กรุงเทพมหานคร 10170']] },
     NP('ข้าพเจ้า ' + dB(vn, 24) + ' ที่อยู่ ' + dB(f.va || '', 30), { ind: 36, sp: 10 }), NP(taxLab + (tax ? ' ' + BL(tax) : dots('', 40)) + ' โทร ' + dB(f.vp || '', 16))];
-  var rows = L.map(function (l, i) { var q = qNum(l.q), p = qNum(l.p); return [String(i + 1), BL(String(l.n)), q ? BL(String(l.q)) : '', BL(l.u || ''), p ? BL(bahtD(p)) : '', BL(bahtD(qAmt(l)))]; });
+  var rows = subX(L, function (l, i) { var q = qNum(l.q), p = qNum(l.p); return [String(i + 1), BL(String(l.n)), q ? BL(String(l.q)) : '', BL(l.u || ''), p ? BL(bahtD(p)) : '', BL(bahtD(qAmt(l)))]; }, 6, 1, 1);   /* DEC45FIX */
   rows.push([{ x: '(' + BL(bahtText(tot)) + ')', cs: 4, al: 'l', b: 1 }, { x: 'รวมเป็นเงิน', al: 'c', b: 1 }, { x: BL(bahtD(tot)), al: 'r', b: 1 }]);
   p1.push({ k: 'tbl', sp: 8, w: [1.5, 6.0, 1.6, 1.6, 2.6, 3.2], al: ['c', 'l', 'c', 'c', 'r', 'r'], head: ['ลำดับ', 'รายการ', 'จำนวน', 'หน่วย', 'ราคาต่อหน่วย', 'จำนวนเงิน (บาท)'], rows: rows });
   p1.push({ k: 'sigs', sp: 34, items: [['ลงชื่อ ' + DOTS + ' ผู้ตกลงราคา', '( ' + (o.name || DOTS) + ' )'], ['ลงชื่อ ' + DOTS + ' ผู้เสนอราคา', '( ' + (vn || DOTS) + ' )']] });
@@ -958,7 +1017,7 @@ function docsInSet(r) {
 }
 function canPrint(r) { return r.step >= idx(r, 'print'); }
 function actorFor(role, r) { if (role === 'source') return Object.keys(r.consents || {})[0]; return role === 'teacher' ? r.owner : ROLE_USER[role]; }
-function canAct(r, u) { if (r.status !== 'active' || pending(r)) return false; var s = cur(r); if (!s) return false; if (s.role === 'source') return !!r.consents && r.consents[u.id] === null; return s.role === 'teacher' ? (r.owner === u.id || (isHelper(r, u) && helperMay(r)) || (r.paper && u.role === paperRole(r))) : s.role === u.role; }
+function canAct(r, u) { if (r.status !== 'active' || pending(r)) return false; var s = cur(r); if (!s) return false; if (s.role === 'finance' && (s.k === 'pay' || s.k === 'loan_pay') && finConflict(r, u.id)) return false;   /* DEC46FIX */ if (s.role === 'source') return !!r.consents && r.consents[u.id] === null; return s.role === 'teacher' ? (r.owner === u.id || (isHelper(r, u) && helperMay(r)) || (r.paper && u.role === paperRole(r))) : s.role === u.role; }
 function isHelper(r, u) { return (r.helpers || []).indexOf(u.id) >= 0; }
 /* ครูที่ไม่ใช่เจ้าของ/ผู้ร่วมดำเนินการ/เจ้าของงบต้นทางที่ถูกขอใช้ → เห็นแค่สถานะ (ไม่เห็นเอกสาร ยอด ผู้ขาย รายการ) */
 function restricted(r, u) {
@@ -2813,7 +2872,7 @@ function vDetail(r) {
     (r.type === 'carry' ? '<dt>' + T('i_commit') + '</dt><dd>' + T(r.commit === 'yes' ? 'f_commit_yes' : 'f_commit_no') + '</dd><dt>' + T('i_use_by') + '</dt><dd>' + (r.useBy ? d8(new Date(r.useBy + 'T00:00:00').getTime()) : '-') + '</dd>' : '') + (r.actual ? '<dt>' + T('i_actual') + '</dt><dd class="num">' + baht(r.actual) + ' ' + T('baht') + '</dd>' : '') +
     (r.loan ? '<dt>' + T('i_loan') + '</dt><dd class="num">' + baht(r.loan.paid) + ' ' + T('baht') + ' · ' + T('i_loan_due', { date: d8(r.loan.due) }) + '</dd>' : '') +
     (r.ref ? '<dt>' + T('i_ref') + '</dt><dd>' + esc(r.ref) + '</dd>' : '') + (r.vendor ? '<dt>' + T('i_vendor') + '</dt><dd>' + esc(r.vendor) + '</dd>' : '') +
-    leftLine(r, st) + '</dl></section>' + itemBlock(r);
+    leftLine(r, st) + '</dl></section>' + itemBlock(r) + trfCard(r, u);   /* DEC47FIX */
   var photos = r.photos.length ? '<section class="card"><h3>' + T('photos_title') + '</h3><div class="photos" style="margin-top:8px">' + r.photos.map(function (s, i) { return s ? '<img src="' + s + '" alt="' + esc(t('photos_title')) + ' ' + (i + 1) + '">' : ''; }).join('') + '</div></section>' : '';
   $('view').innerHTML = '<button type="button" class="back sm" data-back>' + T('btn_back') + '</button>' +
     '<div class="row between" style="align-items:flex-start;margin-bottom:16px"><div style="min-width:0;flex:1"><div class="muted small">' + T('d_head', { no: reqNo(r), date: dt(r.created) }) + '</div><h2>' + esc(r.title) + '</h2><div style="margin-top:6px">' + trackChip(r) + ' ' + statusLine(r) + ' ' + ageChip(r) + '</div></div>' +
@@ -2853,7 +2912,7 @@ function actionPanel0(r, u) {
   if (!canAct(r, u)) {
     if (r.status !== 'active') return '';
     var s = cur(r), p2 = pending(r);
-    return '<section class="card"><div class="muted small">' + T('wait_for') + '</div><div style="font-weight:600">' + (p2 ? T('wait_receive', { who: holderTxt(p2.to, r) }) : s.role === 'source' ? T('wait_consent', { names: Object.keys(r.consents).filter(function (o) { return r.consents[o] === null; }).map(function (o) { return USERS[o].name; }).join(', ') }) : (s.role === 'teacher' ? esc(USERS[r.owner].name) : roleT(s.role)) + ' · ' + T('s_' + s.s)) + '</div>' + (isTeam(r, u) ? '<div class="small muted" style="margin-top:4px">' + T(s.role === 'teacher' && isHelper(r, u) && !helperMay(r) ? 'hp_cannot' : 'wait_nothing') + '</div>' : (u.role === 'teacher' ? '<div class="note" style="margin:8px 0 0">' + T('view_only') + '</div>' : '')) + '</section>';
+    return '<section class="card"><div class="muted small">' + T('wait_for') + '</div><div style="font-weight:600">' + (p2 ? T('wait_receive', { who: holderTxt(p2.to, r) }) : s.role === 'source' ? T('wait_consent', { names: Object.keys(r.consents).filter(function (o) { return r.consents[o] === null; }).map(function (o) { return USERS[o].name; }).join(', ') }) : (s.role === 'teacher' ? esc(USERS[r.owner].name) : roleT(s.role)) + ' · ' + T('s_' + s.s)) + '</div>' + (s.role === 'finance' && (s.k === 'pay' || s.k === 'loan_pay') && u.role === 'finance' && finConflict(r, u.id) ? '<div class="note" style="margin:8px 0 0">' + T('pf_own_note', { name: finPayer(r) ? shortName(finPayer(r)) : roleT('finance') }) + '</div>' : '') + (isTeam(r, u) ? '<div class="small muted" style="margin-top:4px">' + T(s.role === 'teacher' && isHelper(r, u) && !helperMay(r) ? 'hp_cannot' : 'wait_nothing') + '</div>' : (u.role === 'teacher' ? '<div class="note" style="margin:8px 0 0">' + T('view_only') + '</div>' : '')) + '</section>';
   }
   var k = cur(r).k, a = act(r.act), st = stats(a), title = 's_' + cur(r).s;
   if (STAFFDOCS[k]) { var boxS = box; box = function (tk, body, tv) { return boxS(tk, (cur(r).role === 'finance' ? signBox(r, k) + (k === 'pay' && r.track === 'loan' ? '<div style="margin:0 0 12px">' + finNoBox(r, 'paymemo') + '</div>' : k === 'rpay' ? '<div style="margin:0 0 12px">' + finNoBox(r, 'recurmemo') + '</div>' : '') : '') + sdList(r, k) + numBlock(r, k) + (k === 'pay' ? payOpts(r) : '') + body, tv); }; }
@@ -3084,6 +3143,104 @@ var FM_FUNDS = ['เงินอุดหนุนทั่วไป', 'เง�
 function fmAcct(f) { f = String(f || '').trim(); return /^เงินอุดหนุน/.test(f) ? 'เงินอุดหนุนทั่วไป' : /รายได้|บำรุง/.test(f) ? 'เงินรายได้สถานศึกษา' : f; }   /* DEC40FIX: ชื่อบัญชีธนาคาร (ตามบันทึกจริงปี 69) ไม่มีวงเล็บลู่เงิน */
 function fmFundList() { var o = []; FM_FUNDS.concat((window.ACTS || []).map(function (a) { return a && a.fund ? finFund(a) : ''; })).forEach(function (x) { if (x && o.indexOf(x) < 0) o.push(x); }); return o; }
 function fmFundOpts(v) { var L = fmFundList(); v = String(v || '').trim(); if (v && L.indexOf(v) < 0) L = [v].concat(L); return '<option value="">' + esc(t('fm_l_pick')) + '</option>' + L.map(function (x) { return '<option value="' + esc(x) + '"' + (x === v ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join(''); }   /* DEC40FIX: ประเภทเงินเลือกจากรายการ ไม่ต้องพิมพ์ */
+/* DEC49FIX: แบบบันทึกตามกรณี — FMC[กรณี] = { lab, f: [[ช่อง, ป้าย, ชนิด, ค่าเริ่ม]], r: [[คอลัมน์, ป้าย, ชนิด]] (แถวรายการ), ro: แถวไม่บังคับ } */
+var FMC = {
+  own: { lab: 'พิมพ์เอง (เรื่อง/เนื้อหาอิสระ)' },
+  set: { lab: 'จ่ายชุดจัดซื้อ/จัดจ้าง (วางบิลได้ / วางบิลไม่ได้)', f: [['bill', 'การวางบิล', 'sel:y=วางบิลได้ — เช็คในนามร้าน/ผู้รับจ้าง|n=วางบิลไม่ได้ — เช็คในนามหัวหน้าโครงการ', 'y'], ['who', 'หัวหน้าโครงการ/ผู้ดำเนินการ', 'user'], ['pos', 'ตำแหน่ง หน้าที่ (เช่น ครู หัวหน้างานยานพาหนะ)'], ['bh', 'ชุด', 'sel:จัดซื้อ=จัดซื้อ|จัดจ้าง=จัดจ้าง', 'จัดซื้อ'], ['what', 'จัดซื้อ/จัดจ้างอะไร (ไม่ต้องพิมพ์คำว่าจัดซื้อ)'], ['vendor', 'ร้าน/ผู้รับจ้าง', 'vendor'], ['amt', 'จำนวนเงินรวม (บาท) — ถ้ามีรายการด้านล่าง ระบบรวมให้', 'num'], ['fund', 'ประเภทเงิน (บัญชี)', 'fund'], ['chq', 'เช็คเลขที่']], r: [['t', 'รายการ (ถ้ามีหลายรายการ)'], ['amt', 'จำนวนเงิน', 'num']], ro: 1 },
+  util: { lab: 'ค่าสาธารณูปโภค (ไฟฟ้า / น้ำประปา / โทรศัพท์)', f: [['kind', 'ค่า', 'sel:ไฟฟ้า=ไฟฟ้า|น้ำประปา=น้ำประปา|โทรศัพท์=โทรศัพท์', 'ไฟฟ้า'], ['agency', 'หน่วยงานที่ส่งใบแจ้ง (ว่าง = ตามชนิดค่า)'], ['fund', 'ประเภทเงิน (บัญชี)', 'fund'], ['chq', 'เช็คเลขที่']], r: [['mon', 'ประจำเดือน (เช่น กันยายน 2569)'], ['no', 'เลขที่ใบแจ้ง'], ['d', 'วันที่จดหน่วย/วันที่ใบแจ้ง'], ['amt', 'จำนวนเงิน', 'num']] },
+  fleet: { lab: 'ค่าน้ำมันเชื้อเพลิงบัตรฟลีทการ์ด', f: [['stmt', 'เลขที่ใบแจ้งยอด'], ['car', 'รถ (เช่น รถตู้โรงเรียน ทะเบียน ฮธ3202)'], ['mon', 'ประจำเดือน (เช่น กันยายน 2569)'], ['amt', 'จำนวนเงิน (บาท)', 'num'], ['fund', 'ประเภทเงิน (บัญชี)', 'fund'], ['chq', 'เช็คเลขที่']] },
+  sso: { lab: 'เงินสมทบประกันสังคม', f: [['mon', 'ประจำเดือน (เช่น ตุลาคม พ.ศ. 2569)'], ['n', 'จำนวนครูอัตราจ้าง/ลูกจ้าง (คน)', 'num'], ['emp', 'ฝ่ายลูกจ้าง หัก 5% ของเงินเดือน รวม (บาท)', 'num'], ['fund', 'ประเภทเงิน (บัญชี)', 'fund'], ['chq', 'เช็คเลขที่']], r: [['name', 'ฝ่ายนายจ้าง เพื่อ (ชื่อ)'], ['amt', 'เป็นเงิน', 'num']] },
+  spk: { lab: 'ค่าตอบแทนวิทยากร (เช็คในนามวิทยากรแต่ละคน)', f: [['who', 'หัวหน้าโครงการ', 'user'], ['pos', 'ตำแหน่ง หน้าที่'], ['act', 'กิจกรรม (เช่น เติมเต็มความรู้และพัฒนานักเรียนตามศักยภาพ)'], ['when', 'วันที่จัดกิจกรรม'], ['fund', 'ประเภทเงิน (บัญชี)', 'fund']], r: [['name', 'ชื่อวิทยากร'], ['chq', 'เช็คเลขที่'], ['amt', 'จำนวนเงิน', 'num']] },
+  loan: { lab: 'จ่ายเงินโดยหักจากสัญญาการยืมเงิน', f: [['who', 'หัวหน้าโครงการ', 'user'], ['pos', 'ตำแหน่ง หน้าที่'], ['what', 'ชุดเบิกค่าใช้จ่ายในการ… (เช่น ลงทะเบียนอบรมครูผู้ช่วย จำนวน 7 คน คนละ 3,250 บาท)'], ['amt', 'จำนวนเงิน (บาท)', 'num'], ['loan', 'สัญญาการยืมเงินเลขที่ (เช่น 22/69)'], ['fund', 'ประเภทเงิน', 'fund']] },
+  ktb: { lab: 'เบิกจ่ายผ่าน Krungthai Corporate Online (เงินเดือนอัตราจ้าง ฯลฯ)', f: [['ref', 'ตามข้อมูลเลขที่'], ['purp', 'เพื่อดำเนินการ… (เช่น จ่ายเงินเดือนครูอัตราจ้างและลูกจ้างชั่วคราว ประจำเดือนตุลาคม พ.ศ. 2569)'], ['n', 'จำนวนรายการในระบบ', 'num'], ['fund', 'ประเภทเงิน', 'fund']], r: [['t', 'รายการ'], ['amt', 'จำนวนเงิน', 'num']] },
+  bond: { lab: 'นำฝากเงินประกันสัญญา เข้าบัญชี สพม.กท 1', f: [['what', 'ประกันสัญญา (เช่น จัดจ้างซ่อมแซมหลังคาอาคารเรียน)'], ['vendor', 'จาก (ผู้รับจ้าง)', 'vendor'], ['cno', 'สัญญาเลขที่'], ['amt', 'จำนวนเงิน (บาท)', 'num'], ['d', 'วันที่รับเงิน'], ['rc', 'ใบเสร็จรับเงิน เล่มที่ … เลขที่ …'], ['fund', 'ประเภทเงิน (บัญชี)', 'fund'], ['chq', 'เช็คเลขที่']] }
+};
+var FMC_ORDER = ['own', 'set', 'util', 'fleet', 'sso', 'spk', 'loan', 'ktb', 'bond'];
+function fcV(m, k) { var c = m.cf || {}; return String(c[k] == null ? '' : c[k]).trim(); }
+function fcRows(m) { var c = m.cf = m.cf || {}; if (!c.rows) c.rows = []; var sp = FMC[m.cs] || {}; if (sp.r && !sp.ro && !c.rows.length) c.rows.push({}); return c.rows; }
+function fcSum(m) { return Math.round(fcRows(m).reduce(function (s, x) { return s + fmNum(x.amt); }, 0) * 100) / 100; }
+function fcMt(v) { return v > 0 ? mtext(v) : dots('', 14) + ' บาท (' + dots('', 30) + ')'; }
+function fcText(m) {   /* คืน { subj, lines: [{ x, li }] } — li = รายการข้อ 1. 2. */
+  var V = function (k, n) { return fcV(m, k) || dots('', n || 20); }, R = fcRows(m).filter(function (x) { return Object.keys(x).some(function (k) { return String(x[k] || '').trim(); }); }), L = [], S0 = 'ในการนี้ งานการเงิน กลุ่มบริหารงบประมาณ จึงขออนุมัติ';
+  var fund = fcV(m, 'fund'), acct = fund ? fmAcct(fund) : dots('', 20), fundT = fund || dots('', 20), who = V('who', 30), pos = fcV(m, 'pos').replace(/^ตำแหน่ง\s*/, ''), whoP = who + (pos ? ' ตำแหน่ง ' + pos : '');
+  var cs = m.cs, sum = fcSum(m), amt = R.length && sum > 0 ? sum : fmNum(m.cf && m.cf.amt), chq = V('chq', 14);
+  if (cs === 'set') {
+    var bh = fcV(m, 'bh') || 'จัดซื้อ', what = V('what', 30), ven = V('vendor', 30), nb = fcV(m, 'bill') === 'n', pay = nb ? who : ven;
+    var tail = nb ? ' ซึ่งชุด' + bh + 'ดังกล่าวไม่สามารถวางบิลได้ และงานพัสดุมีการตรวจรับพัสดุเป็นที่เรียบร้อยแล้วนั้น' : ' ซึ่งชุด' + bh + 'ดังกล่าว งานพัสดุมีการตรวจรับพัสดุเป็นที่เรียบร้อยแล้วนั้น';
+    if (R.length) { L.push({ x: 'ตามที่ ' + whoP + ' ดำเนินการจัดทำชุด' + bh + what + ' จาก ' + ven + ' ดังรายการต่อไปนี้' }); R.forEach(function (x, i) { L.push({ x: (i + 1) + '. ' + bh + (String(x.t || '').trim() || dots('', 30)) + ' เป็นจำนวนเงิน ' + fcMt(fmNum(x.amt)), li: 1 }); }); L.push({ x: 'รวมเป็นเงินทั้งสิ้น ' + fcMt(amt) + tail, li: 1 }); }
+    else L.push({ x: 'ตามที่ ' + whoP + ' ดำเนินการจัดทำชุด' + bh + what + ' จาก ' + ven + ' เป็นจำนวนเงิน ' + fcMt(amt) + tail });
+    L.push({ x: S0 + 'เขียนเช็คและจ่ายเช็ค' + fundT + ' ' + BANK + ' เช็คเลขที่ ' + chq + ' ในนาม ' + pay + ' จำนวนเงิน ' + fcMt(amt) + ' ชำระให้แก่ ' + pay + ' เพื่อ' + bh + what });
+    return { subj: 'ขออนุมัติเขียนเช็คและจ่ายเช็ค' + fundT, lines: L };
+  }
+  if (cs === 'util') {
+    var kd = fcV(m, 'kind') || 'ไฟฟ้า', ag = fcV(m, 'agency') || ({ 'ไฟฟ้า': 'การไฟฟ้านครหลวง', 'น้ำประปา': 'การประปานครหลวง' })[kd] || dots('', 30);
+    L.push({ x: 'ตามที่ ' + ag + ' ส่งใบแจ้งค่า' + kd + 'ของ' + t('school_name') + ' ซึ่งมีรายละเอียดดังนี้' });
+    R.forEach(function (x, i) { L.push({ x: (i + 1) + '. ค่า' + kd + 'ประจำเดือน ' + (String(x.mon || '').trim() || dots('', 16)) + ' ใบแจ้งค่า' + kd + 'เลขที่ ' + (String(x.no || '').trim() || dots('', 16)) + (String(x.d || '').trim() ? ' วันที่จดหน่วย ' + String(x.d).trim() : '') + ' จำนวนเงิน ' + fcMt(fmNum(x.amt)), li: 1 }); });
+    var ms = R.map(function (x) { return String(x.mon || '').trim(); }).filter(Boolean), mtx = ms.length > 1 ? ms[0] + ' - ' + ms[ms.length - 1] : (ms[0] || dots('', 16));
+    L.push({ x: S0 + 'เขียนเช็คและจ่ายเช็ค' + fundT + ' ' + BANK + ' เช็คเลขที่ ' + chq + ' ในนาม ' + ag + ' จำนวนเงิน ' + fcMt(sum) + ' เพื่อดำเนินการชำระค่า' + kd + ' ประจำเดือน' + mtx + ' ให้แก่ ' + ag + ' ต่อไป' });
+    return { subj: 'ขออนุมัติเขียนเช็คและจ่ายเช็ค' + fundT + ' เพื่อชำระค่า' + kd, lines: L };
+  }
+  if (cs === 'fleet') {
+    L.push({ x: 'ตามที่ ธนาคารกรุงไทย ส่งใบแจ้งยอดการใช้จ่ายบัตรฟลีทการ์ด เลขที่ ' + V('stmt', 16) + ' เป็นค่าน้ำมันเชื้อเพลิง' + V('car', 30) + ' ประจำเดือน' + V('mon', 16) + ' เป็นเงินจำนวน ' + fcMt(amt) + ' นั้น' });
+    L.push({ x: S0 + 'เขียนเช็คและจ่ายเช็ค' + fundT + ' ' + BANK + ' เช็คเลขที่ ' + chq + ' ในนาม ธนาคารกรุงไทย เพื่อชำระบัตรเติมน้ำมัน จำนวน ' + fcMt(amt) + ' และจ่ายเช็คดังกล่าว ให้แก่ ธนาคารกรุงไทย เป็นค่าน้ำมันเชื้อเพลิง' + V('car', 30) + ' ประจำเดือน' + V('mon', 16) });
+    return { subj: 'ขออนุมัติเขียนเช็คและจ่ายเช็ค' + fundT + ' ค่าน้ำมันเชื้อเพลิงฟลีทการ์ด', lines: L };
+  }
+  if (cs === 'sso') {
+    var emp = fmNum(m.cf && m.cf.emp), tot = sum + emp;
+    L.push({ x: 'ตามที่พระราชบัญญัติประกันสังคม พ.ศ. 2533 หมวด 2 เงินสมทบ มาตรา 46 กำหนดให้รัฐบาล นายจ้าง และผู้ประกันตนตามมาตรา 33 ออกเงินสมทบเข้ากองทุน เพื่อการจ่ายประโยชน์ทดแทนในกรณีประสบอันตรายหรือเจ็บป่วย กรณีทุพพลภาพ กรณีตาย และกรณีคลอดบุตร ฝ่ายละเท่ากันตามอัตราที่กำหนดในกฎกระทรวง ซึ่งในเดือน' + V('mon', 16) + ' กำหนดให้นายจ้างจ่ายเงินสมทบประกันสังคม ฝ่ายนายจ้าง จำนวน 5% ของค่าจ้าง และ' + t('school_name') + ' ดำเนินการจ้างครูอัตราจ้าง จำนวน ' + V('n', 4) + ' คน จึงขออนุมัติจ่ายเงินสมทบค่าประกันสังคม ตามรายละเอียด ดังนี้' });
+    R.forEach(function (x, i) { L.push({ x: (i + 1) + '. ฝ่ายนายจ้าง เพื่อ ' + (String(x.name || '').trim() || dots('', 30)) + ' เป็นเงิน ' + (fmNum(x.amt) > 0 ? bahtD(fmNum(x.amt)) : dots('', 10)) + ' บาท', li: 1 }); });
+    L.push({ x: (R.length + 1) + '. ฝ่ายลูกจ้างจ่ายเงินโดยหักไว้จำนวน 5% ของเงินเดือน เป็นเงิน ' + (emp > 0 ? bahtD(emp) : dots('', 10)) + ' บาท', li: 1 });
+    L.push({ x: 'รวมเงิน ' + (tot > 0 ? bahtD(tot) : dots('', 10)) + ' บาท', li: 1 });
+    L.push({ x: S0 + 'เขียนเช็คและจ่ายเช็ค' + fundT + ' ' + BANK + ' เช็คเลขที่ ' + chq + ' ในนาม สำนักงานประกันสังคม จำนวนเงิน ' + fcMt(tot) + ' ชำระให้แก่ ธนาคารกรุงไทย เพื่อจ่ายเงินสมทบประกันสังคมฝ่ายนายจ้างและฝ่ายลูกจ้าง ประจำเดือน' + V('mon', 16) });
+    return { subj: 'ขออนุมัติเขียนเช็คและจ่ายเช็ค' + fundT + ' เพื่อจ่ายเงินสมทบประกันสังคม', lines: L };
+  }
+  if (cs === 'spk') {
+    L.push({ x: 'ตามที่ ' + whoP + ' ขอเบิกเงินค่าตอบแทนวิทยากรกิจกรรม' + V('act', 30) + ' ที่ได้ดำเนินการจัดกิจกรรมไปเมื่อวันที่ ' + V('when', 20) + ' นั้น' });
+    L.push({ x: S0 + 'เขียนเช็คและจ่ายเช็ค' + fundT + ' ' + BANK + ' เพื่อดำเนินการจ่ายค่าตอบแทนวิทยากรกิจกรรม' + V('act', 30) + ' จำนวน ' + (R.length || dots('', 3)) + ' คน รวมเป็นเงินทั้งสิ้น ' + fcMt(sum) + ' รายละเอียดดังนี้' });
+    R.forEach(function (x, i) { L.push({ x: (i + 1) + '. เช็คเลขที่ ' + (String(x.chq || '').trim() || dots('', 14)) + ' ในนาม ' + (String(x.name || '').trim() || dots('', 30)) + ' จำนวนเงิน ' + fcMt(fmNum(x.amt)), li: 1 }); });
+    return { subj: 'ขออนุมัติเขียนเช็คและจ่ายเช็ค' + fundT + ' เพื่อเป็นค่าตอบแทนวิทยากร', lines: L };
+  }
+  if (cs === 'loan') {
+    L.push({ x: 'ตามที่ ' + whoP + ' ดำเนินการจัดทำชุดเบิกค่าใช้จ่ายในการ' + V('what', 30) + ' รวมเป็นเงินทั้งสิ้น ' + fcMt(amt) + ' และได้รับการอนุมัติแล้วนั้น' });
+    L.push({ x: S0 + 'จ่าย' + fundT + ' จำนวนเงิน ' + fcMt(amt) + ' โดยหักออกจากสัญญาการยืมเงิน เลขที่ ' + V('loan', 10) + ' จำนวนเงิน ' + fcMt(amt) + ' เพื่อเป็นค่าใช้จ่ายในการ' + V('what', 30) + ' ต่อไป' });
+    return { subj: 'ขออนุมัติจ่าย' + fundT, lines: L };
+  }
+  if (cs === 'ktb') {
+    L.push({ x: 'ด้วย ทางกลุ่มบริหารงบประมาณ ขออนุมัติเบิกจ่าย' + fundT + ' เพื่อดำเนินรายการ ดังนี้' });
+    R.forEach(function (x, i) { L.push({ x: (i + 1) + '. ' + (String(x.t || '').trim() || dots('', 40)) + ' เป็นเงินจำนวน ' + fcMt(fmNum(x.amt)), li: 1 }); });
+    L.push({ x: 'ในการนี้ งานการเงิน กลุ่มบริหารงบประมาณ จึงขออนุมัติทำรายการในระบบ Krungthai Corporate Online โดยใช้' + fundT + ' ตามข้อมูลเลขที่ ' + V('ref', 16) + ' จำนวน ' + V('n', 4) + ' รายการ จำนวนเงิน ' + fcMt(sum) + ' เพื่อดำเนินการ' + V('purp', 40) });
+    return { subj: 'ขออนุมัติเบิกจ่าย' + fundT, lines: L };
+  }
+  if (cs === 'bond') {
+    L.push({ x: 'ด้วย ทางกลุ่มบริหารงบประมาณ ดำเนินการรับเงินประกันสัญญา' + V('what', 30) + ' จาก ' + V('vendor', 30) + ' สัญญาเลขที่ ' + V('cno', 10) + ' เป็นจำนวนเงิน ' + fcMt(amt) + ' เมื่อวันที่ ' + V('d', 16) + ' ใบเสร็จรับเงิน ' + V('rc', 20) + ' เพื่อเป็นประกันสัญญา' + V('what', 30) + ' รายละเอียดดังแนบ' });
+    L.push({ x: S0 + 'เขียนเช็ค' + fundT + ' ' + BANK + ' เช็คเลขที่ ' + chq + ' ในนาม สำนักงานเขตพื้นที่การศึกษามัธยมศึกษากรุงเทพมหานคร เขต 1 จำนวนเงิน ' + fcMt(amt) + ' เพื่อดำเนินการนำเงินประกันสัญญาดังกล่าว ฝากสำนักงานเขตพื้นที่การศึกษามัธยมศึกษากรุงเทพมหานคร เขต 1' });
+    return { subj: 'ขออนุมัตินำฝากเงินประกันสัญญา เข้าบัญชีของ สพม.กท 1', lines: L };
+  }
+  return null;
+}
+function fcForm(m) {
+  var sp = FMC[m.cs] || {}, c = m.cf = m.cf || {};
+  (sp.f || []).forEach(function (x) { if (x[3] != null && (c[x[0]] == null || c[x[0]] === '')) c[x[0]] = x[3]; });
+  var one = function (x) {
+    var k = x[0], ty = x[2] || '', v = c[k] == null ? '' : String(c[k]), id = 'fc_' + k, lab = '<label for="' + id + '">' + esc(x[1]) + '</label>', inp;
+    if (ty.indexOf('sel:') === 0) inp = '<select id="' + id + '" data-fc="' + k + '">' + ty.slice(4).split('|').map(function (o) { var p = o.split('='); return '<option value="' + esc(p[0]) + '"' + (p[0] === v ? ' selected' : '') + '>' + esc(p[1]) + '</option>'; }).join('') + '</select>';
+    else if (ty === 'fund') inp = '<select id="' + id + '" data-fc="' + k + '">' + fmFundOpts(v) + '</select>';
+    else inp = '<input id="' + id + '" data-fc="' + k + '" value="' + esc(v) + '"' + (ty === 'num' ? ' inputmode="decimal"' : '') + (ty === 'user' ? ' list="fm_users"' : ty === 'vendor' ? ' list="fm_vens"' : '') + ' autocomplete="off">';
+    return '<div style="flex:1 1 ' + (x[1].length > 30 ? '100%' : '200px') + ';min-width:0">' + lab + inp + '</div>';
+  };
+  var h = '<div class="row" style="gap:10px;flex-wrap:wrap">' + (sp.f || []).map(one).join('') + '</div>' +
+    '<datalist id="fm_users">' + Object.keys(USERS).filter(function (k) { return USERS[k].name && !USERS[k].disabled; }).map(function (k) { return '<option value="' + esc(USERS[k].name) + '"></option>'; }).join('') + '</datalist>' +
+    '<datalist id="fm_vens">' + Object.keys(VENDORS || {}).map(function (k) { return '<option value="' + esc(k) + '"></option>'; }).join('') + '</datalist>';
+  if (sp.r) {
+    var R = fcRows(m);
+    h += '<h4 style="margin:14px 0 6px">' + T('fc_rows') + '</h4>' + R.map(function (x, i) {
+      return '<div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed var(--line,#dde)"><b style="flex:0 0 auto;padding-bottom:9px">' + (i + 1) + '.</b>' +
+        sp.r.map(function (col) { var id = 'fcr_' + i + '_' + col[0]; return '<div style="flex:' + (col[2] === 'num' || col[0] === 'chq' ? '1 1 110px' : '2 1 200px') + ';min-width:0"><label for="' + id + '">' + esc(col[1]) + '</label><input id="' + id + '" data-fcr="' + i + '|' + col[0] + '" value="' + esc(x[col[0]] == null ? '' : x[col[0]]) + '"' + (col[2] === 'num' ? ' inputmode="decimal"' : '') + ' autocomplete="off"></div>'; }).join('') +
+        '<button type="button" class="sm danger" data-fcdel="' + i + '" style="flex:0 0 auto;margin-bottom:2px">' + T('fc_rdel') + '</button></div>';
+    }).join('') + '<div class="row between" style="gap:8px;flex-wrap:wrap;margin-top:4px"><button type="button" class="sm" data-fcadd="1">' + T('fc_radd') + '</button><b id="fcSum">' + T('fc_sum', { amt: bahtD(fcSum(m)) }) + '</b></div>';
+  }
+  return h;
+}
 function fmLines(m) { if (!m.lines || !m.lines.length) m.lines = [{ fund: '', chq: '', amt: '' }, { fund: '', chq: '', amt: '' }]; return m.lines; }
 function fmLinesSum(m) { return Math.round(fmLines(m).reduce(function (s, l) { return s + fmNum(l.amt); }, 0) * 100) / 100; }
 function fmFundsTxt(m) { var fs = []; fmLines(m).forEach(function (l) { var x = String(l.fund || '').trim(); if (x && fs.indexOf(x) < 0) fs.push(x); }); if (!fs.length) return dots('', 30); return fs.length === 1 ? fs[0] : fs.slice(0, -1).join(', ') + ' และ' + fs[fs.length - 1]; }
@@ -3095,7 +3252,7 @@ function fmIso(ms) { var d = new Date(ms); return d.getFullYear() + '-' + ('0' +
 function fmSignerDef() { if (S.u && isFinUser(S.u.id)) return S.u.id; return Object.keys(USERS).filter(isFinUser)[0] || ''; }
 function fmPay(m) { return String(m.payee || m.vendor || '').trim(); }
 function fmSubj(m) {
-  if (m.ty === 'free') return String(m.subj || '').trim() || dots('', 40);
+  if (m.ty === 'free') { if (m.cs && m.cs !== 'own' && FMC[m.cs]) { var g0 = fcText(m); if (g0) return g0.subj; } return String(m.subj || '').trim() || dots('', 40); }   /* DEC49FIX */
   if (m.ty === 'chqcancel') return 'ขออนุมัติยกเลิกเช็คเลขที่ ' + dots(m.oldChq, 12) + ' ในนาม ' + dots(fmPay(m), 30);
   if (m.ty === 'pay2') return 'ขออนุมัติเขียนเช็คและจ่ายเช็ค' + fmFundsTxt(m);
   return 'ขออนุมัติยกเลิกเช็ค เขียนเช็คและจ่ายเช็ค' + (String(m.fund || '').trim() || dots('', 20));
@@ -3106,7 +3263,9 @@ function ofFmemo(id) {
   var dt = fmD(m.date), yr = beYear(dt), no = String(m.no || '').trim(), u = USERS[m.signer] || USERS[fmSignerDef()] || { name: '', dept: 'เจ้าหน้าที่การเงิน' };
   var p = [{ k: 'code', x: '', plain: 1 }, { k: 'fmh', no: no ? 'งป ' + no + (/\//.test(no) ? '' : '/' + yr) : 'งป       /' + yr, date: dlong(dt).replace(/ /g, '  '), subj: fmSubj(m) }];
   if (m.ty === 'free') {
-    String(m.body || '').split(/\n/).map(function (l) { return l.trim(); }).filter(Boolean).forEach(function (l) { p.push(/^[\d๐-๙]+[.)]\s*/.test(l) ? NP(l, { left: 108 }) : NP(l, { ind: 72, j: 1, sp: 7.8 })); });
+    var g1 = m.cs && m.cs !== 'own' && FMC[m.cs] ? fcText(m) : null;   /* DEC49FIX */
+    if (g1) g1.lines.forEach(function (l) { p.push(l.li ? NP(l.x, { ind: 72, j: 1 }) : NP(l.x, { ind: 72, j: 1, sp: 7.8 })); });
+    else String(m.body || '').split(/\n/).map(function (l) { return l.trim(); }).filter(Boolean).forEach(function (l) { p.push(/^[\d๐-๙]+[.)]\s*/.test(l) || /^รวม/.test(l) ? NP(l, { ind: 72, j: 1 }) : NP(l, { ind: 72, j: 1, sp: 7.8 })); });
     if (!p.some(function (b) { return b.k === 'np'; })) p.push(NP(dots('', 60), { ind: 72, j: 1, sp: 7.8 }));
     var cl = m.close == null ? 'จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ' : String(m.close).trim();
     if (cl) p.push(NP(cl, { left: 72, sp: 7.8 }));
@@ -3178,6 +3337,7 @@ function fmRead() {
   ['who', 'whoPos', 'bh', 'what', 'vendor', 'amt', 'fund', 'oldChq', 'oldNo', 'oldDate', 'why', 'newChq', 'payee', 'after', 'no', 'date', 'signer', 'subj', 'body', 'close'].forEach(function (k) { var el = $('fm_' + k); if (el) m[k] = el.value; });
   if ($('fm_back')) m.back = $('fm_back').checked; if ($('fm_updReq')) m.updReq = $('fm_updReq').checked;
   if (m.ty === 'pay2') { fmLines(m).forEach(function (l, i) { ['fund', 'chq', 'amt'].forEach(function (k) { var el = $('fml_' + k + i); if (el) l[k] = el.value; }); }); }   /* DEC40FIX */
+  if (m.ty === 'free') { var cs = $('fm_cs'); if (cs) m.cs = cs.value; m.cf = m.cf || {}; [].forEach.call(document.querySelectorAll('#fmForm [data-fc]'), function (el) { m.cf[el.dataset.fc] = el.value; }); [].forEach.call(document.querySelectorAll('#fmForm [data-fcr]'), function (el) { var p = el.dataset.fcr.split('|'), R = fcRows(m); (R[+p[0]] = R[+p[0]] || {})[p[1]] = el.value; }); }   /* DEC49FIX */
 }
 function fmPv() {
   var el = $('ofin'); if (!el || !S.fm) return;
@@ -3238,7 +3398,10 @@ function fmForm() {
   }
   else body =
     '<section class="card" style="margin:0 0 12px"><h3 style="margin:0 0 6px">' + T('fm_sf') + '</h3>' +
-      row(fld('subj', 'fm_subj')) + row(fld('body', 'fm_body', { ta: 10 })) + '<div class="small muted" style="margin:2px 0 8px">' + T('fm_body_hint') + '</div>' + row(fld('close', 'fm_close')) + sign +
+      '<label for="fm_cs">' + T('fc_cs') + '</label><select id="fm_cs">' + FMC_ORDER.map(function (k) { return '<option value="' + k + '"' + ((m.cs || 'own') === k ? ' selected' : '') + '>' + esc(FMC[k].lab) + '</option>'; }).join('') + '</select>' +   /* DEC49FIX */
+      (m.cs && m.cs !== 'own' ? '<div class="small muted" style="margin:6px 0 10px">' + T('fc_hint') + '</div>' + fcForm(m) + '<div style="margin:10px 0"><button type="button" class="sm" data-fcconv="1">' + T('fc_conv') + '</button></div>'
+        : '<div style="height:8px"></div>' + row(fld('subj', 'fm_subj')) + row(fld('body', 'fm_body', { ta: 10 })) + '<div class="small muted" style="margin:2px 0 8px">' + T('fm_body_hint') + '</div>') +
+      row(fld('close', 'fm_close')) + sign +
     '</section>';
   $('view').innerHTML = '<div class="backrow"><button type="button" class="backhat" data-fmback>' + T('fm_back') + '</button></div>' +
     '<h2 style="margin:4px 0 2px">' + T('fm_title') + '</h2><p class="muted small" style="margin:0 0 10px">' + T('fm_note') + '</p>' +
@@ -3252,6 +3415,12 @@ function fmForm() {
   if ($('fm_who')) $('fm_who').addEventListener('change', function () { var nm = this.value.trim(), k = Object.keys(USERS).filter(function (x) { return USERS[x].name === nm; })[0]; if (k && $('fm_whoPos') && !$('fm_whoPos').value.trim()) { var x = USERS[k]; $('fm_whoPos').value = ((x.pos || '') + ' ' + (x.duty || '')).trim(); later(); } });
   if ($('fm_reqq')) $('fm_reqq').addEventListener('change', function () { var id = this.value.split(' · ')[0].trim(), r = req(id); if (!r) return; fmRead(); fmFromReq(m, r); fmForm(); });
   v.querySelectorAll('[data-fty]').forEach(function (b) { b.onclick = function () { fmRead(); m.ty = b.dataset.fty; fmForm(); }; });
+  /* DEC49FIX: แบบบันทึก */
+  if ($('fm_cs')) $('fm_cs').addEventListener('change', function () { fmRead(); fmForm(); });
+  v.querySelectorAll('[data-fcadd]').forEach(function (b) { b.onclick = function () { fmRead(); fcRows(m).push({}); fmForm(); }; });
+  v.querySelectorAll('[data-fcdel]').forEach(function (b) { b.onclick = function () { fmRead(); fcRows(m).splice(+b.dataset.fcdel, 1); fmForm(); }; });
+  v.querySelectorAll('[data-fcconv]').forEach(function (b) { b.onclick = function () { fmRead(); var g = fcText(m); if (g) { m.subj = g.subj; m.body = g.lines.map(function (l) { return l.x; }).join('\n'); } m.cs = 'own'; fmForm(); }; });
+  if ($('fcSum')) v.querySelectorAll('[data-fcr$="|amt"]').forEach(function (el) { el.addEventListener('input', function () { fmRead(); $('fcSum').textContent = t('fc_sum', { amt: bahtD(fcSum(m)) }); }); });
   /* DEC40FIX: แถวประเภทเงิน */
   v.querySelectorAll('[data-fmladd]').forEach(function (b) { b.onclick = function () { fmRead(); fmLines(m).push({ fund: '', chq: '', amt: '' }); fmForm(); var el = $('fml_fund' + (m.lines.length - 1)); if (el) el.focus(); }; });
   v.querySelectorAll('[data-fmldel]').forEach(function (b) { b.onclick = function () { fmRead(); fmLines(m).splice(+b.dataset.fmldel, 1); fmForm(); }; });
@@ -3263,7 +3432,7 @@ function fmForm() {
     fmRead();
     if (chq && !String(m.oldChq || '').trim()) { toast('fm_e_chq'); if ($('fm_oldChq')) $('fm_oldChq').focus(); return; }
     if (m.ty === 'pay2' && (!(fmLinesSum(m) > 0) || fmLines(m).some(function (l) { return !(fmNum(l.amt) > 0); }))) { toast('fm_e_amt'); return; }   /* DEC40FIX */
-    if (m.ty === 'free' && !String(m.subj || '').trim()) { toast('fm_e_subj'); if ($('fm_subj')) $('fm_subj').focus(); return; }
+    if (m.ty === 'free' && (!m.cs || m.cs === 'own') && !String(m.subj || '').trim()) { toast('fm_e_subj');   /* DEC49FIX */ if ($('fm_subj')) $('fm_subj').focus(); return; }
     var now = Date.now(), ed = DOCEDITS['fmemo:' + m.id];
     m.ed = ed && Object.keys(ed).length ? JSON.parse(JSON.stringify(ed)) : {}; m.at = m.at || now; m.by = m.by || S.u.id; m.upd = now; m.subjTxt = fmSubj(m); m.dirty = 1;
     var r = m.ty === 'chqnew' && m.req && m.updReq !== false ? req(m.req) : null, nc = String(m.newChq || '').trim();
@@ -3484,7 +3653,7 @@ function sigLines(label, name, pos) { return [label, DOTS + '...............', '
 function P(text, o) { return Object.assign({ k: 'p', runs: [{ x: text }] }, o || {}); }
 function itemsTbl(r) {
   return { k: 'tbl', w: [0.9, 6.1, 1.6, 1.6, 2.9, 2.9], al: ['c', 'l', 'r', 'c', 'r', 'r'], head: ['ที่', 'รายการ', 'จำนวน', 'หน่วย', 'ราคาต่อหน่วย', 'จำนวนเงิน'],
-    rows: itemsOf(r).map(function (it, i) { return [String(i + 1), it.name, baht(it.qty), it.unit, baht(it.price), baht(it.qty * it.price)]; })
+    rows: subX(itemsOf(r), function (it, i) { return [String(i + 1), it.name, baht(it.qty), it.unit, baht(it.price), baht(it.qty * it.price)]; }, 6, 1, 0)
       .concat([[{ x: 'รวมเป็นเงิน (' + bahtText(r.amount) + ')', cs: 5, b: 1, al: 'c' }, { x: baht(r.amount), b: 1 }]]) };
 }
 function memoTop(code, r, subject) {
@@ -3655,10 +3824,28 @@ function itemsLine(r) { return itemsOf(r).map(function (it, i) { return (i + 1) 
 function supplyName() { return USERS.su.name; }
 /* ===== งานพัสดุ: รายการพัสดุ (ถ่ายรูปใบเสนอราคา/ใบส่งของ) + แบบฟอร์มจริง 5 ใบจากไฟล์ของงานพัสดุ ===== */
 /* หน่วยนับ: ร้านค้าเขียนหน่วยไม่ตรงกัน ระบบแก้เป็นคำไทยที่ถูกต้องให้ (ตารางนี้ให้ผู้ดูแลระบบเพิ่มเองได้) */
-var UNIT_STD = ['ชิ้น', 'อัน', 'กล่อง', 'ชุด', 'รีม', 'แพ็ก', 'กระป๋อง', 'กระปุก', 'ขวด', 'แกลลอน', 'ลิตร', 'มิลลิลิตร', 'กิโลกรัม', 'กรัม', 'เมตร', 'เซนติเมตร', 'ตารางเมตร', 'ม้วน', 'แผ่น', 'คู่', 'โหล', 'หลอด', 'ถุง', 'ซอง', 'ห่อ', 'เล่ม', 'ด้าม', 'แท่ง', 'ใบ', 'ตลับ', 'แผง', 'ลัง', 'เส้น', 'ต้น', 'ตัว', 'เครื่อง', 'หีบ', 'ผืน', 'ก้อน', 'ลูก', 'คัน', 'แฟ้ม', 'หน่วย', 'รายการ'];
+var UNIT_STD = ['ชิ้น', 'อัน', 'กล่อง', 'ชุด', 'รีม', 'แพ็ก', 'กระป๋อง', 'กระปุก', 'ขวด', 'แกลลอน', 'ลิตร', 'มิลลิลิตร', 'กิโลกรัม', 'กรัม', 'เมตร', 'เซนติเมตร', 'ตารางเมตร', 'ม้วน', 'แผ่น', 'คู่', 'โหล', 'หลอด', 'ถุง', 'ซอง', 'ห่อ', 'เล่ม', 'ด้าม', 'แท่ง', 'ใบ', 'ตลับ', 'แผง', 'ลัง', 'เส้น', 'ต้น', 'ตัว', 'เครื่อง', 'หีบ', 'ผืน', 'ก้อน', 'ลูก', 'คัน', 'แฟ้ม', 'หน่วย', 'รายการ', 'งาน', 'ครั้ง', 'คน', 'ป้าย'];
 var UNIT_ALIAS = { pcs: 'ชิ้น', pc: 'ชิ้น', piece: 'ชิ้น', pieces: 'ชิ้น', ea: 'ชิ้น', each: 'ชิ้น', box: 'กล่อง', boxes: 'กล่อง', bx: 'กล่อง', set: 'ชุด', sets: 'ชุด', ream: 'รีม', reams: 'รีม', rm: 'รีม', pack: 'แพ็ก', packs: 'แพ็ก', pk: 'แพ็ก', pkt: 'แพ็ก', 'แพค': 'แพ็ก', 'แพ็ค': 'แพ็ก', 'แพ๊ค': 'แพ็ก', 'แพ้ค': 'แพ็ก', can: 'กระป๋อง', cans: 'กระป๋อง', 'กระปอง': 'กระป๋อง', 'กระป้อง': 'กระป๋อง', bottle: 'ขวด', btl: 'ขวด', bt: 'ขวด', gal: 'แกลลอน', gallon: 'แกลลอน', 'แกลอน': 'แกลลอน', 'แกลลอ': 'แกลลอน', 'กล่อน': 'กล่อง', l: 'ลิตร', lt: 'ลิตร', ltr: 'ลิตร', liter: 'ลิตร', litre: 'ลิตร', ml: 'มิลลิลิตร', 'มล': 'มิลลิลิตร', kg: 'กิโลกรัม', kgs: 'กิโลกรัม', 'กก': 'กิโลกรัม', 'กิโล': 'กิโลกรัม', g: 'กรัม', gm: 'กรัม', m: 'เมตร', mtr: 'เมตร', 'ม': 'เมตร', cm: 'เซนติเมตร', 'ซม': 'เซนติเมตร', roll: 'ม้วน', rl: 'ม้วน', sheet: 'แผ่น', sh: 'แผ่น', pair: 'คู่', pr: 'คู่', dozen: 'โหล', doz: 'โหล', tube: 'หลอด', bag: 'ถุง', book: 'เล่ม', pad: 'เล่ม', unit: 'หน่วย', item: 'รายการ', items: 'รายการ' };
 var UNIT_HINT = [[/น้ำยา|แอลกอฮอล์|เจล|แชมพู|น้ำดื่ม/, 'ขวด'], [/กระดาษ.*(a4|a3|f4|ถ่ายเอกสาร)/i, 'รีม'], [/ปากกา|ดินสอ|แปรง/, 'ด้าม'], [/สมุด|หนังสือ/, 'เล่ม'], [/แฟ้ม/, 'แฟ้ม'], [/หลอดไฟ/, 'หลอด'], [/ผ้า/, 'ผืน'], [/สี(อะคริลิค|น้ำมัน|ย้อม)/, 'กระป๋อง']];
 /* { u: คำที่ถูกต้อง, changed: แก้จากที่ร้านเขียน, ok: เป็นหน่วยที่รู้จัก } */
+/* DEC48FIX: เดาหน่วยจากชื่อรายการ — ใช้เติมให้ก่อนเมื่อช่องหน่วยว่าง */
+var UNIT_GUESS = [[/^(ค่า)?(จ้าง|ซ่อม|ปรับปรุง|ติดตั้ง|รื้อ|ทาสี|บริการ|ล้าง|ตรวจเช็ค|ตรวจสภาพ|เปลี่ยนถ่าย|ขนย้าย|ออกแบบ|จัดทำ|พิมพ์|เช่า)/, 'งาน'],
+  [/น้ำมันเชื้อเพลิง|ดีเซล|แก๊สโซฮอล์|เบนซิน|E20|E85/i, 'ลิตร'], [/หมึก|โทนเนอร์|toner/i, 'ตลับ'], [/โต๊ะ|เก้าอี้|ตู้|เสื้อ|ชั้นวาง/, 'ตัว'],
+  [/เครื่อง(พิมพ์|ปรับอากาศ|คอมพิวเตอร์|ถ่าย|เสียง|ฉาย|ขยาย|ตัด)|คอมพิวเตอร์|โน้ตบุ๊ก|โน๊ตบุ๊ก|โปรเจคเตอร์|โปรเจ็กเตอร์|พัดลม|ไมโครโฟน|ลำโพง/, 'เครื่อง'],
+  [/ถ่าน|แบตเตอรี่/, 'ก้อน'], [/เทป|สายไฟ|ริบบิ้น|พลาสติกห่อ/, 'ม้วน'], [/ป้ายไวนิล|ไวนิล|โปสเตอร์|สติกเกอร์|ฟิวเจอร์บอร์ด|กระดาษ(การ์ด|โฟโต้|ปก|สี|โปสเตอร์)/, 'แผ่น'],
+  [/ปูน|ทราย|หิน/, 'ถุง'], [/สีทา|สีน้ำพลาสติก|สีรองพื้น|สีน้ำมัน/, 'แกลลอน'], [/ยางรถ|ยางนอก|ยางใน/, 'เส้น'], [/อาหาร|เครื่องดื่ม|น้ำดื่ม|กาแฟ/, 'ชุด'],
+  [/กาว/, 'หลอด'], [/ซองจดหมาย|ซองเอกสาร/, 'ซอง'], [/รถ(ตู้|บัส|โดยสาร)/, 'คัน'], [/^ค่า(ตอบแทน)?วิทยากร/, 'คน'], [/ของชำร่วย|ของที่ระลึก|ของรางวัล/, 'ชิ้น']];
+function unitGuess(name, hire) {
+  name = String(name || '').trim(); if (!name) return '';
+  for (var i = 0; i < UNIT_GUESS.length; i++) if (UNIT_GUESS[i][0].test(name)) return UNIT_GUESS[i][1];
+  var h = unitFix('', name); if (h.hint && h.u) return h.u;
+  return hire ? 'งาน' : 'ชิ้น';
+}
+function unitSel(it, i) {   /* ช่องเลือกหน่วย: หน่วยมาตรฐาน + "อื่น ๆ (พิมพ์เอง)" */
+  var u = String(it.unit || ''), L = UNIT_STD.slice(); if (u && u !== 'ไม่ใส่หน่วย' && L.indexOf(u) < 0) L.unshift(u);
+  return '<select data-sp="unit" data-i="' + i + '" aria-label="หน่วยนับ"' + (it.uAuto || (it.q && it.q.unit) ? ' class="aifill"' : '') + '><option value="ไม่ใส่หน่วย"' + (u === 'ไม่ใส่หน่วย' ? ' selected' : '') + '>' + esc(t('u_none')) + '</option>' +
+    L.map(function (x) { return '<option value="' + esc(x) + '"' + (x === u ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '<option value="__other">' + esc(t('u_other')) + '</option></select>';
+}
 function unitFix(raw, name) {
   var s0 = String(raw == null ? '' : raw).trim(), key = s0.toLowerCase().replace(/\./g, '').replace(/\s+/g, '');
   if (!s0) { for (var i = 0; i < UNIT_HINT.length; i++) if (UNIT_HINT[i][0].test(name || '')) return { u: UNIT_HINT[i][1], changed: false, ok: false, hint: true }; return { u: '', changed: false, ok: false }; }
@@ -3680,16 +3867,16 @@ function normItem(it) {
   if (!it || Number(it.qty) !== 1 || (it.unit && it.src !== 'seed')) return it;
   var x = qtySplit(it.name, (Number(it.qty) || 0) * (Number(it.price) || 0)); return x ? Object.assign({}, it, x) : it;
 }
-function itemsOf(r) { if (r.qform && qOkLines(r.qform).length && Math.abs(qTotal(r.qform) - Number(r.amount)) < 0.01) return qOkLines(r.qform).map(function (l) { var q = qNum(l.q), p = qNum(l.p); return q > 0 && p > 0 ? { name: String(l.n).trim(), qty: q, unit: String(l.u || '').trim(), price: p } : { name: String(l.n).trim(), qty: 1, unit: String(l.u || '').trim(), price: qAmt(l) }; });
+function itemsOf(r) { if (r.qform && qOkLines(r.qform).length && Math.abs(qTotal(r.qform) - Number(r.amount)) < 0.01) return qOkLines(r.qform).map(function (l) { var q = qNum(l.q), p = qNum(l.p); return q > 0 && p > 0 ? { name: String(l.n).trim(), qty: q, unit: String(l.u || '').trim(), price: p, sub: l.s || '' } : { name: String(l.n).trim(), qty: 1, unit: String(l.u || '').trim(), price: qAmt(l), sub: l.s || '' }; });
   var its = (r.items || []).map(normItem); if (r.itemSel && r.itemSel.length && String(r.title || '').trim()) { var tot = its.reduce(function (s, it) { return s + (Number(it.qty) || 0) * (Number(it.price) || 0); }, 0) || r.amount; return [{ name: String(r.title).trim(), qty: 1, unit: '', price: Math.round(tot * 100) / 100 }]; } return its; }
 function isoOf(ts) { var d = new Date(ts); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 function sdh(ts) { return ts ? new Date(ts).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' }) : '........./........./.........'; }
 function sdl(ts) { return ts ? dlong(ts) : '........./................./..........'; }
 function r2(x) { return Math.round((Number(x) || 0) * 100) / 100; }
 function sup(r) {
-  if (r.sup && !r.sup.reseed && r.itemSel && r.itemSel.length && (r.sup.items || []).every(function (x) { return x.src === 'seed'; })) { r.sup.items = itemsOf(r).map(function (it) { return { name: it.name, qty: it.qty, unit: unitFix(it.unit, it.name).u, price: it.price, src: 'seed', tot: r2(it.qty * it.price) }; }); r.sup.reseed = 1; }
+  if (r.sup && !r.sup.reseed && r.itemSel && r.itemSel.length && (r.sup.items || []).every(function (x) { return x.src === 'seed'; })) { r.sup.items = itemsOf(r).map(function (it) { return { name: it.name, qty: it.qty, unit: unitFix(it.unit, it.name).u, price: it.price, src: 'seed', tot: r2(it.qty * it.price), sub: it.sub || '' }; }); r.sup.reseed = 1; }
   if (!r.sup) {
-    var seed = itemsOf(r).map(function (it) { return { name: it.name, qty: it.qty, unit: unitFix(it.unit, it.name).u, price: it.price, src: 'seed', tot: r2(it.qty * it.price) }; });
+    var seed = itemsOf(r).map(function (it) { return { name: it.name, qty: it.qty, unit: unitFix(it.unit, it.name).u, price: it.price, src: 'seed', tot: r2(it.qty * it.price), sub: it.sub || '' }; });
     r.sup = { vendor: r.vendor || '', dn: '', dnDate: '', po: '', no: '', days: 3, d: { buy: '', order: '', insp: '', pay: '' }, items: seed, q: {}, photos: 0 };
   }
   return r.sup;
@@ -3730,9 +3917,9 @@ function normSeedItem(it) {
 function supItemView(it) { if (!it || it.src !== 'seed' || it.norm) return it; var c = Object.assign({}, it); normSeedItem(c); return c; }
 function supLines(r) {
   var s = sup(r), L = s.items.map(supItemView).filter(function (x) { return String(x.name).trim() && Number(x.qty) > 0; });
-  if (!L.length && r.items && r.items.length) L = itemsOf(r).map(function (it) { return { name: it.name, qty: it.qty, unit: unitFix(it.unit, it.name).u || 'รายการ', price: it.price }; });
+  if (!L.length && r.items && r.items.length) L = itemsOf(r).map(function (it) { return { name: it.name, qty: it.qty, unit: unitFix(it.unit, it.name).u || 'รายการ', price: it.price, sub: it.sub || '' }; });
   if (!L.length) L = [{ name: supWhat(r) || r.title, qty: 1, unit: 'รายการ', price: r.actual || r.amount }];
-  return L.map(function (x) { return { name: String(x.name).trim(), qty: Number(x.qty), unit: x.unit === 'ไม่ใส่หน่วย' || x.unit === '-' ? '' : (x.unit || ''), price: Number(x.price), amt: r2(Number(x.qty) * Number(x.price)) }; });
+  return L.map(function (x) { return { name: String(x.name).trim(), qty: Number(x.qty), unit: x.unit === 'ไม่ใส่หน่วย' || x.unit === '-' ? '' : (x.unit || ''), price: Number(x.price), amt: r2(Number(x.qty) * Number(x.price)), sub: x.sub || '' }; });
 }
 function supTotal(r) { return r2(supLines(r).reduce(function (s, x) { return s + x.amt; }, 0)); }
 function supVat(r) { var t0 = supTotal(r); if (!r.vat) return { pre: t0, vat: 0, tot: t0 }; var pre = r2(t0 / 1.07); return { pre: pre, vat: r2(t0 - pre), tot: t0 }; }
@@ -3772,6 +3959,7 @@ function supCheck(r) {
   return '';
 }
 function supRowNote(it, i) {
+  if (it.uAuto) return '<span style="color:var(--wait)">' + T('u_auto') + '</span>';   /* DEC48FIX */
   if (it.unitFrom && !it.keep) return 'แก้หน่วยจาก “' + esc(it.unitFrom) + '” เป็น “' + esc(it.unit) + '” ตามหลักภาษาไทย · <button type="button" class="link" data-spa="undo" data-i="' + i + '">ใช้ตามเดิม</button>';
   if (it.q && it.q.unit) return '<span style="color:var(--wait)">หน่วยนี้ระบบไม่รู้จัก กรุณาตรวจว่าสะกดถูกต้อง</span>';
   return '';
@@ -3786,18 +3974,19 @@ function supSumHtml(r) {
 function supPanel(r) {
   var s = sup(r), q = function (o, k) { return o.q && o.q[k] ? ' aifill' : ''; }, dl = '<datalist id="spUnits"><option value="ไม่ใส่หน่วย">' + UNIT_STD.map(function (u) { return '<option value="' + u + '">'; }).join('') + '</datalist>';
   s.items.forEach(normSeedItem);
+  s.items.forEach(function (it) { if (!String(it.unit || '').trim() && String(it.name || '').trim()) { it.unit = unitGuess(it.name, supIsHire(r)); it.uAuto = 1; } });   /* DEC48FIX */
   var rows = s.items.map(function (it, i) {
     return '<div class="spi"><div class="c12"><input data-sp="name" data-i="' + i + '" class="' + q(it, 'name').trim() + '" value="' + esc(it.name) + '" placeholder="ชื่อรายการ" aria-label="ชื่อรายการ ' + (i + 1) + '"></div>' +
       '<div class="c3"><input data-sp="qty" data-i="' + i + '" type="number" min="0" step="any" class="' + q(it, 'qty').trim() + '" value="' + esc(it.qty) + '" placeholder="จำนวน" aria-label="จำนวน"></div>' +
-      '<div class="c3"><input data-sp="unit" data-i="' + i + '" list="spUnits" class="' + q(it, 'unit').trim() + '" value="' + esc(it.unit) + '" placeholder="หน่วย" aria-label="หน่วยนับ"></div>' +
+      '<div class="c3">' + (it.uFree ? '<input data-sp="unit" data-i="' + i + '" list="spUnits" class="' + q(it, 'unit').trim() + '" value="' + esc(it.unit) + '" placeholder="หน่วย" aria-label="หน่วยนับ">' : unitSel(it, i)) + '</div>' +   /* DEC48FIX */
       '<div class="c3"><input data-sp="price" data-i="' + i + '" type="number" min="0" step="0.01" class="' + q(it, 'price').trim() + '" value="' + esc(it.price) + '" placeholder="ราคาต่อหน่วย" aria-label="ราคาต่อหน่วย"></div>' +
       '<div class="c3 sptot" data-rt="' + i + '">' + bahtD((Number(it.qty) || 0) * (Number(it.price) || 0)) + '</div>' +
-      '<div class="c12 small muted spnote"><span id="spfx' + i + '">' + supRowNote(it, i) + '</span> <button type="button" class="sm danger" data-spa="del" data-i="' + i + '" style="float:right">ลบรายการ</button></div></div>';
+      ((it.sub || it.subOn) ? '<div class="c12"><label for="spSub' + i + '" class="small" style="font-weight:600">' + T('sub_lab') + '</label><textarea id="spSub' + i + '" data-sp="sub" data-i="' + i + '" rows="' + Math.max(2, subsOf(it).length + 1) + '" placeholder="' + esc(t('sub_ph')) + '">' + esc(it.sub || '') + '</textarea></div>' : '') +   /* DEC45FIX */
+      '<div class="c12 small muted spnote"><span id="spfx' + i + '">' + supRowNote(it, i) + '</span>' + (it.sub || it.subOn ? '' : ' <button type="button" class="sm" data-spa="sub" data-i="' + i + '">' + T('sub_add') + '</button>') + ' <button type="button" class="sm danger" data-spa="del" data-i="' + i + '" style="float:right">ลบรายการ</button></div></div>';
   }).join('');
   var inp = function (id, lab, v, att, w, extra) { return '<div style="min-width:0;flex:' + (w || '1 1 200px') + '"><label for="' + id + '">' + lab + '</label><input id="' + id + '" data-sp="' + att + '" value="' + esc(v || '') + '"' + (extra || '') + '></div>'; };
   var dt = function (id, lab, k) { return '<div style="min-width:0"><label for="' + id + '">' + lab + '</label><input id="' + id + '" type="date" data-sp="d_' + k + '" value="' + esc(s.d[k]) + '"></div>'; };
-  return '<div class="note" style="margin:0 0 10px">ครูส่งชุดมาเป็นกระดาษ งานพัสดุถ่ายรูปใบเสนอราคาหรือใบส่งของเข้าระบบ ระบบอ่านรายการให้ ตรวจแก้ช่องสีเหลืองแล้วกดบันทึก เอกสารพัสดุ ' + (supIsHire(r) ? 'ชุดจัดจ้าง 4 ใบ' : 'ชุดจัดซื้อ 5 ใบ') + ' (ยอดเกิน 5,000 บาทเพิ่มใบสั่ง' + (supIsHire(r) ? 'จ้าง' : 'ซื้อ') + ') จะเติมให้ครบ</div>' +
-    '<label for="spPh">ถ่ายรูปใบเสนอราคา / ใบส่งของ (ถ่ายหลายใบได้ ระบบต่อรายการให้)</label><input id="spPh" type="file" accept="image/*" multiple><div class="small muted" id="spState" style="margin:4px 0 8px">' + (s.photos ? 'อ่านจากภาพแล้ว ' + s.photos + ' ภาพ · ตรวจแก้ช่องสีเหลืองก่อนบันทึก' : 'ไม่สะดวกถ่ายรูป พิมพ์รายการเองก็ได้') + '</div>' +
+  return '<div class="note" style="margin:0 0 10px">' + T('sp_note2') + ' เอกสารพัสดุ ' + (supIsHire(r) ? 'ชุดจัดจ้าง 4 ใบ' : 'ชุดจัดซื้อ 5 ใบ') + ' (ยอดเกิน 5,000 บาทเพิ่มใบสั่ง' + (supIsHire(r) ? 'จ้าง' : 'ซื้อ') + ') จะเติมให้ครบ</div>' +   /* DEC45FIX: เลิกปุ่มถ่ายรูปให้ระบบอ่าน (เดิมเป็นข้อมูลสาธิต ไม่ได้อ่านภาพจริง) */
     '<div class="row" style="gap:12px;flex-wrap:wrap">' + inp('spVendor', 'ชื่อผู้ขาย', s.vendor, 'vendor', '2 1 260px', (s.q.vendor ? ' class="aifill"' : '') + ' list="vdList" autocomplete="off"') + '<datalist id="vdList">' + Object.keys(VENDORS).sort().map(function (k) { return '<option value="' + esc(k) + '">'; }).join('') + '</datalist>' + (supIsHire(r) ? '' : inp('spDn', 'เลขที่ใบส่งของ (หนังสือส่งมอบ)', s.dn, 'dn', '1 1 160px', s.q.dn ? ' class="aifill"' : '') +
     '<div style="min-width:0;flex:1 1 150px"><label for="spDnDate">วันที่ใบส่งของ</label><input id="spDnDate" type="date" data-sp="dnDate" value="' + esc(s.dnDate) + '"' + (s.q.dnDate ? ' class="aifill"' : '') + '></div>') + '</div>' +
     (supIsHire(r) ? '<div class="small muted" style="margin:-4px 0 6px">วันที่ในใบส่งมอบงานมาจากที่เจ้าของโครงการกรอกไว้' + (r.handDate ? ' · ' + esc(sdl(handTs(r))) : ' · ยังไม่ได้กรอก (จะเป็นเส้นประให้เขียนมือ)') + '</div>' : '') +
@@ -3837,7 +4026,8 @@ document.addEventListener('input', function (e) {
   var r = S.open && req(S.open); if (!r) return; var s = sup(r), i = el.dataset.i;
   if (i != null && i !== '') {
     var it = s.items[+i]; if (!it) return;
-    if (f === 'name' || f === 'qty' || f === 'price' || f === 'unit') it[f] = el.value;
+    if (f === 'name' || f === 'qty' || f === 'price' || f === 'unit' || f === 'sub') it[f] = el.value; if (f === 'sub') return;   /* DEC45FIX */
+    if (f === 'name' && (it.uAuto || !String(it.unit || '').trim()) && !it.uFree) { it.unit = unitGuess(it.name, supIsHire(r)); it.uAuto = 1; var us = document.querySelector('select[data-sp="unit"][data-i="' + i + '"]'); if (us) { if (![].some.call(us.options, function (o) { return o.value === it.unit; })) { var op = document.createElement('option'); op.value = op.textContent = it.unit; us.insertBefore(op, us.options[1]); } us.value = it.unit; us.classList.add('aifill'); } var nt0 = $('spfx' + i); if (nt0) nt0.innerHTML = supRowNote(it, i); }   /* DEC48FIX */
     if (f === 'price') it.pEdit = 1;
     if (f === 'qty' && it.src === 'seed' && it.tot > 0 && !it.pEdit && Number(el.value) > 0) { it.price = r2(it.tot / Number(el.value)); var pi0 = document.querySelector('[data-sp="price"][data-i="' + i + '"]'); if (pi0) pi0.value = it.price; }
     if (it.q && it.q[f]) { delete it.q[f]; el.classList.remove('aifill'); }
@@ -3858,6 +4048,7 @@ document.addEventListener('change', function (e) {
   }
   if (el.dataset && el.dataset.sp === 'unit') {
     var s = sup(r), it = s.items[+el.dataset.i]; if (!it) return;
+    delete it.uAuto; if (el.value === '__other') { it.uFree = 1; it.unit = ''; render(); var ip = document.querySelector('input[data-sp="unit"][data-i="' + el.dataset.i + '"]'); if (ip) ip.focus(); return; }   /* DEC48FIX */
     var fx = unitFix(el.value, it.name); it.keep = false;
     if (fx.hint) { it.unit = fx.u; it.unitFrom = ''; it.q = it.q || {}; it.q.unit = 1; el.value = fx.u; el.classList.add('aifill'); var n0 = $('spfx' + el.dataset.i); if (n0) n0.innerHTML = 'ระบบแนะนำหน่วย “' + esc(fx.u) + '” ตามชนิดสิ่งของ กรุณาตรวจ'; return; }
     if (fx.ok || !String(el.value).trim()) { it.unitFrom = fx.changed ? el.value.trim() : ''; it.unit = fx.u; if (it.q) delete it.q.unit; el.classList.remove('aifill'); }
@@ -3878,6 +4069,7 @@ document.addEventListener('click', function (e) {
   if (b.dataset.spa === 'claim') { claimSup(r, b.dataset.w); render(); return; }
   if (b.dataset.spa === 'add') { s.items.push({ name: '', qty: '', unit: '', price: '', q: {} }); render(); return; }
   if (b.dataset.spa === 'del') { s.items.splice(i, 1); render(); return; }
+  if (b.dataset.spa === 'sub') { if (s.items[i]) s.items[i].subOn = 1; render(); var ta = $('spSub' + i); if (ta) ta.focus(); return; }   /* DEC45FIX */
   if (b.dataset.spa === 'undo') { var it = s.items[i]; if (it) { it.unit = it.unitFrom; it.keep = true; var inp = document.querySelector('[data-sp="unit"][data-i="' + i + '"]'); if (inp) inp.value = it.unit; var nt = $('spfx' + i); if (nt) nt.innerHTML = ''; } }
 });
 
@@ -3896,6 +4088,19 @@ function mB(c) { return Object.assign({}, c, { x: c.x === '' ? '' : BL(c.x) }); 
 function moneyB(v) { return moneyCellsDoc(v).map(mB); }
 function supNoB(r) { return sup(r).no ? BL(supNo(r)) : supNo(r); }
 function supPoB(r) { return sup(r).po && supNeedPo(r) ? BL(supPoTxt(r)) : supPoTxt(r); }
+/* DEC45FIX: รายการย่อย — เก็บเป็นข้อความหลายบรรทัด (it.sub / qform l.s) แสดงเป็นแถว "- …" ใต้รายการหลัก ไม่มีลำดับ จำนวน ราคา */
+function subsOf(x) { var v = x ? (x.sub != null && x.sub !== '' ? x.sub : x.s) : ''; return String(v || '').split(/\r?\n/).map(function (z) { return z.replace(/^\s*[-–•·*]\s*/, '').trim(); }).filter(Boolean); }
+function subX(L, mk, n, nc, bl) {   /* รายการย่อยอยู่ในช่องรายการของแถวเดียวกัน (ไม่มีเส้นคั่น) ช่องอื่นชิดบน */
+  return L.map(function (x, i) {
+    var row = mk(x, i), zs = subsOf(x); if (!zs.length) return row;
+    var c0 = row[nc], obj = c0 && typeof c0 === 'object', x0 = obj ? c0.x : c0;
+    var cell = { ps: [{ x: x0 }].concat(zs.map(function (z) { return { x: bl ? BL('- ' + z) : '- ' + z, left: 0.65, ind: -0.3 }; })) };
+    if (obj) { Object.keys(c0).forEach(function (k) { if (k !== 'x') cell[k] = c0[k]; }); }
+    row = row.slice(); row[nc] = cell; return row;
+  });
+}
+var SUB_WORDS = ['เสียหาย', 'ชำรุด', 'ตร.ม.', 'ตร.ซม.', 'ซม.', 'มม.', 'ไวร์เมช', 'อะลูมิเนียม', 'กระเบื้อง', 'โครงสร้าง', 'สำเร็จรูป'];   /* DEC45FIX: คำในรายการย่อยที่ไม่ควรตัดกลางคำ */
+function subN(L) { return (L || []).reduce(function (s, x) { var z = subsOf(x); return s + z.length + z.filter(function (t) { return t.length > 28; }).length; }, 0); }
 function padRows(rows, n, nc) { while (rows.length < n) { var z = []; for (var i = 0; i < nc; i++) z.push(i === 0 ? ' ' : ''); rows.push(z); } return rows; }
 var PADN = { detail: 16, insp: 22, issue: 14, hand: 5 };
 function handTs(r) { return r.handDate ? new Date(r.handDate + 'T00:00:00').getTime() : 0; }
@@ -3926,8 +4131,8 @@ function ofBuyRpt(r) {
       NP('งานจัดซื้อพัสดุ จำนวน ' + BL(String(L.length)) + ' รายการ ' + BL(supGrp(r).replace('กลุ่มบริหาร', 'กลุ่ม/งาน ')), { al: 'c' }), NP(t('school_name'), { al: 'c' })];
   var hd = [[hC('ลำดับที่', { rs: 2 }), hC('รายละเอียดของพัสดุที่จะขอ' + A, { rs: 2 }), hC('จำนวน/หน่วย', { rs: 2 }), hC('☐ ราคามาตรฐาน\n☑ ราคาที่ได้มาจาก\nการสืบจากท้องตลาด', { rs: 2, cs: 2, al: 'l', b: 0 }), hC('จำนวนและวงเงินที่ขอ' + A + 'ครั้งนี้', { cs: 4 })],
     [hC('หน่วยละ', { cs: 2 }), hC('จำนวนเงิน', { cs: 2 })]];
-  var dr = L.map(function (x, i) { return [{ x: String(i + 1), al: 'c' }, { x: BL(x.name), al: 'l' }, { x: BL(String(x.qty + ' ' + x.unit).trim()), al: 'c' }].concat(moneyB(x.price), moneyB(x.price), moneyB(x.amt)); });
-  padRows(dr, PADN.detail - (r.vat ? 2 : 0), 9);
+  var dr = subX(L, function (x, i) { return [{ x: String(i + 1), al: 'c' }, { x: BL(x.name), al: 'l' }, { x: BL(String(x.qty + ' ' + x.unit).trim()), al: 'c' }].concat(moneyB(x.price), moneyB(x.price), moneyB(x.amt)); }, 9, 1, 1);   /* DEC45FIX */
+  padRows(dr, PADN.detail - (r.vat ? 2 : 0) - subN(L), 9);
   if (r.vat) dr.push([{ x: 'มูลค่าสินค้า', cs: 7, al: 'r' }].concat(moneyB(V.pre)), [{ x: 'ภาษีมูลค่าเพิ่ม', cs: 7, al: 'r' }].concat(moneyB(V.vat)));
   dr.push([{ x: 'รวมเป็นเงินทั้งสิ้น    ( ' + BL(bahtText(tot)) + ' )', cs: 7, al: 'l', b: 1 }].concat(moneyB(tot).map(function (c) { return Object.assign({ b: 1 }, c); })));
   p2.push({ k: 'tbl', sp: 6, w: [1.2, 4.4, 2.0, 2.9, 1.0, 1.3, 1.0, 1.7, 1.0], rows: hd.concat(dr) },
@@ -3957,8 +4162,8 @@ function ofPo(r) {
     'ผู้ขาย  ' + vn + '\nที่อยู่  ' + dB(addr, 34) + '\nเลขประจำตัวผู้เสียภาษี  ' + dB(tax, 24) + '\nเลขที่บัญชีเงินฝากธนาคาร  ' + dB(s.vAcct, 24) + '\nชื่อบัญชี  ' + dB(s.vAcctName, 30) + '\nธนาคาร  ' + dB(s.vBank, 14) + '  สาขา  ' + dB(s.vBranch, 14),
     'ใบสั่ง' + A + 'เลขที่  ' + dB(s.po, 12) + '\nวันที่  ' + D + '\n' + t('school_name') + '\nที่อยู่ 94 แขวงบางพรม เขตตลิ่งชัน กรุงเทพฯ\nโทรศัพท์ 02-418-2911']] });
   p1.push(NP('ตามที่ ' + vn + ' ได้เสนอราคา ตามใบเสนอราคาเลขที่ ' + dB(s.qNo, 20) + ' ลงวันที่ ' + (s.qDate ? BL(dlong(new Date(s.qDate + 'T00:00:00').getTime())) : '..........................') + ' ไว้ต่อ' + t('school_name') + ' ซึ่งได้รับราคาและตกลง' + A + ' ตามรายการดังต่อไปนี้', { ind: 36, j: 1, sp: 4 }));
-  var rows = L.map(function (x, i) { return [String(i + 1), BL(x.name), BL(String(x.qty)), BL(x.unit), BL(bahtD(x.price)), BL(bahtD(x.amt))]; });
-  while (rows.length < 8) rows.push(['\u00A0', '', '', '', '', '']);
+  var rows = subX(L, function (x, i) { return [String(i + 1), BL(x.name), BL(String(x.qty)), BL(x.unit), BL(bahtD(x.price)), BL(bahtD(x.amt))]; }, 6, 1, 1);
+  while (rows.length < 8 - subN(L)) rows.push(['\u00A0', '', '', '', '', '']);   /* DEC45FIX */
   rows.push([{ x: '', cs: 4, al: 'c' }, { x: 'รวมเป็นเงิน', al: 'r' }, { x: BL(bahtD(V.pre)), al: 'r' }]);
   if (h) rows.push([{ x: '', cs: 4, al: 'c' }, { x: 'ส่วนลด', al: 'r' }, { x: '-', al: 'r' }]);
   rows.push([{ x: '', cs: 4, al: 'c' }, { x: 'ภาษีมูลค่าเพิ่ม', al: 'r' }, { x: r.vat ? BL(bahtD(V.vat)) : '-', al: 'r' }]);
@@ -3990,16 +4195,16 @@ function ofInspRpt(r) {
   if (h) return { v: 'sup', ln: 18.5, name: '4_ใบตรวจรับพัสดุจ้าง_' + r.id + '_' + r.title, st: 'ngp', pages: [p1] };
   var p2 = [NP([{ x: 'รายการพัสดุที่ตรวจรับ', b: 1, sz: 20 }], { al: 'c' }), NP(t('school_name'), { al: 'c' }), NP('เลขที่ชุด ' + supNoB(r)), NP('วันที่ ' + D, { al: 'r' })];
   var hdr = [[hC('ลำดับที่', { rs: 2 }), hC('รายการ', { rs: 2 }), hC('จำนวน', { rs: 2 }), hC('หน่วย', { rs: 2 }), hC('หน่วยละ', { cs: 2 }), hC('จำนวนเงิน', { cs: 2 })], [hC('บาท'), hC('สต.'), hC('บาท'), hC('สต.')]];
-  var dr = L.map(function (x, i) { return [{ x: String(i + 1), al: 'c' }, { x: BL(x.name), al: 'l' }, { x: BL(String(x.qty)), al: 'c' }, { x: BL(x.unit), al: 'c' }].concat(moneyB(x.price), moneyB(x.amt)); });
-  padRows(dr, PADN.insp - (r.vat ? 2 : 0), 8);
+  var dr = subX(L, function (x, i) { return [{ x: String(i + 1), al: 'c' }, { x: BL(x.name), al: 'l' }, { x: BL(String(x.qty)), al: 'c' }, { x: BL(x.unit), al: 'c' }].concat(moneyB(x.price), moneyB(x.amt)); }, 8, 1, 1);   /* DEC45FIX */
+  padRows(dr, PADN.insp - (r.vat ? 2 : 0) - subN(L), 8);
   if (r.vat) dr.push([{ x: 'มูลค่าสินค้า', cs: 6, al: 'r' }].concat(moneyB(V.pre)), [{ x: 'ภาษีมูลค่าเพิ่ม', cs: 6, al: 'r' }].concat(moneyB(V.vat)));
   dr.push([{ x: 'รวมเป็นเงินทั้งสิ้น    ( ' + BL(bahtText(tot)) + ' )', cs: 6, al: 'l', b: 1 }].concat(moneyB(tot).map(function (c) { return Object.assign({ b: 1 }, c); })));
   p2.push({ k: 'tbl', sp: 6, w: [1.6, 5.4, 1.6, 1.8, 1.6, 1.0, 2.4, 1.1], rows: hdr.concat(dr) });
   return { v: 'sup', ln: 18.5, name: (supTotal(r) > 5000 ? '4_' : '3_') + 'ใบตรวจรับพัสดุ_' + r.id + '_' + r.title, st: 'ngp', pages: [p1, p2] };
 }
 function ofIssue(r) {
-  var L = supLines(r), ts = supTs(r, 'insp'), o = USERS[r.owner], rows = L.map(function (x, i) { return [String(i + 1), BL(x.name), BL(String(x.qty)), BL(x.unit)]; });
-  padRows(rows, PADN.issue, 4);
+  var L = supLines(r), ts = supTs(r, 'insp'), o = USERS[r.owner], rows = subX(L, function (x, i) { return [String(i + 1), BL(x.name), BL(String(x.qty)), BL(x.unit)]; }, 4, 1, 1);   /* DEC45FIX */
+  padRows(rows, PADN.issue - subN(L), 4);
   var p1 = [{ k: 'code', x: '', plain: 1 }, NP([{ x: 'ใบเบิก', b: 1, sz: 20 }], { al: 'c' }),
     { k: 'tbl', nb: 1, w: [8.25, 8.25], al: ['l', 'r'], rows: [['เลขที่ ' + supNoB(r), t('school_name') + ' สพม. กท 1']] }, NP('วันที่ ' + sdlB(ts)),
     NP('ข้าพเจ้าขอเบิกสิ่งของต่อไปนี้เพื่อ' + BL(supPurp(r)), { sp: 3 }),
@@ -4031,8 +4236,8 @@ function ofHandover(r) {
     NP('วันที่ ' + (hd ? BL(dlong(hd)) : '..............................................................'), { al: 'r', sp: 16 }),
     { k: 'tbl', nb: 1, sp: 14, w: [1.7, 14.8], al: ['l', 'l'], rows: [['เรื่อง', 'ส่งมอบงาน' + BL(what)], ['เรียน', 'ผู้อำนวยการ' + t('school_name')], ['ที่อยู่', '94 ถนนบางพรม แขวงบางพรม เขตตลิ่งชัน กรุงเทพมหานคร 10170']] },
     NP('ข้าพเจ้า' + dB(vn, 24) + ' ที่อยู่ ' + dB(addr, 30) + ' เลขประจำตัวผู้เสียภาษี ' + dB(tax, 16), { ind: 36, j: 1, sp: 10 }), NP('โทร. ' + dB(tel, 16))];
-  var rows = L.map(function (x, i) { return [String(i + 1), BL(x.name), BL(String(x.qty)), BL(x.unit), BL(bahtD(x.price)), BL(bahtD(x.amt))]; });
-  padRows(rows, PADN.hand, 6);
+  var rows = subX(L, function (x, i) { return [String(i + 1), BL(x.name), BL(String(x.qty)), BL(x.unit), BL(bahtD(x.price)), BL(bahtD(x.amt))]; }, 6, 1, 1);
+  padRows(rows, PADN.hand - subN(L), 6);
   rows.push([{ x: '( ' + BL(bahtText(tot)) + ' )', cs: 4, al: 'c' }, { x: 'รวมเป็นเงิน', al: 'r' }, { x: BL(bahtD(tot)), al: 'r', b: 1 }]);
   p1.push({ k: 'tbl', sp: 8, w: [1.4, 6.8, 1.7, 1.7, 2.5, 2.4], al: ['c', 'l', 'c', 'c', 'r', 'r'], head: ['ลำดับ', 'รายการ', 'จำนวน', 'หน่วย', 'ราคาต่อหน่วย', 'รวมเป็นเงิน (บาท)'], rows: rows });
   p1.push(NP('ลงชื่อ ................................................ ผู้รับจ้าง', { al: 'c', sp: 30 }), NP('( ' + (vn || '................................................') + ' )', { al: 'c' }),
@@ -4418,8 +4623,11 @@ function pgAttGrid(r) {
   var rows = [row([{ x0: 0, x1: cEnd, x: 'รายละเอียดแนบท้ายบันทึกข้อความ', b: 1, al: 'c', sz: 16 }], h * 1.2),
     row([{ x0: 0, x1: cH, x: 'รายการ ' + pgSubject(r).replace(/^ขออนุมัติ/, ''), al: 'c' }]),
     row([{ x0: cA, x1: cB, x: 'ลำดับที่', b: 1, al: 'c', bx: 1 }, { x0: cB, x1: cF, x: 'รายการ', b: 1, al: 'c', bx: 1 }, { x0: cF, x1: cH, x: 'รวมเป็นเงิน', b: 1, al: 'c', bx: 1 }])];
-  var nRows = Math.max(4, RI.length);
-  for (var i = 0; i < nRows; i++) { var it = RI[i]; rows.push(row([{ x0: cA, x1: cB, x: it ? String(i + 1) : '', blue: 1, al: 'c', bx: 1 }, { x0: cB, x1: cF, x: it ? it.name + (it.qty > 1 ? ' จำนวน ' + it.qty + ' ' + (it.unit || 'รายการ') : '') : '', blue: 1, bx: 1, pl: 1 }, { x0: cF, x1: cH, x: it ? bahtD(lines[i]) : '', blue: 1, al: 'r', bx: 1, pr: 1 }])); }
+  var EX = []; RI.forEach(function (it, i) { EX.push({ it: it, i: i }); subsOf(it).forEach(function (z) { EX.push({ sub: z }); }); });   /* DEC45FIX: รายการย่อยเป็นแถว "- …" */
+  var nRows = Math.max(4, EX.length);
+  for (var i = 0; i < nRows; i++) { var e = EX[i] || {}, it = e.it, nx = EX[i + 1] || {}, bv = e.sub ? (nx.sub ? 'm' : 'b') : (nx.sub ? 't' : ''), B = function (o) { if (bv) o.bv = bv; else o.bx = 1; return o; };   /* แถวรายการย่อยไม่มีเส้นคั่น */
+    if (e.sub) { rows.push(row([B({ x0: cA, x1: cB, x: '' }), B({ x0: cB, x1: cF, x: '- ' + e.sub, blue: 1, pl: 1, sl: 1 }), B({ x0: cF, x1: cH, x: '' })])); continue; }
+    rows.push(row([B({ x0: cA, x1: cB, x: it ? String(e.i + 1) : '', blue: 1, al: 'c' }), B({ x0: cB, x1: cF, x: it ? it.name + (it.qty > 1 ? ' จำนวน ' + it.qty + ' ' + (it.unit || 'รายการ') : '') : '', blue: 1, pl: 1 }), B({ x0: cF, x1: cH, x: it ? bahtD(lines[e.i]) : '', blue: 1, al: 'r', pr: 1 })])); }
   rows.push(row([{ x0: cA, x1: cF, x: 'รวมราคา', al: 'r', bx: 1, pr: 1 }, { x0: cF, x1: cH, x: bahtD(pre), blue: 1, al: 'r', bx: 1, pr: 1 }]),
     row([{ x0: cA, x1: cF, x: 'ส่วนลด', al: 'r', bx: 1, pr: 1 }, { x0: cF, x1: cH, x: '', bx: 1 }]),
     row([{ x0: cA, x1: cE, x: 'ภาษีมูลค่าเพิ่ม', al: 'r', bx: 1, pr: 1 }, { x0: cE, x1: X(73), x: vat ? '7' : '', blue: 1, al: 'r', bx: 1, pr: 1 }, { x0: X(73), x1: cF, x: '%', al: 'c', bx: 1 }, { x0: cF, x1: cH, x: vat ? bahtD(Math.round((sum - pre) * 100) / 100) : '', blue: 1, al: 'r', bx: 1, pr: 1 }]),
@@ -4497,7 +4705,7 @@ function gridHtml(b) {
     b.rows.map(function (rw) {
       return '<tr style="height:' + rw.h + 'cm">' + gridRow(rw, xs).map(function (c) {
         var st = 'text-align:' + ({ c: 'center', r: 'right' }[c.al] || 'left') + ';' + (c.b ? 'font-weight:700;' : '') + (c.sz ? 'font-size:' + c.sz + 'pt;' : '') + (c.blue ? 'color:#0070C0!important;' : '') +
-          '' + (c.line ? 'border-bottom:.75pt solid #000;' : '') + (c.bx ? 'border:.75pt solid #000;' : '') + (c.pl ? 'padding-left:4pt;' : '') + (c.pr ? 'padding-right:4pt;' : '');
+          '' + (c.line ? 'border-bottom:.75pt solid #000;' : '') + (c.bx ? 'border:.75pt solid #000;' : '') + (c.bv ? 'border-left:.75pt solid #000;border-right:.75pt solid #000;' + (c.bv === 't' ? 'border-top:.75pt solid #000;' : c.bv === 'b' ? 'border-bottom:.75pt solid #000;' : '') : '') + (c.pl ? 'padding-left:' + (c.sl ? 14 : 4) + 'pt;' : '') + (c.pr ? 'padding-right:4pt;' : '');
         return '<td' + (c.ul ? ' class="gul"' : '') + (c.eid ? ' data-bi="' + c.eid + '"' : '') + (c.span > 1 ? ' colspan="' + c.span + '"' : '') + ' style="' + st + '">' + esc(c.x || '') + '</td>';
       }).join('') + '</tr>';
     }).join('') + '</table>';
@@ -4573,7 +4781,7 @@ document.addEventListener('change', function (e) {
   if (e.target.id === 'aLoanChq') r.loanChq = e.target.value.trim();
   if (e.target.id === 'aSigner') (r.finSigns = r.finSigns || {})[e.target.dataset.sk] = e.target.value;
   if (e.target.id === 'aFinNo') { (r.finNo = r.finNo || {})[e.target.dataset.fk] = e.target.value.trim(); }
-  var vf = { aAddr: 'payAddr', aTel: 'payTel', aTax: 'payTax' }[e.target.id];
+  var vf = { aAddr: 'payAddr', aTel: 'payTel', aTax: 'payTax', aPtype: 'payType' }[e.target.id];   /* DEC50FIX */
   if (vf) { r[vf] = e.target.value.trim(); var pe = payeeOf(r); if (pe) (VENDORS[pe] = VENDORS[pe] || {})[vf] = r[vf]; }
   if (e.target.id === 'aNoRcpt') { r.noRcpt = e.target.checked; render(); }
   if (e.target.id === 'aVat') r.vat = e.target.checked;
@@ -4964,7 +5172,7 @@ var JX_SEG = window.Intl && Intl.Segmenter ? new Intl.Segmenter('th', { granular
 var JX_CV = null;
 var JX_WORDS = ['ผู้เรียน', 'ผู้อำนวยการ', 'ผู้รับผิดชอบ', 'ผู้ยืม', 'ผู้รับเงิน', 'ผู้จ่ายเงิน', 'ผู้ขาย', 'ผู้ตรวจรับ', 'ผู้ประกอบการ', 'ผู้ปกครอง', 'ขออนุมัติ', 'อนุมัติ', 'ดำเนินการ', 'รายละเอียด', 'ค่าใช้จ่าย', 'เจ้าหน้าที่', 'ครูผู้สอน', 'ปีการศึกษา', 'ปีงบประมาณ', 'คณะกรรมการ', 'ประธานกรรมการ', 'หัวหน้างาน', 'หัวหน้ากลุ่ม', 'ตรวจรับพัสดุ', 'ใบสำคัญจ่าย', 'ใบสำคัญรับเงิน', 'สัญญายืมเงิน', 'เงินอุดหนุน', 'รายได้สถานศึกษา', 'แผนปฏิบัติการ', 'ผู้ใช้เงินยืม', 'ในนาม', 'จึงเห็นควร', 'ลงวันที่', 'ใบตรวจรับ', 'ใบสั่งซื้อ', 'ใบสั่งจ้าง', 'ส่งมอบ', 'ดังแนบ', 'ตามที่', 'ขอเสนอ', 'ภาษีหัก ณ ที่จ่าย', 'หัก ณ ที่จ่าย', 'ภ.ง.ด.53', 'ภ.ง.ด.3', 'ใบแนบ', 'กรมสรรพากร', 'คู่ค้า', 'เงินรายได้สถานศึกษา', 'เงินอุดหนุนทั่วไป', 'ลูกจ้างชั่วคราว', 'ค่าจ้างเหมาบริการ', 'จัดซื้อ-จัดจ้าง', 'ทั้งสิ้น', 'ครูผู้ช่วย', 'เอกสารดังแนบ', 'ประเภทเงิน'];
 function jxKeeps() {
-  var ks = [t('school_name')].concat(BANK.split(' '), ['กค (กวจ) 0405.2/ว804', '0405.2/ว804'], SUPPLY_LIST, JX_WORDS);   /* DEC41FIX */
+  var ks = [t('school_name')].concat(BANK.split(' '), ['กค (กวจ) 0405.2/ว804', '0405.2/ว804'], SUPPLY_LIST, JX_WORDS, SUB_WORDS || []);   /* DEC41FIX */
   try { REQS.forEach(function (q) { if (q.vendor) ks.push(String(q.vendor).trim()); }); Object.keys(VENDORS).forEach(function (k) { ks.push(k); }); (window.FMEMOS || []).forEach(function (f) { [f.vendor, f.payee, f.who].forEach(function (x) { if (x) ks.push(String(x).trim()); }); }); } catch (e) { /* vendor lists not ready */ }
   Object.keys(USERS).forEach(function (k) { if (USERS[k].name) ks.push(USERS[k].name); });
   Object.keys(PG_SUPPLY).forEach(function (k) { ks.push(PG_SUPPLY[k]); });
@@ -5316,7 +5524,7 @@ function ofDocx(m) {
     var out = [], head = null;
     var lineOf = function (sz) { return { line: Math.round((sz || 16) * 20 * (m.lh || 1.25)), lineRule: EX }; };
     var cellParas = function (c, al) { c = typeof c === 'object' && c ? c : { x: c };
-      if (c.ps) return c.ps.map(function (p) { return para([].concat.apply([], (p.runs || [{ x: p.x, b: p.b, sz: p.sz }]).map(rrb)), { alignment: AL[p.al || 'l'], spacing: Object.assign({ before: (p.sp || 0) * 20 }, lineOf(p.sz)), indent: { firstLine: p.ind ? tw(p.ind) : 0, left: p.left ? tw(p.left) : 0 } }); });
+      if (c.ps) return c.ps.map(function (p) { return para([].concat.apply([], (p.runs || [{ x: p.x, b: p.b, sz: p.sz }]).map(rrb)), { alignment: AL[p.al || 'l'], spacing: Object.assign({ before: (p.sp || 0) * 20 }, lineOf(p.sz)), indent: p.ind < 0 ? { left: p.left ? tw(p.left) : 0, hanging: tw(-p.ind) } : { firstLine: p.ind ? tw(p.ind) : 0, left: p.left ? tw(p.left) : 0 } }); });   /* DEC45FIX: ย่อหน้าแขวน (รายการย่อย) */
       return String(c.x).split('\n').map(function (ln) { return para(rrb({ x: ln, b: c.b, sz: c.sz }), { alignment: AL[c.al || al || 'l'] }); }); };
     var pendRule = null;
     var conv = function (b, brk) {
@@ -5413,8 +5621,8 @@ function ofDocx(m) {
         return pre.concat([new D.Table({ width: { size: tw(b.W), type: D.WidthType.DXA }, columnWidths: gw.map(tw), layout: D.TableLayoutType.FIXED, borders: { top: none, bottom: none, left: none, right: none, insideHorizontal: none, insideVertical: none },
           rows: b.rows.map(function (rw) { var col = 0; return new D.TableRow({ height: { value: tw(rw.h * (m.hs || 1)), rule: D.HeightRule.ATLEAST }, children: gridRow(rw, gx).map(function (c) {
             var w = gw.slice(col, col + c.span).reduce(function (s2, v) { return s2 + v; }, 0); col += c.span;
-            return new D.TableCell({ width: { size: tw(w), type: D.WidthType.DXA }, columnSpan: c.span > 1 ? c.span : undefined, verticalAlign: D.VerticalAlign.CENTER, margins: { left: c.pl ? 80 : 0, right: c.pr ? 80 : 0, top: 0, bottom: 0 },
-              borders: { top: c.bx ? line : none, left: c.bx ? line : none, right: c.bx ? line : none, bottom: c.bx || c.line ? line : c.ul ? dot : none },
+            return new D.TableCell({ width: { size: tw(w), type: D.WidthType.DXA }, columnSpan: c.span > 1 ? c.span : undefined, verticalAlign: D.VerticalAlign.CENTER, margins: { left: c.pl ? (c.sl ? 280 : 80) : 0, right: c.pr ? 80 : 0, top: 0, bottom: 0 },
+              borders: { top: c.bx || c.bv === 't' ? line : none, left: c.bx || c.bv ? line : none, right: c.bx || c.bv ? line : none, bottom: c.bx || c.line || c.bv === 'b' ? line : c.ul ? dot : none },   /* DEC45FIX */
               children: [new D.Paragraph({ alignment: AL[c.al || 'l'], spacing: { before: 0, after: 0, line: Math.max(tw(rw.h * (m.hs || 1)), Math.round((c.sz || b.sz) * 1.1 * 20)), lineRule: EX }, children: gRuns(c) })] });
           }) }); }) })]);
       }
