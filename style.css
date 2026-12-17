@@ -587,7 +587,8 @@ body.editing .ftsg:has(>.gone),body.editing .ftho:has(>.gone),body.editing .fdet
 }
 @media (max-width:1366px){:root{--z:.94}}
 @media (max-width:1100px){:root{--z:.9}}
-@media (max-width:420px){:root{--z:.88}}
+@media (max-width:420px){:root{--z:1}}   /* DEC51FIX: มือถือไม่ย่อ (zoom ทำให้บางเบราว์เซอร์ล้นจอ) */
+@media (hover:none) and (pointer:coarse){:root{--z:1}}   /* DEC51FIX: จอสัมผัส (iPad/แท็บเล็ต) ไม่ย่อเช่นกัน */
 body{zoom:var(--z)}
 #lg{min-height:calc((100vh - 38px) / var(--z))}
 /* Thai has no spaces between words, so the browser may cut inside a phrase; each space-separated phrase is kept whole */
@@ -1227,3 +1228,13 @@ html.rdlock,html.rdlock body{overflow:hidden}
 .a4 .nw{color:inherit!important}
 .a4 .ogrid td.gul{background-image:linear-gradient(to right,#000 0,#000 42%,transparent 42%)!important;background-size:2.5pt .95pt!important;background-repeat:repeat-x!important;background-position:0 100%!important}
 .a4 .ntb th,.a4 .ntb td{vertical-align:middle;padding-top:2pt;padding-bottom:0}
+
+/* DEC51FIX: มือถือ — ไม่ให้หน้าล้นจอ, PIN อยู่กึ่งกลาง */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:clip}
+.pinbox{justify-content:center;margin-left:auto;margin-right:auto}
+
+/* DEC52FIX: บรรทัดบอกพิมพ์คมชัด */
+.prnhint{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:2px 0 6px;font-size:15px;font-weight:700;color:#ea580c}
+.prnhint .ic{display:inline-flex;padding:2px 4px;border:1.5px solid #fdba74;border-radius:7px;background:#fff7ed}
+.prnhint svg{width:15px;height:18px;display:block}
