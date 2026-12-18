@@ -3785,7 +3785,7 @@ var NGPH = {
   nto: function () { return '<div class="nl nto"><b>เรียน</b><span>ผู้อำนวยการ' + school() + '</span></div>'; },
   np: function (b) {
     var st = (b.sp ? 'margin-top:' + b.sp + 'pt;' : '') + (b.ind ? 'text-indent:' + b.ind + 'pt;' : '') + (b.left ? 'margin-left:' + b.left + 'pt;' : '') + (b.rt ? 'margin-right:' + b.rt + 'pt;' : '') /* DEC53FIX */ + (b.j ? 'text-align:justify;' : '') + (b.lh ? 'line-height:' + b.lh + 'pt;' : '') + (b.al ? 'text-align:' + ({ c: 'center', r: 'right' }[b.al]) + ';' : '');
-    return '<p class="np" style="' + st + '">' + nRuns(b.runs) + '</p>';
+    return '<p class="np"' + (b.sgId ? ' data-sg="' + b.sgId + '"' : '') + (b.sgOf ? ' data-sgof="' + b.sgOf + '"' : '') /* DEC64FIX */ + ' style="' + st + '">' + nRuns(b.runs) + '</p>';
   },
   insp: function (b) {
     var note = '<td rowspan="3" class="nnote"><div>1. น้อยกว่า 5,000 บาท ใช้ผู้ตรวจรับ 1 คน</div><div>2. ตั้งแต่ 5,000 บาท ขึ้นไป ใช้ผู้ตรวจรับ 3 คน</div><div>3. ให้ผู้ที่เกี่ยวข้องกับการดำเนินงานเป็นผู้ตรวจรับ</div></td>';
@@ -4131,6 +4131,7 @@ function subX(L, mk, n, nc, bl) {   /* รายการย่อยอยู�
 }
 var SUB_WORDS = ['เสียหาย', 'ชำรุด', 'ตร.ม.', 'ตร.ซม.', 'ซม.', 'มม.', 'ไวร์เมช', 'อะลูมิเนียม', 'กระเบื้อง', 'โครงสร้าง', 'สำเร็จรูป'];   /* DEC45FIX: คำในรายการย่อยที่ไม่ควรตัดกลางคำ */
 function subN(L) { return (L || []).reduce(function (s, x) { var z = subsOf(x); return s + z.length + z.filter(function (t) { return t.length > 28; }).length; }, 0); }
+function wrapN(L, cm) { return (L || []).reduce(function (s, x) { return s + Math.max(0, Math.ceil(cmOf(String(x.name || ''), 16) / cm) - 1); }, 0); }   /* DEC64FIX: ชื่อรายการที่ขึ้นหลายบรรทัด */
 function padRows(rows, n, nc) { while (rows.length < n) { var z = []; for (var i = 0; i < nc; i++) z.push(i === 0 ? ' ' : ''); rows.push(z); } return rows; }
 var PADN = { detail: 16, insp: 22, issue: 14, hand: 5 };
 function handTs(r) { return r.handDate ? new Date(r.handDate + 'T00:00:00').getTime() : 0; }
@@ -4162,12 +4163,12 @@ function ofBuyRpt(r) {
   var hd = [[hC('ลำดับที่', { rs: 2 }), hC('รายละเอียดของพัสดุที่จะขอ' + A, { rs: 2 }), hC('จำนวน/หน่วย', { rs: 2 }), hC('☐ ราคามาตรฐาน\n☑ ราคาที่ได้มาจาก\nการสืบจากท้องตลาด', { rs: 2, cs: 2, al: 'l', b: 0 }), hC('จำนวนและวงเงินที่ขอ' + A + 'ครั้งนี้', { cs: 4 })],
     [hC('หน่วยละ', { cs: 2 }), hC('จำนวนเงิน', { cs: 2 })]];
   var dr = subX(L, function (x, i) { return [{ x: String(i + 1), al: 'c' }, { x: BL(x.name), al: 'l' }, { x: BL(String(x.qty + ' ' + x.unit).trim()), al: 'c' }].concat(moneyB(x.price), moneyB(x.price), moneyB(x.amt)); }, 9, 1, 1);   /* DEC45FIX */
-  padRows(dr, PADN.detail - (supVatOn(r) ? 2 : 0) - subN(L), 9);
+  padRows(dr, PADN.detail - (supVatOn(r) ? 2 : 0) - subN(L) - wrapN(L, 4.1), 9);   /* DEC64FIX */
   if (supVatOn(r)) dr.push([{ x: 'มูลค่าสินค้า', cs: 7, al: 'r' }].concat(moneyB(V.pre)), [{ x: 'ภาษีมูลค่าเพิ่ม', cs: 7, al: 'r' }].concat(moneyB(V.vat)));
   dr.push([{ x: 'รวมเป็นเงินทั้งสิ้น    ( ' + BL(bahtText(tot)) + ' )', cs: 7, al: 'l', b: 1 }].concat(moneyB(tot).map(function (c) { return Object.assign({ b: 1 }, c); })));
   p2.push({ k: 'tbl', sp: 6, w: [1.2, 4.4, 2.0, 2.9, 1.0, 1.3, 1.0, 1.7, 1.0], rows: hd.concat(dr) },
-    NP('ลงชื่อ ................................. เจ้าหน้าที่พัสดุ', { al: 'c', sp: 14 }), NP('( ' + supOfficer(r).name + ' )', { al: 'c' }),
-    NP('ลงชื่อ ................................. หัวหน้าเจ้าหน้าที่พัสดุ', { al: 'c', sp: 8 }), NP('( ' + USERS.su.name + ' )', { al: 'c' }));
+    NP('ลงชื่อ ............................................. เจ้าหน้าที่พัสดุ', { al: 'c', sp: 14 }), NP('( ' + supOfficer(r).name + ' )', { al: 'c' }),
+    NP('ลงชื่อ ............................................. หัวหน้าเจ้าหน้าที่พัสดุ', { al: 'c', sp: 14 }), NP('( ' + USERS.su.name + ' )', { al: 'c' }));   /* DEC64FIX: บน-ล่างตามต้นแบบ */
   return { v: 'sup', ln: 18.5, name: '1_รายงานขอ' + A + '_' + r.id + '_' + r.title, st: 'ngp', pages: [p1, p2] };
 }
 function ofOrdRpt(r) {
@@ -4176,8 +4177,8 @@ function ofOrdRpt(r) {
   p1.push(NP('ตามที่ผู้อำนวยการ' + t('school_name') + ' เห็นชอบรายงานขอ' + A + ' ' + what + ' จำนวน ' + mt + ' ตามระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. 2560 ข้อ 24 รายละเอียดดังแนบ', { ind: 36, j: 1 }),
     NP('ในการนี้เจ้าหน้าที่ได้เจรจาตกลงราคากับ ' + vn + ' ซึ่งมีอาชีพ' + (h ? 'รับจ้าง' : 'ขาย') + 'แล้ว ปรากฏว่าเสนอราคาเป็นเงิน ' + BL(bahtD(tot)) + ' บาท ดังนั้นเพื่อให้เป็นไปตามระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. 2560 ข้อ 79 จึงเห็นควรจัดซื้อ/จัดจ้างจากผู้เสนอราคารายดังกล่าว', { ind: 36, j: 1 }),
     NP('จึงเรียนมาเพื่อโปรดทราบ และพิจารณา', { ind: 36, sp: 3 }),
-    NP('1. อนุมัติให้สั่ง' + A + ' ' + vn + ' เป็น' + (h ? 'ผู้รับจ้าง ทำการ ' : 'ผู้ขาย ทำการส่งมอบ ') + what + ' ในวงเงิน ' + mt + ' กำหนดเวลาการส่งมอบ ' + sdlB(supDue(r)), { left: 36, j: 1 }),
-    NP('2. ลงนามในสัญญา/ใบสั่ง' + A + ' ดังแนบ', { left: 36 }),
+    NP('1. อนุมัติให้สั่ง' + A + ' ' + vn + ' เป็น' + (h ? 'ผู้รับจ้าง ทำการ ' : 'ผู้ขาย ทำการส่งมอบ ') + what + ' ในวงเงิน ' + mt + ' กำหนดเวลาการส่งมอบ ' + sdlB(supDue(r)), { ind: 36, j: 1 }),
+    NP('2. ลงนามในสัญญา/ใบสั่ง' + A + ' ดังแนบ', { ind: 36 }),   /* DEC64FIX: บรรทัดต่อไปชิดขอบซ้าย */
     NP('ลงชื่อ .................................. เจ้าหน้าที่พัสดุ', { al: 'c', sp: 16 }), NP('( ' + supOfficer(r).name + ' )', { al: 'c' }), NP(sdh(ts), { al: 'c' }),
     NP('อนุมัติ', { al: 'c', sp: 8 }), NP('ลงนามแล้ว', { al: 'c' }),
     NP('ลงชื่อ .................................. หัวหน้าเจ้าหน้าที่พัสดุ', { al: 'c', sp: 14 }), NP('( ' + USERS.su.name + ' )', { al: 'c' }), NP(sdh(ts), { al: 'c' }));
@@ -4191,7 +4192,8 @@ function ofPo(r) {
   p1.push({ k: 'tbl', nb: 1, sp: 4, w: [9.0, 7.5], al: ['l', 'l'], rows: [[
     'ผู้ขาย  ' + vn + '\nที่อยู่  ' + dB(addr, 34) + '\nเลขประจำตัวผู้เสียภาษี  ' + dB(tax, 24) + '\nเลขที่บัญชีเงินฝากธนาคาร  ' + dB(s.vAcct, 24) + '\nชื่อบัญชี  ' + dB(s.vAcctName, 30) + '\nธนาคาร  ' + dB(s.vBank, 14) + '  สาขา  ' + dB(s.vBranch, 14),
     'ใบสั่ง' + A + 'เลขที่  ' + dB(s.po, 12) + '\nวันที่  ' + D + '\n' + t('school_name') + '\nที่อยู่ 94 แขวงบางพรม เขตตลิ่งชัน กรุงเทพฯ\nโทรศัพท์ 02-418-2911']] });
-  p1.push(NP('ตามที่ ' + vn + ' ได้เสนอราคา ตามใบเสนอราคาเลขที่ ' + dB(s.qNo, 20) + ' ลงวันที่ ' + (s.qDate ? BL(dlong(new Date(s.qDate + 'T00:00:00').getTime())) : '..........................') + ' ไว้ต่อ' + t('school_name') + ' ซึ่งได้รับราคาและตกลง' + A + ' ตามรายการดังต่อไปนี้', { ind: 36, j: 1, sp: 4 }));
+  var qDots = 20; if (!s.qNo) { var aw = 16.52 - 36 / 72 * 2.54, w0 = cmOf('ตามที่ ' + (s.vendor || '................................') + ' ได้เสนอราคา ตามใบเสนอราคาเลขที่ ', 16), dw = cmOf('..........', 16) / 10; if (w0 < aw - 1 && dw > 0) qDots = Math.max(12, Math.floor((aw - w0 - 0.15) / dw)); }   /* DEC64FIX: เติมจุดให้เต็มบรรทัดแรก */
+  p1.push(NP('ตามที่ ' + vn + ' ได้เสนอราคา ตามใบเสนอราคาเลขที่ ' + dB(s.qNo, qDots) + ' ลงวันที่ ' + (s.qDate ? BL(dlong(new Date(s.qDate + 'T00:00:00').getTime())) : '..........................') + ' ไว้ต่อ' + t('school_name') + ' ซึ่งได้รับราคาและตกลง' + A + ' ตามรายการดังต่อไปนี้', { ind: 36, j: 1, sp: 4 }));
   var rows = subX(L, function (x, i) { return [String(i + 1), BL(x.name), BL(String(x.qty)), BL(x.unit), BL(bahtD(x.price)), BL(bahtD(x.amt))]; }, 6, 1, 1);
   while (rows.length < 8 - subN(L)) rows.push(['\u00A0', '', '', '', '', '']);   /* DEC45FIX */
   rows.push([{ x: '', cs: 4, al: 'c' }, { x: 'รวมเป็นเงิน', al: 'r' }, { x: BL(bahtD(V.pre)), al: 'r' }]);
@@ -4227,7 +4229,7 @@ function ofInspRpt(r) {
   var p2 = [NP([{ x: 'รายการพัสดุที่ตรวจรับ', b: 1, sz: 20 }], { al: 'c' }), NP(t('school_name'), { al: 'c' }), NP('เลขที่ชุด ' + supNoB(r)), NP('วันที่ ' + D, { al: 'r' })];
   var hdr = [[hC('ลำดับที่', { rs: 2 }), hC('รายการ', { rs: 2 }), hC('จำนวน', { rs: 2 }), hC('หน่วย', { rs: 2 }), hC('หน่วยละ', { cs: 2 }), hC('จำนวนเงิน', { cs: 2 })], [hC('บาท'), hC('สต.'), hC('บาท'), hC('สต.')]];
   var dr = subX(L, function (x, i) { return [{ x: String(i + 1), al: 'c' }, { x: BL(x.name), al: 'l' }, { x: BL(String(x.qty)), al: 'c' }, { x: BL(x.unit), al: 'c' }].concat(moneyB(x.price), moneyB(x.amt)); }, 8, 1, 1);   /* DEC45FIX */
-  padRows(dr, PADN.insp - (supVatOn(r) ? 2 : 0) - subN(L), 8);
+  padRows(dr, PADN.insp - (supVatOn(r) ? 2 : 0) - subN(L) - wrapN(L, 5.1) - 1, 8);   /* DEC64FIX */
   if (supVatOn(r)) dr.push([{ x: 'มูลค่าสินค้า', cs: 6, al: 'r' }].concat(moneyB(V.pre)), [{ x: 'ภาษีมูลค่าเพิ่ม', cs: 6, al: 'r' }].concat(moneyB(V.vat)));
   dr.push([{ x: 'รวมเป็นเงินทั้งสิ้น    ( ' + BL(bahtText(tot)) + ' )', cs: 6, al: 'l', b: 1 }].concat(moneyB(tot).map(function (c) { return Object.assign({ b: 1 }, c); })));
   p2.push({ k: 'tbl', sp: 6, w: [1.6, 5.4, 1.6, 1.8, 1.6, 1.0, 2.4, 1.1], rows: hdr.concat(dr) });
@@ -4235,7 +4237,7 @@ function ofInspRpt(r) {
 }
 function ofIssue(r) {
   var L = supLines(r), ts = supTs(r, 'insp'), o = USERS[r.owner], rows = subX(L, function (x, i) { return [String(i + 1), BL(x.name), BL(String(x.qty)), BL(x.unit)]; }, 4, 1, 1);   /* DEC45FIX */
-  padRows(rows, PADN.issue - subN(L), 4);
+  padRows(rows, PADN.issue - subN(L) - wrapN(L, 9.7), 4);   /* DEC64FIX */
   var p1 = [{ k: 'code', x: '', plain: 1 }, NP([{ x: 'ใบเบิก', b: 1, sz: 20 }], { al: 'c' }),
     { k: 'tbl', nb: 1, w: [8.25, 8.25], al: ['l', 'r'], rows: [['เลขที่ ' + supNoB(r), t('school_name') + ' สพม. กท 1']] }, NP('วันที่ ' + sdlB(ts)),
     NP('ข้าพเจ้าขอเบิกสิ่งของต่อไปนี้เพื่อ' + BL(supPurp(r)), { sp: 3 }),
@@ -4268,7 +4270,7 @@ function ofHandover(r) {
     { k: 'tbl', nb: 1, sp: 14, w: [1.7, 14.8], al: ['l', 'l'], rows: [['เรื่อง', 'ส่งมอบงาน' + BL(what)], ['เรียน', 'ผู้อำนวยการ' + t('school_name')], ['ที่อยู่', '94 ถนนบางพรม แขวงบางพรม เขตตลิ่งชัน กรุงเทพมหานคร 10170']] },
     NP('ข้าพเจ้า' + dB(vn, 24) + ' ที่อยู่ ' + dB(addr, 30) + ' เลขประจำตัวผู้เสียภาษี ' + dB(tax, 16), { ind: 36, j: 1, sp: 10 }), NP('โทร. ' + dB(tel, 16))];
   var rows = subX(L, function (x, i) { return [String(i + 1), BL(x.name), BL(String(x.qty)), BL(x.unit), BL(bahtD(x.price)), BL(bahtD(x.amt))]; }, 6, 1, 1);
-  padRows(rows, PADN.hand - subN(L), 6);
+  padRows(rows, PADN.hand - subN(L) - wrapN(L, 6.5), 6);   /* DEC64FIX */
   rows.push([{ x: '( ' + BL(bahtText(tot)) + ' )', cs: 4, al: 'c' }, { x: 'รวมเป็นเงิน', al: 'r' }, { x: BL(bahtD(tot)), al: 'r', b: 1 }]);
   p1.push({ k: 'tbl', sp: 8, w: [1.4, 6.8, 1.7, 1.7, 2.5, 2.4], al: ['c', 'l', 'c', 'c', 'r', 'r'], head: ['ลำดับ', 'รายการ', 'จำนวน', 'หน่วย', 'ราคาต่อหน่วย', 'รวมเป็นเงิน (บาท)'], rows: rows });
   p1.push(NP('ลงชื่อ ................................................ ผู้รับจ้าง', { al: 'c', sp: 30 }), NP('( ' + (vn || '................................................') + ' )', { al: 'c' }),
@@ -4683,6 +4685,7 @@ function sigD(lines, i) {   /* DEC11FIX: เลื่อนบรรทัด "(
 }
 function npTxt(b) { return (b.runs || []).map(function (u) { return u.x || ''; }).join(''); }
 function npSet(b, x) { if ((b.runs || []).length === 1) { b.runs[0].x = x; return true; } return false; }
+sigGroups.n = 0;
 function sigGroups(m) {   /* DEC54FIX: ลงชื่อ + เส้นจุด ตรงกันทั้งกลุ่ม · บรรทัดใต้เส้นกึ่งกลางเส้นจุด */
   if (m.st !== 'ngp') return; var W = m.v === 'fin' ? 481.9 : 468.3, P = 72 / 2.54, R = function (v) { return Math.round(v * 10) / 10; };
   (m.pages || []).forEach(function (pg) {
@@ -4692,7 +4695,7 @@ function sigGroups(m) {   /* DEC54FIX: ลงชื่อ + เส้นจุ�
       grp.forEach(function (g) { var d = new Array(dm + 1).join('.'); if (npSet(g.b, g.pre + d + g.post)) g.dots = dm; var tx = g.pre + new Array(g.dots + 1).join('.') + g.post; g.w = cmOf(tx, 16) * P; g.s = g.base + (W - g.base - g.w) / 2; });
       var S = Math.min.apply(null, grp.map(function (g) { return g.s; }));
       grp.forEach(function (g) {
-        g.b.al = 'l'; g.b.left = R(S); g.b.rt = 0; g.b.sigA = 1;
+        g.b.al = 'l'; g.b.left = R(S); g.b.rt = 0; g.b.sigA = 1; g.b.sgId = ++sigGroups.n; g.tail.forEach(function (t) { t.sgOf = g.b.sgId; });   /* DEC64FIX */
         var X = S + cmOf(g.pre, 16) * P + cmOf(new Array(g.dots + 1).join('.'), 16) * P / 2;
         g.tail.forEach(function (t) { t.left = 0; t.rt = 0; if (2 * X >= W) t.left = R(2 * X - W); else t.rt = R(W - 2 * X); t.sigA = 1; });
       });
@@ -4712,8 +4715,8 @@ function sigColA(units, cw) {   /* DEC54FIX: ช่องตารางลา�
   var X = S + cmOf(pre, 16) + cmOf(D, 16) / 2, ps = [{ x: '\u00A0' }], R = function (v) { return Math.max(0, Math.round(v * 100) / 100); };
   units.forEach(function (u, i) {
     if (i) ps.push({ x: '\u00A0' });
-    ps.push({ x: pre + D + ' ' + u.role, al: 'l', left: R(S) });
-    [u.name ? '( ' + u.name + ' )' : '', u.ts ? sdh(u.ts) : ''].forEach(function (x) { if (x) ps.push(2 * X >= cw ? { x: x, al: 'c', left: R(2 * X - cw) } : { x: x, al: 'c', rt: R(cw - 2 * X) }); });
+    var gid = ++sigGroups.n; ps.push({ x: pre + D + ' ' + u.role, al: 'l', left: R(S), sg: gid });   /* DEC64FIX */
+    [u.name ? '( ' + u.name + ' )' : '', u.ts ? sdh(u.ts) : ''].forEach(function (x) { if (x) ps.push(2 * X >= cw ? { x: x, al: 'c', left: R(2 * X - cw), sgof: gid } : { x: x, al: 'c', rt: R(cw - 2 * X), sgof: gid }); });
   });
   return { ps: ps, al: 'l' };
 }
@@ -4723,6 +4726,31 @@ function sigAlign(m) {   /* DEC53FIX: NP "( ชื่อ )" ใต้ NP "ลง
     var d = sigD([npTxt(p), npTxt(b)], 1); if (!d) return; var q = Math.round(Math.abs(d) * 2 * 72 / 2.54 * 10) / 10;
     if (d > 0) b.left = (b.left || 0) + q; else b.rt = (b.rt || 0) + q; b.sigA = 1;
   }); });
+}
+function sigD2(lines, i) {   /* DEC64FIX: ตำแหน่ง/วันที่ใต้ชื่อ ใช้ระยะเดียวกับชื่อ */
+  var d = sigD(lines, i); if (d || !String(lines[i] || '').trim() || /ลงชื่อ|\.{6,}/.test(lines[i])) return d;
+  for (var k = i - 1; k >= 1 && String(lines[k] || '').trim() && !/ลงชื่อ/.test(lines[k]); k--) { d = sigD(lines, k); if (d) return d; }
+  return 0;
+}
+function sigAttrs(lines) {   /* DEC64FIX: data-sg (บรรทัดลงชื่อ) / data-sgof (ชื่อ ตำแหน่ง วันที่ใต้เส้น) */
+  var id = 0; return lines.map(function (l) {
+    if (/ลงชื่อ\s*\.{6,}/.test(l)) { id = ++sigGroups.n; return ' data-sg="' + id + '"'; }
+    if (!String(l || '').trim()) { id = 0; return ''; } return id ? ' data-sgof="' + id + '"' : '';
+  });
+}
+function sgFix(root) {   /* DEC64FIX: วัดเส้นจุดจริงหลังวางหน้า แล้วจัดชื่อ/ตำแหน่ง/วันที่ให้กึ่งกลางเส้นจุด */
+  if (!root || !root.querySelectorAll) return;
+  [].forEach.call(root.querySelectorAll('[data-sg]'), function (el) {
+    var ns = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, txt = ''; while ((n = w.nextNode())) { ns.push([n, txt.length]); txt += n.textContent; }
+    var m = /\.{5,}/.exec(txt); if (!m) return; var a = m.index, b = a + m[0].length, rg = document.createRange(), at = function (pos, end) { for (var i = ns.length - 1; i >= 0; i--) if (ns[i][1] < pos || (!end && ns[i][1] === pos)) return [ns[i][0], pos - ns[i][1]]; return [ns[0][0], 0]; };
+    var s0 = at(a, 0), e0 = at(b, 1); try { rg.setStart(s0[0], s0[1]); rg.setEnd(e0[0], e0[1]); } catch (er) { return; }
+    var q = rg.getBoundingClientRect(); if (!q.width) return; var x = (q.left + q.right) / 2;
+    [].forEach.call((el.closest('section,td,.a4') || root).querySelectorAll('[data-sgof="' + el.getAttribute('data-sg') + '"]'), function (t) {
+      t.style.marginLeft = '0'; t.style.marginRight = '0'; t.style.paddingRight = '0'; t.style.paddingLeft = '0'; t.style.textIndent = '0'; t.style.textAlign = 'left'; t.style.whiteSpace = 'nowrap';
+      var r2_ = document.createRange(); r2_.selectNodeContents(t); var tq = r2_.getBoundingClientRect(), tb = t.getBoundingClientRect(), L = tb.left, k = tb.width ? t.offsetWidth / tb.width : 1;   /* k: แก้ zoom ของหน้า */
+      t.style.paddingLeft = Math.max(0, (x - L - tq.width / 2) * k) + 'px';
+    });
+  });
 }
 function sigPad(lines, i) { var d = sigD(lines, i); return d ? ' style="' + (d > 0 ? 'padding-left:' + 2 * d : 'padding-right:' + -2 * d) + 'cm"' : ''; }
 function cmOf(text, sz) {   /* DEC8: ความกว้างข้อความ (ซม.) ตามฟอนต์เอกสาร */
@@ -5428,13 +5456,14 @@ function paginate(root) {
 /* ---- on screen / PDF (same HTML) ---- */
 function ofRuns(runs) { return runs.map(function (u) { var st = (u.b ? 'font-weight:700;' : '') + (u.sz ? 'font-size:' + u.sz + 'pt;' : ''); return st ? '<span style="' + st + '">' + escI(u.x) + '</span>' : escI(u.x); }).join(''); }
 function ofPara(p, ex) { var st = 'text-align:' + ({ c: 'center', r: 'right' }[p.al] || 'left') + ';' + (p.sp ? 'margin-top:' + p.sp + 'pt;' : '') + (p.ind ? 'text-indent:' + p.ind + 'cm;' : '') + (p.left ? 'margin-left:' + p.left + 'cm;' : '') + (p.rt ? 'margin-right:' + p.rt + 'cm;' : '');   /* DEC53FIX */
-  return '<div' + (ex || '') + ' style="' + st + '">' + ofRuns(p.runs || [{ x: p.x, b: p.b, sz: p.sz }]) + '</div>'; }
+  return '<div' + (ex || '') + (p.sg ? ' data-sg="' + p.sg + '"' : '') + (p.sgof ? ' data-sgof="' + p.sgof + '"' : '') /* DEC64FIX */ + ' style="' + st + '">' + ofRuns(p.runs || [{ x: p.x, b: p.b, sz: p.sz }]) + '</div>'; }
 function ofCell(c, al, tag, ex) {
   c = typeof c === 'object' && c ? c : { x: c };
   if (c.ps) return '<' + tag + (c.rs ? ' rowspan="' + c.rs + '"' : '') + (c.cs ? ' colspan="' + c.cs + '"' : '') + ' class="ops">' + c.ps.map(function (p, pi) { return ofPara(p, ex ? ex.replace(/ data-ml="1"/, '').replace(/data-bi="([^"]*)"/, 'data-bi="$1_p' + pi + '"') : ''); }).join('') + '</' + tag + '>';
   var st = 'text-align:' + ({ l: 'left', c: 'center', r: 'right' }[c.al || al || 'l']) + ';' + (c.va === 'c' ? 'vertical-align:middle;' : '') + (c.b ? 'font-weight:700;' : '') + (c.sz ? 'font-size:' + c.sz + 'pt;' : '');
-  var sl = String(c.x == null ? '' : c.x).split('\n'), sg = sl.length > 1 && sl.some(function (l, i) { return sigD(sl, i); });   /* DEC53FIX: ชื่อกึ่งกลางเส้นจุด */
-  return '<' + tag + (ex || '') + (c.rs ? ' rowspan="' + c.rs + '"' : '') + (c.cs ? ' colspan="' + c.cs + '"' : '') + ' style="' + st + '">' + (sg ? sl.map(function (l, i) { return '<div' + sigPad(sl, i) + '>' + (l ? escI(l) : '&nbsp;') + '</div>'; }).join('') : escI(c.x).replace(/\n/g, '<br>')) + '</' + tag + '>';
+  var sl = String(c.x == null ? '' : c.x).split('\n'), sg = sl.length > 1 && sl.some(function (l, i) { return /ลงชื่อ\s*\.{6,}/.test(l); });   /* DEC53FIX · DEC64FIX */
+  var sgA = sg ? sigAttrs(sl) : null;
+  return '<' + tag + (ex || '') + (c.rs ? ' rowspan="' + c.rs + '"' : '') + (c.cs ? ' colspan="' + c.cs + '"' : '') + ' style="' + st + '">' + (sg ? sl.map(function (l, i) { var d = sigD2(sl, i); return '<div' + sgA[i] + (d ? ' style="' + (d > 0 ? 'padding-left:' + 2 * d : 'padding-right:' + -2 * d) + 'cm"' : '') + '>' + (l ? escI(l) : '&nbsp;') + '</div>'; }).join('') : escI(c.x).replace(/\n/g, '<br>')) + '</' + tag + '>';
 }
 function ofBlock(b) {
   if (NGPH[b.k]) return NGPH[b.k](b);
@@ -5458,7 +5487,7 @@ function ofHtml0(m) { var pad = m.mg ? ' style="padding:' + m.mg.map(function (v
 function ofHtml(m) { return cbHtml(ofHtml0(m)); }
 function fitPapers() {
   [].forEach.call(document.querySelectorAll('.ofit'), function (w) {
-    var inner = w.firstElementChild; if (!inner) return; inner.style.zoom = 1;
+    var inner = w.firstElementChild; if (!inner) return; inner.style.zoom = 1; try { sgFix(inner); } catch (e) {}   /* DEC64FIX */
     var a4 = inner.querySelector('.a4'); if (!a4) return;
     var k = Math.min(1, (w.clientWidth - 8) / a4.offsetWidth); inner.style.zoom = k > 0 ? k : 1;
   });
@@ -5539,7 +5568,7 @@ function ofPdfW(m) {
     var oldZ = document.body.style.zoom; document.body.style.zoom = '1';
     var done = function () { document.body.style.zoom = oldZ; host.remove(); try { w.terminate(); } catch (e) {} };
     return (document.fonts && document.fonts.load ? Promise.all(['16pt', 'bold 16pt', 'bold 20pt', 'bold 29pt', '14pt', 'bold 14pt'].map(function (f) { return document.fonts.load(f + ' "THSarabunPSKDoc"', 'กขค'); })).then(function () { jxRatio.c = {}; }).then(function () { return document.fonts.ready; }) : Promise.resolve()).then(function () {
-      paginate(host);
+      paginate(host); try { sgFix(host); } catch (e) {}   /* DEC64FIX */
       var pages = host.querySelectorAll('.a4'), i = 0, pend = Promise.resolve();
       var next = function () {
         if (bad) return Promise.reject(Object.assign(new Error(bad), { noWorker: true }));
@@ -5566,7 +5595,7 @@ function ofPdfOld(m) {
     var oldZ = document.body.style.zoom; document.body.style.zoom = '1';
     var done = function () { document.body.style.zoom = oldZ; host.remove(); };
     return (document.fonts && document.fonts.load ? Promise.all(['16pt', 'bold 16pt', 'bold 20pt', 'bold 29pt', '14pt', 'bold 14pt'].map(function (f) { return document.fonts.load(f + ' "THSarabunPSKDoc"', 'กขค'); })).then(function () { jxRatio.c = {}; }).then(function () { return document.fonts.ready; }) : Promise.resolve()).then(function () {
-      paginate(host);
+      paginate(host); try { sgFix(host); } catch (e) {}   /* DEC64FIX */
       var pages = host.querySelectorAll('.a4'), pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true }), i = 0, first = true;
       var next = function () {
         if (i >= pages.length) return Promise.resolve();
@@ -5601,7 +5630,7 @@ function ofDocx(m) {
     var lineOf = function (sz) { return { line: Math.round((sz || 16) * 20 * (m.lh || 1.25)), lineRule: EX }; };
     var cellParas = function (c, al) { c = typeof c === 'object' && c ? c : { x: c };
       if (c.ps) return c.ps.map(function (p) { return para([].concat.apply([], (p.runs || [{ x: p.x, b: p.b, sz: p.sz }]).map(rrb)), { alignment: AL[p.al || 'l'], spacing: Object.assign({ before: (p.sp || 0) * 20 }, lineOf(p.sz)), indent: p.ind < 0 ? { left: p.left ? tw(p.left) : 0, hanging: tw(-p.ind) } : { firstLine: p.ind ? tw(p.ind) : 0, left: p.left ? tw(p.left) : 0 } }); });   /* DEC45FIX: ย่อหน้าแขวน (รายการย่อย) */
-      var sl = String(c.x).split('\n'); return sl.map(function (ln, li) { var sd = sigD(sl, li); return para(rrb({ x: ln, b: c.b, sz: c.sz }), { alignment: AL[c.al || al || 'l'], indent: sd ? (sd > 0 ? { left: tw(2 * sd) } : { right: tw(-2 * sd) }) : undefined }); }); };   /* DEC53FIX */
+      var sl = String(c.x).split('\n'); return sl.map(function (ln, li) { var sd = sigD2(sl, li); return para(rrb({ x: ln, b: c.b, sz: c.sz }), { alignment: AL[c.al || al || 'l'], indent: sd ? (sd > 0 ? { left: tw(2 * sd) } : { right: tw(-2 * sd) }) : undefined }); }); };   /* DEC53FIX */
     var pendRule = null;
     var conv = function (b, brk) {
       var sp = b.sp ? b.sp * 20 : 0, first = brk ? { pageBreakBefore: true } : {};
@@ -5668,7 +5697,7 @@ function ofDocx(m) {
         }
         if (b.k === 'tbl') {
           var tw2 = b.w.map(function (v) { return Math.round(v * 567); }), tot = tw2.reduce(function (s, v) { return s + v; }, 0);
-          var occ2 = [], mk2 = function (cells, hd) { var col = 0; return new D.TableRow({ tableHeader: !!hd, children: cells.map(function (c0, i) { var c1 = typeof c0 === 'object' && c0 ? c0 : { x: c0 }; while (occ2[col] > 0) { occ2[col]--; col++; } var w = tw2.slice(col, col + (c1.cs || 1)).reduce(function (s, v) { return s + v; }, 0); if (c1.rs > 1) for (var kk = 0; kk < (c1.cs || 1); kk++) occ2[col + kk] = c1.rs - 1; col += c1.cs || 1; return new D.TableCell({ width: cm(w), columnSpan: c1.cs, rowSpan: c1.rs, verticalAlign: c1.va === 'c' ? D.VerticalAlign.CENTER : D.VerticalAlign.TOP, margins: cellM, children: c1.ps ? c1.ps.map(function (p) { return np(p.runs || [{ x: p.x, b: p.b, sz: p.sz }], { alignment: AL[p.al || c1.al || (b.al && b.al[i]) || 'l'], spacing: { before: pt(p.sp || 0), after: 0, line: LNN, lineRule: EX }, indent: p.ind < 0 ? { left: p.left ? tw(p.left) : 0, hanging: tw(-p.ind) } : { firstLine: p.ind ? tw(p.ind) : 0, left: p.left ? tw(p.left) : 0, right: p.rt ? tw(p.rt) : 0 } }); }) : (function (sl) { return sl.map(function (ln, li) { var sd = sigD(sl, li); return np([{ x: ln, b: hd || c1.b, sz: c1.sz }], { alignment: AL[hd ? 'c' : (c1.al || (b.al && b.al[i]) || 'l')], indent: sd ? (sd > 0 ? { left: tw(2 * sd) } : { right: tw(-2 * sd) }) : undefined }); }); })(String(c1.x).split('\n')) }); }) }); };   /* DEC53FIX */
+          var occ2 = [], mk2 = function (cells, hd) { var col = 0; return new D.TableRow({ tableHeader: !!hd, children: cells.map(function (c0, i) { var c1 = typeof c0 === 'object' && c0 ? c0 : { x: c0 }; while (occ2[col] > 0) { occ2[col]--; col++; } var w = tw2.slice(col, col + (c1.cs || 1)).reduce(function (s, v) { return s + v; }, 0); if (c1.rs > 1) for (var kk = 0; kk < (c1.cs || 1); kk++) occ2[col + kk] = c1.rs - 1; col += c1.cs || 1; return new D.TableCell({ width: cm(w), columnSpan: c1.cs, rowSpan: c1.rs, verticalAlign: c1.va === 'c' ? D.VerticalAlign.CENTER : D.VerticalAlign.TOP, margins: cellM, children: c1.ps ? c1.ps.map(function (p) { return np(p.runs || [{ x: p.x, b: p.b, sz: p.sz }], { alignment: AL[p.al || c1.al || (b.al && b.al[i]) || 'l'], spacing: { before: pt(p.sp || 0), after: 0, line: LNN, lineRule: EX }, indent: p.ind < 0 ? { left: p.left ? tw(p.left) : 0, hanging: tw(-p.ind) } : { firstLine: p.ind ? tw(p.ind) : 0, left: p.left ? tw(p.left) : 0, right: p.rt ? tw(p.rt) : 0 } }); }) : (function (sl) { return sl.map(function (ln, li) { var sd = sigD2(sl, li); return np([{ x: ln, b: hd || c1.b, sz: c1.sz }], { alignment: AL[hd ? 'c' : (c1.al || (b.al && b.al[i]) || 'l')], indent: sd ? (sd > 0 ? { left: tw(2 * sd) } : { right: tw(-2 * sd) }) : undefined }); }); })(String(c1.x).split('\n')) }); }) }); };   /* DEC53FIX */
           return spacer(b.sp).concat([new D.Table({ width: cm(tot), columnWidths: tw2, layout: D.TableLayoutType.FIXED, borders: b.nb ? { top: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' }, bottom: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' }, left: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' }, right: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' }, insideHorizontal: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' }, insideVertical: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' } } : { top: thin, bottom: thin, left: thin, right: thin, insideHorizontal: thin, insideVertical: thin }, rows: (b.head ? [mk2(b.head, true)] : []).concat(b.rows.map(function (rw) { return mk2(rw.c || rw); })) })]);
         }
       }
@@ -5726,7 +5755,7 @@ function ofDocx(m) {
 /* Word gets the same line spacing the page needed on screen, so both versions break pages alike */
 function measureLh(m) {
   var host = document.createElement('div'); host.className = 'ofhost'; host.innerHTML = ofHtml(m); document.body.appendChild(host);
-  var oldZ = document.body.style.zoom; document.body.style.zoom = '1'; paginate(host);
+  var oldZ = document.body.style.zoom; document.body.style.zoom = '1'; paginate(host); try { sgFix(host); } catch (e) {}
   var lh = 0, fs0 = 0; [].forEach.call(host.querySelectorAll('.a4'), function (p) { var v = parseFloat(m.st === 'ngp' ? p.style.getPropertyValue('--ln') : p.style.lineHeight); if (v && (!lh || v < lh)) lh = v; var f0 = parseFloat(p.style.getPropertyValue('--fs')); if (f0 && (!fs0 || f0 < fs0)) fs0 = f0; }); m.fs = fs0 || 0;
   document.body.style.zoom = oldZ; host.remove(); return lh || 0;
 }
@@ -5748,7 +5777,7 @@ function printDoc(type, id) {
   host.style.cssText = 'position:absolute;left:-30000px;top:0;width:21cm'; host.innerHTML = ofHtml(m); document.body.appendChild(host);
   var t0 = document.title, b = document.body;
   var done = function () { b.classList.remove('prhost'); document.title = t0; window.removeEventListener('afterprint', done); var h = document.getElementById('prhost'); if (h) h.remove(); };
-  var go = function () { try { host.innerHTML = ofHtml(m); paginate(host); } catch (e) { /* ใช้ตามที่วางไว้ */ } document.title = fileSafe(m.name); b.classList.add('prhost'); window.addEventListener('afterprint', done); try { window.print(); } catch (e) { done(); } };
+  var go = function () { try { host.innerHTML = ofHtml(m); paginate(host); sgFix(host); } catch (e) { /* ใช้ตามที่วางไว้ */ } document.title = fileSafe(m.name); b.classList.add('prhost'); window.addEventListener('afterprint', done); try { window.print(); } catch (e) { done(); } };
   toast('t_printing');
   if (!document.fonts || !document.fonts.load) return go();
   Promise.all(['21px THSarabunPSKDoc', 'bold 21px THSarabunPSKDoc'].map(function (f) { return document.fonts.load(f).catch(function () {}); })).then(function () { return document.fonts.ready; }).then(go, go);
