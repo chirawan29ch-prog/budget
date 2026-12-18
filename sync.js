@@ -320,10 +320,15 @@
     });
   }
   function ingestReq(r) { VER[r.id] = r._v || 0; delete r._v; if (r.type === 'use' && typeof sup === 'function') { try { sup(r); } catch (e) {} } var pu = planMe(); if (!pu && window.impFix) impFix(r); SNAP[r.id] = ser(r); if (pu && window.impFix) impFix(r); return r; }
+  function regFloor() {   /* DEC53FIX: เลขใบสั่งที่ออกไปแล้วในสมุดก่อนใช้ระบบ → ตัวนับเดินต่อ */
+    if (!window.supRegMax || !ME) return; var u = USERS[ME.id] || ME, rs = u.roles || [u.role], ok = !!u.admin || rs.indexOf('supply') >= 0;
+    ['pobuy', 'pohire'].forEach(function (k) { var n = supRegMax(k), key = SUPK[k][1] + '|' + FY; if (!(n > (COUNTERS[key] || 0))) return; COUNTERS[key] = n; if (ok && !regFloor[k]) { regFloor[k] = 1; call('bumpCounter', { kind: k, n: n }).catch(function () { regFloor[k] = 0; }); } });
+  }
   function planMe() { var u = ME && USERS[ME.id]; return !!u && (!!u.admin || (u.roles || [u.role]).indexOf('plan') >= 0); }   // DEC7: เติมค่าตั้งต้นงานพัสดุก่อนจำสถานะ กันแค่เปิดดูแล้วกลายเป็นบันทึก
   function ingest(d) {
     FY = d.fy; COUNTERS = d.counters || {}; if (d.vendors) VENDORS = d.vendors; if (d.planItems && window.buildPlanItems) buildPlanItems(d.planItems);
     setUsers(d.users || []);
+    try { regFloor(); } catch (e) {}   /* DEC53FIX */
     REQS.length = 0; var seenId = {}; (d.requests || []).forEach(function (r) { var o = ingestReq(r), k = String(o.id); if (seenId[k] != null) REQS[seenId[k]] = o; else { seenId[k] = REQS.length; REQS.push(o); } });   // แถวซ้ำในชีท: เอาแถวล่างสุด
     TAX_OPEN = d.tax ? d.tax.open : 0; setTax(d.tax); setOld(d.oldLoans);
     if (d.bact && typeof d.bact === 'object' && window.BACT_SET) { BACT_SET(d.bact); poll.baSig = JSON.stringify(d.bact); }   /* DEC30FIX */
@@ -641,6 +646,13 @@
     v[f] = e.target.value.trim();
     if (f === 'payTax' && !v.payType && window.ptypeGuess) v.payType = ptypeGuess(key, v.payTax);
     call('vendorSave', { name: key, payAddr: v.payAddr, payTel: v.payTel, payTax: v.payTax, payType: v.payType || '' }).catch(function () {});
+  });
+  document.addEventListener('change', function (e) {   /* DEC56FIX: งานพัสดุแก้ที่อยู่/เลขภาษีผู้ขาย → จำลงทะเบียนผู้รับเงิน */
+    var f = { spVAddr: 'payAddr', spVTax: 'payTax' }[e.target.id]; if (!f || !TOKEN) return;
+    var r = S.open && req(S.open); if (!r || !r.sup) return; var vn = String(r.sup.vendor || '').trim(); if (!vn) return;
+    var key = Object.keys(VENDORS).filter(function (k) { return k.replace(/\s+/g, '') === vn.replace(/\s+/g, ''); })[0] || vn, v = VENDORS[key] = VENDORS[key] || {};
+    v[f] = e.target.value.trim(); if (!v.payType && window.ptypeGuess) v.payType = ptypeGuess(key, v.payTax);
+    call('vendorSave', { name: key, payAddr: v.payAddr || '', payTel: v.payTel || '', payTax: v.payTax || '', payType: v.payType || '' }).catch(function () {});
   });
   window.SYNC = { onDoc: function () {}, flush: flush, poll: function () { return poll(); }, dirty: function () { return dirtyList().length; } };
 
