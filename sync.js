@@ -320,9 +320,9 @@
     });
   }
   function ingestReq(r) { VER[r.id] = r._v || 0; delete r._v; if (r.type === 'use' && typeof sup === 'function') { try { sup(r); } catch (e) {} } var pu = planMe(); if (!pu && window.impFix) impFix(r); SNAP[r.id] = ser(r); if (pu && window.impFix) impFix(r); return r; }
-  function regFloor() {   /* DEC53FIX: เลขใบสั่งที่ออกไปแล้วในสมุดก่อนใช้ระบบ → ตัวนับเดินต่อ */
+  function regFloor() {   /* DEC62FIX */ /* DEC53FIX: เลขใบสั่งที่ออกไปแล้วในสมุดก่อนใช้ระบบ → ตัวนับเดินต่อ */
     if (!window.supRegMax || !ME) return; var u = USERS[ME.id] || ME, rs = u.roles || [u.role], ok = !!u.admin || rs.indexOf('supply') >= 0;
-    ['pobuy', 'pohire'].forEach(function (k) { var n = supRegMax(k), key = SUPK[k][1] + '|' + FY; if (!(n > (COUNTERS[key] || 0))) return; COUNTERS[key] = n; if (ok && !regFloor[k]) { regFloor[k] = 1; call('bumpCounter', { kind: k, n: n }).catch(function () { regFloor[k] = 0; }); } });
+    ['pobuy', 'pohire', 'supbuy', 'suphire'].forEach(function (k) { var n = supRegMax(k),   /* DEC62FIX */ key = SUPK[k][1] + '|' + FY; if (!(n > (COUNTERS[key] || 0))) return; COUNTERS[key] = n; if (ok && !regFloor[k]) { regFloor[k] = 1; call('bumpCounter', { kind: k, n: n }).catch(function () { regFloor[k] = 0; }); } });
   }
   function planMe() { var u = ME && USERS[ME.id]; return !!u && (!!u.admin || (u.roles || [u.role]).indexOf('plan') >= 0); }   // DEC7: เติมค่าตั้งต้นงานพัสดุก่อนจำสถานะ กันแค่เปิดดูแล้วกลายเป็นบันทึก
   function ingest(d) {

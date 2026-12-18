@@ -3880,7 +3880,7 @@ function sup(r) {
     var seed = itemsOf(r).map(function (it) { return { name: it.name, qty: it.qty, unit: unitFix(it.unit, it.name).u, price: it.price, src: 'seed', tot: r2(it.qty * it.price), sub: it.sub || '' }; });
     r.sup = { vendor: r.vendor || '', dn: '', dnDate: '', po: '', no: '', days: 3, d: { buy: '', order: '', insp: '', pay: '' }, items: seed, q: {}, photos: 0 };
   }
-  if (!r.sup.po && !r.sup.poReg && r.dbNo) { r.sup.poReg = 1; var rp = supRegPo(r); if (rp) r.sup.po = rp; }   /* DEC53FIX: เลขใบสั่งตามสมุดทะเบียน */
+  if (!r.sup.reg2) { r.sup.reg2 = 1; var rp = supRegPo(r), rn = supRegFind(r, supKind(r)); if (rp && !r.sup.po) r.sup.po = rp; if (rn && !String(r.sup.no || '').trim()) r.sup.no = SUPK[supKind(r)][0] + rn + '/' + SUP_REG.y; }   /* DEC53FIX · DEC62FIX: เลขชุด/เลขใบสั่งตามสมุด (ผูกเลข ผง.01) */
   return r.sup;
 }
 /* เลขที่ของงานพัสดุ: รันของตัวเอง ไม่อิงเลขบันทึกขอใช้งบ — จัดซื้อ ซ1/2570 · จัดจ้าง จ1/2570 · อื่นๆ 1/2570 · ใบสั่งซื้อ / ใบสั่งจ้างแยกชุดกันเอง (ปีงบประมาณ พ.ศ. เต็ม) */
@@ -3890,13 +3890,18 @@ function supKind(r) { return r.kind === 'svc' ? 'supoth' : (supIsHire(r) ? 'suph
 function supPoKind(r) { return supIsHire(r) ? 'pohire' : 'pobuy'; }
 function supYear() { return fyBE(Date.now()); }
 /* DEC53FIX: สมุดทะเบียนใบสั่งซื้อ/ใบสั่งจ้างของงานพัสดุ ปีงบ 2570 (ก่อนใช้ระบบ) — [เลขที่ใบสั่ง, เลขที่ DATABASE ของเรื่อง (ว่าง = ไม่พบในชีต), ยอด] */
-var SUP_REG = { y: '2570', pobuy: [[1, '10', 6560], [2, '26', 42372], [3, '', 5850], [4, '22', 6689], [5, '37', 7935], [6, '34', 16932.75]],
-  pohire: [[1, '3', 15000], [2, '4', 15300], [3, '7', 6000], [4, '6', 10000], [5, '8', 49000], [6, '9', 10700], [7, '12', 5000], [8, '13', 75000]] };
+var SUP_REG = { y: '2570',   /* DEC62FIX: [เลข, เลขทะเบียนแผน ผง.01] จากสมุดงานพัสดุ ปีงบ 2570 */
+  pobuy: [[1, '1094'], [2, '1160'], [3, '1179'], [4, '1132'], [5, '1197'], [6, '1188']],
+  pohire: [[1, '1079'], [2, '1080'], [3, '1085'], [4, '1086'], [5, '1087'], [6, '1089'], [7, '1096'], [8, '1078']],
+  supbuy: [[1, '1077'], [2, '1094'], [3, '1130'], [4, '1166'], [5, '1131'], [6, '1140'], [7, '1135'], [8, '1160'], [9, '1165'], [10, '1125'], [11, '1174'], [12, '1175'], [13, '1176'], [14, '1177'], [15, '1179'], [16, '1088'], [17, '1188'], [18, '1191'], [19, '1199'], [20, '1132'], [21, '1197'], [22, '1205'], [23, '1216'], [24, '1219'], [25, '1209']],
+  suphire: [[1, '1078'], [2, '1079'], [3, '1080'], [4, '1084'], [5, '1085'], [6, '1086'], [7, '1087'], [8, '1089'], [9, '1096'], [10, '1110'], [11, '1126'], [12, '1123'], [13, '1147'], [14, '1150'], [15, '1202'], [16, '1203'], [17, '1213']] };
 function supRegMax(kind) { return String(supYear()) === SUP_REG.y && SUP_REG[kind] ? Math.max.apply(null, SUP_REG[kind].map(function (x) { return x[0]; }).concat([0])) : 0; }
-function supRegPo(r) {
-  if (!r || !r.dbNo || String(supYear()) !== SUP_REG.y) return ''; var k = String(r.dbNo).split('/')[0].trim(), L = SUP_REG[supPoKind(r)] || [];
-  for (var i = 0; i < L.length; i++) if (L[i][1] && L[i][1] === k) return L[i][0] + '/' + SUP_REG.y; return '';
+function supPgKey(r) { var g = String(r.pgNoEdit || r.docNo || (r.imported && r.imported.pg) || '').match(/\d{3,5}/g) || []; return g.filter(function (x) { return !/^25\d\d$/.test(x); })[0] || ''; }
+function supRegFind(r, kind) {
+  if (!r || String(supYear()) !== SUP_REG.y) return 0; var k = supPgKey(r), L = SUP_REG[kind] || []; if (!k) return 0;
+  for (var i = 0; i < L.length; i++) if (L[i][1] === k) return L[i][0]; return 0;
 }
+function supRegPo(r) { var n = supRegFind(r, supPoKind(r)); return n ? n + '/' + SUP_REG.y : ''; }
 function supNextN(kind) {
   var mx = supRegMax(kind), pf = SUPK[kind][0], po = kind === 'pobuy' || kind === 'pohire', y = String(supYear());
   REQS.forEach(function (x) {
