@@ -4533,8 +4533,18 @@ function vInfo(r, k) {
   var used = r.cutAmount || r.actual || r.amount;
   return { payee: payeeOf(r), item: r.kind === 'svc' ? r.title : whatOf(r), amt: used - discOf(r), chq: r.chq, acct: finAcct(a) };
 }
+var VCH_SPLIT = 'one';   /* DEC71FIX */
 function ofVoucher(r) {
-  var v = vInfo(r, r.track === 'loan' ? 'loan_pay' : ''), sp = bahtSplit(v.amt), ck = function (on) { return on ? '☑' : '☐'; };
+  var v0 = vInfo(r, r.track === 'loan' ? 'loan_pay' : ''), pf = r.track === 'loan' || r.recur ? null : payFunds(r);
+  if (!pf) return { name: 'ใบสำคัญจ่าย_' + r.id + '_' + r.title, normal: 1, pages: [vchPage(r, v0, null)] };
+  if (VCH_SPLIT === 'each') return { name: 'ใบสำคัญจ่าย_' + r.id + '_' + r.title, normal: 1, pages: pf.map(function (g) { return vchPage(r, Object.assign({}, v0, { amt: g.amt, acct: g.acct, chq: g.chq, item: v0.item + ' (' + g.acct + ')' }), null); }) };
+  return { name: 'ใบสำคัญจ่าย_' + r.id + '_' + r.title, normal: 1, pages: [vchPage(r, Object.assign({}, v0, { amt: pf.reduce(function (s, g) { return s + g.amt; }, 0) }), pf)] };
+}
+function vchPage(r, v, pf) {
+  var sp = bahtSplit(v.amt), ck = function (on) { return on ? '☑' : '☐'; }, has = function (k) { return pf ? pf.some(function (g) { return g.acct === k; }) : v.acct === k; };
+  var lines = pf ? pf.map(function (g, i) { var s2 = bahtSplit(g.amt); return { h: 0.9, c: [String(i + 1), v.item + ' (' + g.acct + ')', s2[0], s2[1]] }; }) : [{ h: 0.9, c: ['1', v.item, sp[0], sp[1]] }];
+  while (lines.length < 3) lines.push({ h: 0.9, c: ['', '', '', ''] });
+  var chqRuns = pf ? pf.map(function (g) { return { runs: [{ x: '      เลขที่เช็ค CH.B ' + dots(g.chq, 16) + ' (' + g.acct.replace(/^เงิน/, '') + ')' }] }; }) : [{ runs: [{ x: '      เลขที่เช็ค CH.B ' + dots(v.chq, 16) }] }];
   var pg = [{ k: 'title', x: 'ใบสำคัญจ่าย', sz: 20 },
     { k: 'p', al: 'r', sp: 10, runs: [{ x: 'เขียนที่ ' + t('school_name'), b: 1 }] },
     { k: 'p', al: 'r', runs: [{ x: 'เลขที่', b: 1 }, { x: r.vchNo ? ' ' + r.vchNo : '.........................................' }] },
@@ -4543,14 +4553,14 @@ function ofVoucher(r) {
     { k: 'p', runs: [{ x: 'เบอร์โทร ' + dots(r.payTel || payeeInfo(r).payTel, 24) + ' เลขประจำตัวผู้เสียภาษี ' + dots(r.payTax || payeeInfo(r).payTax, 24) }] },
     { k: 'tbl', sp: 10, w: [1.9, 9.8, 2.7, 0.8], al: ['c', 'l', 'r', 'c'], rows: [
       [{ x: 'ลำดับที่', b: 1, al: 'c' }, { x: 'รายการ', b: 1, al: 'c' }, { x: 'จำนวนเงิน\u00a0(บาท)', b: 1, al: 'c', cs: 2 }],   /* DEC70FIX */
-      { h: 0.9, c: ['1', v.item, sp[0], sp[1]] }, { h: 0.9, c: ['', '', '', ''] }, { h: 0.9, c: ['', '', '', ''] },
+    ].concat(lines, [
       { h: 0.9, c: ['', { x: 'รวมจำนวนเงิน', b: 1, al: 'r' }, { x: sp[0], b: 1 }, { x: sp[1], b: 1 }] },
-      [{ x: 'ชำระ' }, { ps: [{ runs: [{ x: ck(false) + ' เงินสด/Cash  ' + ck(v.acct === 'เงินรายได้สถานศึกษา') + ' เงินรายได้สถานศึกษา  ' + ck(v.acct === 'เงินอุดหนุนทั่วไป') + ' เงินอุดหนุนทั่วไป' }] }, { runs: [{ x: ck(true) + ' เช็คธนาคาร /Bank ' + BANK }] }, { runs: [{ x: '      เลขที่เช็ค CH.B ' + dots(v.chq, 16) }] }] }, '', ''],
-      [{ x: '' }, { x: 'ตัวอักษร  (' + bahtText(v.amt) + ')', b: 1, cs: 3 }]] },
+      [{ x: 'ชำระ' }, { ps: [{ runs: [{ x: ck(false) + '\u00a0เงินสด/Cash  ' + ck(has('เงินรายได้สถานศึกษา')) + '\u00a0เงินรายได้สถานศึกษา  ' + ck(has('เงินอุดหนุนทั่วไป')) + '\u00a0เงินอุดหนุนทั่วไป' }   /* DEC72FIX: ติ๊กติดข้อความ */] }, { runs: [{ x: ck(true) + '\u00a0เช็คธนาคาร /Bank ' + BANK }] }].concat(chqRuns) }, '', ''],
+      [{ x: '' }, { x: 'ตัวอักษร  (' + bahtText(v.amt) + ')', b: 1, cs: 3 }]]) },
     { k: 'p', sp: 22, runs: [{ x: 'ข้าพเจ้าขอรับรองว่าได้ดำเนินการจ่ายจริงตามจำนวนเงินดังกล่าวข้างต้น' }] },
     { k: 'sigs', sp: 26, items: [['ลงชื่อ ......................................... (ผู้รับเงิน)', '(.........................................)'], ['ลงชื่อ......................................... (ผู้จ่ายเงิน)', '(.........................................)', 'เจ้าหน้าที่การเงิน']] },
     { k: 'sign', c: 1, sp: 26, lines: ['ลงชื่อ.................................................. (ผู้ตรวจสอบ)', '( ' + SIGN.head() + ' )', 'หัวหน้ากลุ่มบริหารงบประมาณ'] }];
-  return { name: 'ใบสำคัญจ่าย_' + r.id + '_' + r.title, normal: 1, pages: [pg] };
+  return pg;
 }
 function ofRcptForm(r) {
   var v = vInfo(r, r.track === 'loan' ? 'loan_pay' : ''), sp = bahtSplit(v.amt), blank = function () { return { h: 0.75, c: ['', '', '', ''] }; };
@@ -5508,7 +5518,7 @@ function ofBlock(b) {
   if (b.k === 'sigs') return '<div class="osigs" style="' + sp + '">' + b.items.map(function (it, j) { return '<div>' + it.map(function (l, i) { return '<div' + sigPad(it, i) + DB(b, 'l' + ((b.io || 0) + j) + '_' + i) + '>' + esc(l) + '</div>'; }).join('') + '</div>'; }).join('') + '</div>';
   return '';
 }
-function cbHtml(h) { return h.replace(/☑/g, '<span class="cb on">☑</span>').replace(/☐/g, '<span class="cb">☐</span>'); }
+function cbHtml(h) { return h.replace(/☑/g, '<span class="cb on">☑</span>').replace(/☐/g, '<span class="cb">☐</span>').replace(/(<span class="cb[^"]*">[☑☐]<\/span>)(<span class="nw">[^<]*<\/span>|(?:&nbsp;|\u00a0)[^ <]*)/g, '<span style="white-space:nowrap">$1$2</span>'); }   /* DEC72FIX: ช่องติ๊กไม่แยกจากข้อความ */
 function ofHtml0(m) { var pad = m.mg ? ' style="padding:' + m.mg.map(function (v) { return v + 'cm'; }).join(' ') + '"' : ''; return m.pages.map(function (pg) { return '<section class="a4' + (m.normal ? ' normal' : '') + (m.st ? ' ' + m.st : '') + (m.v ? ' ' + m.v : '') + '"' + pad + '>' + pg.map(function (b) { var h = ofBlock(b); return b.bi && (b.k === 'p' || b.k === 'np') ? h.replace(/^<p /, '<p data-bi="' + b.bi + '" ') : h; }).join('') + '</section>'; }).join(''); }
 function ofHtml(m) { return cbHtml(ofHtml0(m)); }
 function fitPapers() {
