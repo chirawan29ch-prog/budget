@@ -451,8 +451,22 @@
     VENDORS[f.vn] = { payAddr: f.va || '', payTel: f.vp || '', payTax: f.vt || '', payType: pt0 };
     call('vendorSave', { name: f.vn, payAddr: f.va || '', payTel: f.vp || '', payTax: f.vt || '', payType: pt0 }).catch(function () {});
   }
+  function vendorLearn(r) {   /* DEC70FIX */
+    var nz = function (x) { return String(x || '').replace(/\s+/g, ''); }, tr = function (x) { return String(x || '').trim(); }, got = {};
+    var add = function (name, o) { name = tr(name); if (!nz(name)) return; var g = got[nz(name)] = got[nz(name)] || { name: name }; ['payAddr', 'payTel', 'payTax'].forEach(function (k) { if (!tr(g[k]) && tr(o[k])) g[k] = tr(o[k]); }); };
+    var f = r.qform; if (f && f.kind === 'quote') add(f.vn, { payAddr: f.va, payTel: f.vp, payTax: f.vt });
+    if (r.sup) add(r.sup.vendor || r.vendor, { payAddr: r.sup.vAddr, payTax: r.sup.vTax });
+    if (window.payeeOf && (r.payAddr || r.payTel || r.payTax)) add(payeeOf(r), { payAddr: r.payAddr, payTel: r.payTel, payTax: r.payTax });
+    Object.keys(got).forEach(function (k) {
+      var g = got[k], key = Object.keys(VENDORS).filter(function (x) { return nz(x) === k; })[0] || g.name, v = VENDORS[key] = VENDORS[key] || {}, ch = false;
+      ['payAddr', 'payTel', 'payTax'].forEach(function (x) { if (!tr(v[x]) && g[x]) { v[x] = g[x]; ch = true; } });
+      if (!ch) return; if (!v.payType && window.ptypeGuess) v.payType = ptypeGuess(key, v.payTax);
+      call('vendorSave', { name: key, payAddr: v.payAddr || '', payTel: v.payTel || '', payTax: v.payTax || '', payType: v.payType || '' }).catch(function () {});
+    });
+  }
   function saveOne(r) {
     try { qVendorRemember(r); } catch (e) {}
+    try { vendorLearn(r); } catch (e) {}
     var ps = pending(r), up = Promise.resolve();
     ps.forEach(function (u) { up = up.then(function () { return putAtt(u, r.id); }); });
     return up.then(function () {
