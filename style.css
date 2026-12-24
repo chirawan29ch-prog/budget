@@ -1343,3 +1343,13 @@ button.pqpick{background:#fff!important;border:1.5px solid #16a34a!important;col
 .pcgrid:not(.wide)>*::-webkit-scrollbar-thumb:hover{background:#6d28d9}
 }
 @media print{.pcgrid>.paperwrap,.pcgrid>.qimgbox{height:auto!important;overflow:visible!important}}
+
+/* DEC98FIX: แท็บฝั่งขวาของหน้าคู่ */
+.pstabs{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:6px;padding:8px;margin:0 0 10px;background:#f5f3ff;border:1.5px solid #ddd6fe;border-radius:12px}
+.pstabs button{all:unset;cursor:pointer;padding:7px 14px;border-radius:9px;font-size:15px;font-weight:600;color:#5b21b6;background:#fff;border:1.5px solid #ddd6fe;white-space:nowrap}
+.pstabs button[aria-selected="true"]{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.pstabs button:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+.psq img{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
+.psq iframe{display:block;width:100%;height:calc((100vh - 110px) / var(--z,1));border:0;border-radius:8px;background:#fff}
+.psq .psqn{font-size:14px;color:#475569;margin:0 0 6px;overflow-wrap:anywhere}
+.pcside .psqf{margin:0;padding:0!important}
