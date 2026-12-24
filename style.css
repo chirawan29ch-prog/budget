@@ -1317,3 +1317,17 @@ button.pqpick{background:#fff!important;border:1.5px solid #16a34a!important;col
 .pcbh{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:0 7px;margin-right:2px}.pcbh.b{background:#dcfce7;color:#15803d}.pcbh.h{background:#ffe4e6;color:#be123c}
 .pcst.cut{color:#6d28d9}.pcst.hold{color:#0e7490}
 .pcdi+.pcdi{border-top:1px dashed #e2e8f0;padding-top:6px}
+
+/* DEC96FIX: ผง.01 คู่บันทึก · ยอดทั้งโครงการ */
+.pcside .pcmemo{margin:0;padding:0!important}
+.pcside .pcmemo .a4{padding-top:8mm!important}   /* ข้างผง.01: ขอบบนกระดาษและบรรทัดแรกตรงกัน */
+.pcsum{margin-top:0}
+.pcsum h3{margin:0 0 4px}
+.pcsum .pcsf{color:#1d4ed8;font-size:14px;font-weight:600}
+.pcsum table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.pcsum td{padding:6px 8px;border-top:1px solid #e2e8f0}
+.pcsum td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.pcsum tr.pcsme td{background:#fef9c3}
+.pcsum tr.tot td{font-weight:700;border-top:2px solid #cbd5e1}
+.pcsum td.ov{color:#b91c1c}.pcsum td.ok{color:#15803d}
+.pcsum .pcdbox{margin-top:8px}
