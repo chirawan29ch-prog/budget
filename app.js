@@ -2471,6 +2471,7 @@ function planOfAct(aid) { return PLAN_ITEMS.filter(function (x) { return x.aid =
 function rr2(n) { return Math.round(n * 100) / 100; }
 /* ยอดที่ขอใช้ไปแล้วของแต่ละรายการ (รวมที่ขอ/กันไว้/ตัดแล้ว; ไม่นับคำขอที่ไม่อนุมัติ และไม่นับคำขอที่กำลังแก้อยู่) */
 /* ตัวเลขในกล่องบันทึกข้อความ: ถ้าคำขอเลือกรายการงบตามแผน ให้นับเฉพาะรายการเหล่านั้น (ไม่ใช่ทั้งกิจกรรม) */
+function boxOf(a, r) { var pj = proj(a.project); return /^ทป/.test(String((pj && pj.code) || '').replace(/\s+/g, '')) ? statsBeforeDoc(a, r) : statsBefore(a, r); }   /* DEC93FIX */
 function statsBeforeDoc(a, r0) {
   var b = statsBefore(a, r0);
   if (r0.type !== 'use' || !r0.itemSel || trSum(r0) > 0 || !r0.itemSel.some(function (x) { return x.id; })) return b;
@@ -4131,7 +4132,7 @@ function nSign(name) { return { k: 'nsign', lines: ['ลงชื่อ ........
 function NP(x, o) { return Object.assign({ k: 'np', runs: typeof x === 'string' ? [{ x: x }] : x }, o || {}); }
 
 function ofUse(r) {
-  var a = act(r.act), pj = proj(a.project), o = USERS[r.owner], f = r.form === '02' ? '02' : '01', ac = actOf(r), b = statsBeforeDoc(a, r);
+  var a = act(r.act), pj = proj(a.project), o = USERS[r.owner], f = r.form === '02' ? '02' : '01', ac = actOf(r), b = boxOf(a, r);
   var when = r.actDate ? dlong(new Date(r.actDate + 'T00:00:00').getTime()) : '';
   var trl = (r.transfers || []).map(function (x) { var a2 = act(x.from), p2 = proj(a2.project); return srcLabel(x) + (a2.fund === a.fund && !r.offPlan ? '' : ' ประเภทงบ ' + fundShort(a2)) + ' จำนวน ' + bahtD(x.amount) + ' บาท (ผู้รับผิดชอบโครงการ ' + USERS[p2.owner].name + (r.consents && r.consents[p2.owner] ? ' ได้ให้ความยินยอมแล้ว' : '') + ')'; }).join(' และ ');
   var tr = trSum(r) ? (r.noPlanAct ? ' แต่เนื่องจากกิจกรรมนี้ไม่มีงบประมาณในแผนปฏิบัติการ' : b.left <= 0 ? ' แต่เนื่องจากโครงการนี้ไม่มีงบประมาณคงเหลือ' : ' แต่เนื่องจากงบประมาณของกิจกรรมนี้ไม่เพียงพอ') + ' จึงขอใช้งบประมาณจากโครงการ ' + trl : '';
@@ -5181,7 +5182,7 @@ function supLabel(nm) { var g = Object.keys(PG_SUPPLY).filter(function (k) { ret
 function pgSup(r) { return r.pgSup != null ? r.pgSup : (PG_SUPPLY[pgGroup(proj(act(r.act).project))] || ''); }
 /* บันทึก ผง. 01 (page 1) and รายละเอียดแนบท้าย (page 2) in one file, TH SarabunPSK 14 pt */
 function ofPg01(r) {
-  var a = act(r.act), pj = proj(a.project), o = USERS[r.owner], ac = actOf(r), b = statsBeforeDoc(a, r), tr = trSum(r) > 0, n = pgNo(r), ts = pgTime(r), dt = new Date(ts), yr = String(beYear(ts));
+  var a = act(r.act), pj = proj(a.project), o = USERS[r.owner], ac = actOf(r), b = boxOf(a, r), tr = trSum(r) > 0, n = pgNo(r), ts = pgTime(r), dt = new Date(ts), yr = String(beYear(ts));
   var bx = function (v) { return v ? '☑' : '☐'; }, m = function (v) { return bahtD(v); }, B = { blue: 1, ul: 1 }, R = { blue: 1, ul: 1, al: 'r' }, C = { blue: 1, ul: 1, al: 'c' }, U = { ul: 1 };
   var f = a.fund, on = [/^เงินอุดหนุนรายหัว/.test(f), /กิจกรรมพัฒนาผู้เรียน/.test(f), /ค่าเช่าตึก/.test(f), f === 'เงินบำรุงการศึกษา', /GEP/.test(f), /สมาคมผู้ปกครอง/.test(f), /สมาคมศิษย์เก่า/.test(f), /สวัสดิการครู/.test(f)], other = on.indexOf(true) < 0;
   var grp = pgGroup(pj), spent = b.budget - b.left, src = tr ? r.transfers.map(function (t2) { var p2 = proj(act(t2.from).project); return pgCode(p2) + ' ' + p2.name + ' ' + m(t2.amount) + ' บาท'; }).join(', ') : '';
