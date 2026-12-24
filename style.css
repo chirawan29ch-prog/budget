@@ -1331,3 +1331,15 @@ button.pqpick{background:#fff!important;border:1.5px solid #16a34a!important;col
 .pcsum tr.tot td{font-weight:700;border-top:2px solid #cbd5e1}
 .pcsum td.ov{color:#b91c1c}.pcsum td.ok{color:#15803d}
 .pcsum .pcdbox{margin-top:8px}
+
+/* DEC97FIX: หน้าคู่เลื่อนแยกกัน */
+@media (min-width:1001px){
+.pcgrid:not(.wide)>.paperwrap,.pcgrid:not(.wide)>.qimgbox,.pcgrid:not(.wide)>.pcside{height:calc((100vh - 24px) / var(--z,1));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;border-radius:12px}
+.pcgrid:not(.wide)>.pcside{padding-right:2px}
+.pcgrid:not(.wide)>.paperwrap,.pcgrid:not(.wide)>.qimgbox,.pcgrid:not(.wide)>.pcside{scrollbar-width:auto;scrollbar-color:#8b5cf6 #ede9fe}
+.pcgrid:not(.wide)>*::-webkit-scrollbar{width:12px}
+.pcgrid:not(.wide)>*::-webkit-scrollbar-track{background:#ede9fe;border-radius:8px}
+.pcgrid:not(.wide)>*::-webkit-scrollbar-thumb{background:#8b5cf6;border-radius:8px;border:2px solid #ede9fe}
+.pcgrid:not(.wide)>*::-webkit-scrollbar-thumb:hover{background:#6d28d9}
+}
+@media print{.pcgrid>.paperwrap,.pcgrid>.qimgbox{height:auto!important;overflow:visible!important}}
