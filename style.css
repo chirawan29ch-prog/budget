@@ -1259,7 +1259,7 @@ html,body{max-width:100%;overflow-x:clip}
 .pclist{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;max-height:300px;overflow:auto;background:#fff;border:1.5px solid #c7d2fe;border-radius:12px;box-shadow:0 12px 30px rgba(30,27,75,.18);padding:4px}
 .pcopt{display:block;width:100%;text-align:left;justify-content:flex-start;white-space:normal;line-height:1.35;padding:8px 10px;border:0;background:none;border-radius:8px;box-shadow:none;color:inherit;font-weight:400}
 .pcopt:hover,.pcopt.on{background:#eef2ff}
-.pcbox{max-height:560px;overflow:auto}
+.pcbox{}
 
 /* DEC89FIX: แถบรวมจ่ายเช็ค */
 .pqbar{margin-top:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:10px 14px;color:#14532d}
@@ -1269,3 +1269,51 @@ button.pqgo:disabled{opacity:.45}
 .list>.pqrow>div>.item,.list>.pqrow .item{border:1px solid #d6deef;border-left:5px solid #f0a020;border-radius:14px;background:var(--surface);box-shadow:0 2px 10px rgba(25,45,100,.07);margin:0 0 12px}
 .list>.pqrow{align-items:center}
 button.pqpick{background:#fff!important;border:1.5px solid #16a34a!important;color:#15803d!important}
+
+/* DEC94FIX: เอกสาร + รายการคงเหลือ (งานแผน) */
+.pcgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.pcgrid>.paperwrap.ofit{padding:0;border:0;background:none}
+.pcgrid>.qimgbox{padding:0;border:0;background:none}
+#pcCard .mbar{display:none}
+.pcside #pcCard{padding:14px 14px}
+.pcside .itr,.pcside .itn>summary{font-size:16px}
+.pcside .itn .n,.pcside .itr .n{font-size:17px}
+.pcside .itn .n[data-l]::before,.pcside .itr .n[data-l]::before{font-size:12.5px}
+.pcside .itq{font-size:14px}
+.pcgrid>.pcside{min-width:0}
+.pcgrid>.pcside #pcCard{margin-top:0}
+@media (max-width:1000px){.pcgrid{grid-template-columns:minmax(0,1fr)}}
+.qimgbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.qimgbox img{max-width:100%;height:auto;display:block;margin:0 auto}
+.qimgbox iframe{width:100%;height:85vh;border:0}
+.pcside .itn>summary,.pcside .itr{grid-template-columns:repeat(3,minmax(0,1fr));padding-left:28px;padding-right:10px;row-gap:4px}
+.pcside .itn>summary .t,.pcside .itr .t{grid-column:1/-1}
+.pcside .itn>summary .mbar,.pcside .itr .mbar{grid-column:1/-1}
+.pcside .itr.hd{display:none}
+.pcside .itn .n[data-l]::before,.pcside .itr .n[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--muted);font-weight:400}
+@media print{.pcside{display:none!important}.pcgrid{display:block}}
+
+/* DEC95FIX: ตารางรายการคงเหลือ */
+.pct{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+.pct th{background:#eef2ff;color:#312e81;font-weight:700;font-size:13.5px;padding:7px 6px;border:1px solid #c7d2fe;text-align:center}
+.pct td{padding:6px 6px;border:1px solid #e2e8f0;vertical-align:top}
+.pct td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pct td.no{text-align:center;color:var(--muted)}
+.pct tr.ac td{background:#f1f5f9;font-weight:700}
+.pct tr.pcme td{background:#fffbeb}
+.pct .fd{color:#1d4ed8;font-size:12.5px;font-weight:400;white-space:nowrap}
+.pct .us{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.pct .us b{color:#b45309;font-weight:600}
+.pct .ov{color:var(--bad);font-weight:700}
+.pct .ok{color:var(--ok)}
+.pct tr.uk td{background:#fff7ed;color:#9a3412;font-size:13px}
+.pcgrid.wide{grid-template-columns:minmax(0,1fr)}
+.pcgrid.wide>.pcside{display:none}
+.pctog{margin:0 0 10px}
+.pct button.pcu{all:unset;cursor:pointer;color:#1d4ed8;text-decoration:underline dotted;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pct button.pcu:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px;border-radius:4px}
+.pct tr.pcd td{background:#f8fafc;border-top:0;padding-top:0}
+.pcdbox{border:1.5px solid #bfdbfe;border-radius:10px;background:#fff;padding:6px 10px;display:grid;gap:6px;font-size:14px}
+.pcbh{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:0 7px;margin-right:2px}.pcbh.b{background:#dcfce7;color:#15803d}.pcbh.h{background:#ffe4e6;color:#be123c}
+.pcst.cut{color:#6d28d9}.pcst.hold{color:#0e7490}
+.pcdi+.pcdi{border-top:1px dashed #e2e8f0;padding-top:6px}
